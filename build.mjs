@@ -1,11 +1,20 @@
 import { GUIDES } from './src/pages.mjs';
 import { build } from 'esbuild';
 import fs from 'fs';
+import { createHash } from 'crypto';
 // One 3D app, published as several real pages (for Google): English and French, home, Apophis 2029 and flybys.
 const SITE = 'https://closestasteroid.com';
-const r = await build({ entryPoints: ['src/main.js'], bundle: true, minify: true, format: 'iife', target: 'es2020', write: false, legalComments: 'eof' });
-const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+// Speed: textures that have a lighter .webp copy (the app loads those instead of the .jpg)
+const WEBP = [];
+(function scan(dir, rel) { for (const f of fs.readdirSync(dir)) { const full = dir + '/' + f; if (fs.statSync(full).isDirectory()) scan(full, rel + f + '/'); else if (f.endsWith('.webp') && fs.existsSync(full.replace(/\.webp$/, '.jpg'))) WEBP.push(rel + f.replace(/\.webp$/, '.jpg')); } })('public/tex', '');
+const r = await build({ entryPoints: ['src/main.js'], bundle: true, minify: true, format: 'iife', target: 'es2020', write: false, legalComments: 'eof', define: { __WEBP__: JSON.stringify(WEBP) } });
+// Speed: the 3D app is a separate file, shared by all pages and kept in the browser cache (its name changes when its content changes)
+const jsText = r.outputFiles[0].text, jsName = 'app.' + createHash('sha256').update(jsText).digest('hex').slice(0, 10) + '.js';
 const tpl = fs.readFileSync('src/index.html', 'utf8');
+// Speed and Google: the title and today's asteroid are written in the page itself, so they show at once, before the 3D loads
+const CADD = JSON.parse(fs.readFileSync('src/cad.json', 'utf8')), jdB = Date.now() / 86400000 + 2440587.5;
+const heroRow = CADD.rows.reduce((a, r) => (Math.hypot(r[2] * 149597870.7, r[3] * (jdB - r[1]) * 86400) < Math.hypot(a[2] * 149597870.7, a[3] * (jdB - a[1]) * 86400) ? r : a));
+const STANDING = { en: 'Closest asteroid to Earth right now', fr: 'L’astéroïde le plus proche de la Terre en ce moment' };
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const PAGES = [
   { path: '', twin: 'fr/', lang: 'en', open: '', title: 'Closest Asteroid to Earth Today – live 3D view | closestasteroid.com',
@@ -36,12 +45,15 @@ for (const p of PAGES) {
   const html = tpl.replaceAll('{{LANG}}', p.lang).replaceAll('{{TITLE}}', esc(p.title)).replaceAll('{{DESC}}', esc(p.desc)).replaceAll('{{CANON}}', `${SITE}/${p.path}`)
     .replace('{{ALT}}', alt).replace('{{NAVFLY}}', fr ? '/fr/passages/' : '/flybys/').replace('{{NAVAPO}}', fr ? '/fr/apophis-2029/' : '/apophis-2029/')
     .replace('{{NOSCRIPT}}', p.nos).replace('{{PAGE}}', JSON.stringify({ base, lang: p.lang, open: p.open }))
-    .replace('/*BUNDLE*/', () => js);
+    .replace('{{STANDING}}', STANDING[p.lang]).replace('{{ASTNAME}}', esc(heroRow[0])).replace('<script>/*BUNDLE*/</script>', `<script defer src="/${jsName}"></script>`);
   fs.mkdirSync('dist/' + p.path, { recursive: true });
   fs.writeFileSync('dist/' + p.path + 'index.html', html); total += html.length;
 }
 // static files (textures, share image)
 fs.cpSync('public', 'dist', { recursive: true });
+fs.writeFileSync('dist/' + jsName, jsText);
+// browser cache rules for Cloudflare Pages: the app file never changes under the same name; textures and fonts rarely change
+fs.writeFileSync('dist/_headers', `/app.*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/tex/*\n  Cache-Control: public, max-age=604800\n`);
 
 // ---------- one text page per "asteroid of the day" (EN + FR), and an archive list: real text that search engines and ad networks can read
 const AU = 149597870.7, LD = 384400;
@@ -151,5 +163,5 @@ fs.writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/s
 fs.writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
   [...PAGES.map(p => ({ path: p.path, twin: p.twin, fr: p.lang === 'fr' })), ...extra].map(p => { const en = p.fr ? p.twin : p.path, frp = p.fr ? p.path : p.twin;
     return `  <url><loc>${SITE}/${p.path}</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="en" href="${SITE}/${en}"/><xhtml:link rel="alternate" hreflang="fr" href="${SITE}/${frp}"/></url>`; }).join('\n') + '\n</urlset>\n');
-console.log('ok', PAGES.length, '3D pages,', extra.length, 'text pages,', (total / PAGES.length / 1024).toFixed(0), 'KB each');
+console.log('ok', PAGES.length, '3D pages,', extra.length, 'text pages,', (total / PAGES.length / 1024).toFixed(0), 'KB each + shared', jsName, (jsText.length / 1024).toFixed(0), 'KB;', WEBP.length, 'webp textures; hero:', heroRow[0]);
 

@@ -339,7 +339,13 @@ function start() {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enabled = false; controls.enableDamping = true; controls.dampingFactor = 0.08; controls.zoomSpeed = 2.6; controls.rotateSpeed = 0.6;
   const loader = new THREE.TextureLoader();
-  const loadTex = (file, cb, srgb = true) => loader.load(BASE + 'tex/' + file, tx => { if (srgb) tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; cb(tx); }, undefined, () => {});
+  // Speed: lighter .webp copies when they exist (list made by build.mjs), and textures wait until the asteroid's shape has loaded, so the first view is not stuck behind 1 MB of images.
+  const WEBP = new Set(typeof __WEBP__ !== 'undefined' ? __WEBP__ : []);
+  const realLoad = (file, cb, srgb) => { const f = WEBP.has(file) ? file.replace(/\.jpg$/, '.webp') : file;
+    loader.load(BASE + 'tex/' + f, tx => { if (srgb) tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; cb(tx); }, undefined, () => { if (f !== file) loader.load(BASE + 'tex/' + file, tx => { if (srgb) tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; cb(tx); }, undefined, () => {}); }); };
+  let texQueue = [];
+  const loadTex = (file, cb, srgb = true) => texQueue ? texQueue.push([file, cb, srgb]) : realLoad(file, cb, srgb);
+  const releaseTex = () => { if (!texQueue) return; const q = texQueue; texQueue = null; q.forEach(a => realLoad(...a)); };
 
   // ---------- the sky: Milky Way + real stars + constellations (separate scene, infinitely far)
   const skyScene = new THREE.Scene(), skyCam = new THREE.PerspectiveCamera(50, 1, 0.01, 10), starPR = { value: dpr };
@@ -1743,7 +1749,7 @@ function start() {
   setInterval(() => { if (mode !== 'flight') refreshUI(); }, 30000);
 
   let started = false;
-  const go = () => { if (started) return; started = true; setupSurface(); applySurface(); refreshUI(); raf(); document.body.classList.add('ready'); setTimeout(openHash, 600); };
+  const go = () => { releaseTex(); if (started) return; started = true; setupSurface(); applySurface(); refreshUI(); raf(); document.body.classList.add('ready'); setTimeout(openHash, 600); };
   function openHash() {
     const h = decodeURIComponent(location.hash.slice(1)).toLowerCase() || PAGE.open || ''; if (!h) return;
     if (h === 'flybys') return openFlybys();
@@ -1752,7 +1758,8 @@ function start() {
   }
   addEventListener('hashchange', () => { if (started && !fromPopstate) openHash(); });
   ast.loaded = true;
-  loadTex(ast.tex, tx => { ast.mesh.material.map = tx; ast.mesh.material.color.set(0xffffff); ast.mesh.material.needsUpdate = true; });
-  loadTex(ast.normal, tx => { ast.mesh.material.normalMap = tx; ast.mesh.material.normalScale.set(1.4, 1.4); ast.mesh.material.needsUpdate = true; }, false);
-  resize(); loadShape(ast, go); setTimeout(go, 4000);
+  if (texQueue) texQueue.unshift( // the asteroid under your feet first
+    [ast.tex, tx => { ast.mesh.material.map = tx; ast.mesh.material.color.set(0xffffff); ast.mesh.material.needsUpdate = true; }, true],
+    [ast.normal, tx => { ast.mesh.material.normalMap = tx; ast.mesh.material.normalScale.set(1.4, 1.4); ast.mesh.material.needsUpdate = true; }, false]);
+  resize(); try { refreshUI(); } catch (e) {} loadShape(ast, go); setTimeout(go, 4000);
 }
