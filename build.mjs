@@ -57,9 +57,8 @@ const shell = (fr, path, twin, title, desc, body) => `<!DOCTYPE html><html lang=
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}/${path}">
 <link rel="alternate" hreflang="${fr ? 'fr' : 'en'}" href="${SITE}/${path}"><link rel="alternate" hreflang="${fr ? 'en' : 'fr'}" href="${SITE}/${twin}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
-<style>body{margin:0;background:#04060c;color:#e8ecf2;font:17px/1.65 Inter,system-ui,sans-serif}a{color:#ffb547}header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid #1c2333}header a{color:#e8ecf2;text-decoration:none;font:700 20px "Space Grotesk",sans-serif}nav a{font:500 15px Inter,sans-serif;margin-left:18px;color:#c9d1dd}main{max-width:720px;margin:0 auto;padding:32px 20px 60px}h1{font:700 clamp(30px,5vw,44px)/1.1 "Space Grotesk",sans-serif;margin:0 0 18px}h2{font:600 22px "Space Grotesk",sans-serif;margin:34px 0 8px}.big{display:inline-block;margin:22px 0;padding:12px 20px;border-radius:999px;background:#ffb547;color:#1a1206;font-weight:600;text-decoration:none}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #1c2333;text-align:left}small,.note{color:#97a2b2}</style>
-</head><body><header><a href="/${fr ? 'fr/' : ''}">closestasteroid</a><nav><a href="/${fr ? 'fr/passages/' : 'flybys/'}">${fr ? 'Passages' : 'Flybys'}</a><a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a><a href="/${twin}">${fr ? 'EN' : 'FR'}</a></nav></header><main>${body}</main></body></html>`;
+<style>@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-weight:500;font-display:swap;src:url(/fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url(/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}body{margin:0;background:#04060c;color:#e8ecf2;font:17px/1.65 Inter,system-ui,sans-serif}a{color:#ffb547}header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid #1c2333}header a{color:#e8ecf2;text-decoration:none;font:700 20px "Space Grotesk",sans-serif}nav a{font:500 15px Inter,sans-serif;margin-left:18px;color:#c9d1dd}main{max-width:720px;margin:0 auto;padding:32px 20px 60px}h1{font:700 clamp(30px,5vw,44px)/1.1 "Space Grotesk",sans-serif;margin:0 0 18px}h2{font:600 22px "Space Grotesk",sans-serif;margin:34px 0 8px}.big{display:inline-block;margin:22px 0;padding:12px 20px;border-radius:999px;background:#ffb547;color:#1a1206;font-weight:600;text-decoration:none}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #1c2333;text-align:left}small,.note{color:#97a2b2}</style>
+</head><body><header><a href="/${fr ? 'fr/' : ''}">closestasteroid</a><nav><a href="/${fr ? 'fr/passages/' : 'flybys/'}">${fr ? 'Passages' : 'Flybys'}</a><a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a><a href="/${twin}">${fr ? 'EN' : 'FR'}</a></nav></header><main>${body}</main><footer style="max-width:720px;margin:0 auto;padding:0 20px 40px;color:#97a2b2;font-size:14px"><a href="/${fr ? 'fr/mentions-legales/' : 'legal/'}">${fr ? 'Mentions légales et confidentialité' : 'Legal notice and privacy'}</a> · <a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a></footer></body></html>`;
 const extra = [];
 const byAst = {};
 for (const e of arch) {
@@ -105,6 +104,37 @@ for (const fr of [false, true]) {
   const rowsH = arch.slice().reverse().map(a => `<tr><td>${dateTxt(a.date, fr)}</td><td>${cell(a)}</td><td>${cell(a.ca)}</td></tr>`).join('');
   const body = `<h1>${esc(title)}</h1><p>${esc(desc)}</p><table><tr><th>${fr ? 'Jour' : 'Day'}</th><th>${fr ? 'Le plus proche de la Terre' : 'Closest to Earth'}</th><th>${fr ? 'Passage le plus proche du jour' : 'Closest flyby of the day'}</th></tr>${rowsH}</table><a class="big" href="/${fr ? 'fr/' : ''}">${fr ? 'Voir l’astéroïde du jour en 3D' : 'See today’s asteroid in 3D'}</a>`;
   fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body)); extra.push({ path, twin, fr });
+}
+
+// ---------- legal notice + privacy (French law LCEN + GDPR), EN and FR
+const ED = { name: 'Romain Boucher', addr: '26 rue la Beurron, 78790 Arnouville-lès-Mantes, France', tel: '+33 6 76 98 27 19', telFr: '06 76 98 27 19', mail: 'monpotagerenpoche.app@gmail.com', siren: '999 739 048', siret: '999 739 048 00018' };
+const HOST = 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA · +1 650 319 8930 · <a href="https://www.cloudflare.com/">cloudflare.com</a>';
+for (const fr of [false, true]) {
+  const path = fr ? 'fr/mentions-legales/' : 'legal/', twin = fr ? 'legal/' : 'fr/mentions-legales/';
+  const title = fr ? 'Mentions légales et confidentialité' : 'Legal notice and privacy';
+  const desc = fr ? 'Éditeur, hébergeur et données personnelles de closestasteroid.com.' : 'Publisher, host and personal data at closestasteroid.com.';
+  const mail = `<a href="mailto:${ED.mail}">${ED.mail}</a>`;
+  const body = fr ? `<h1>${title}</h1>
+<h2>Éditeur du site</h2><p>${ED.name}, entrepreneur individuel (EI, micro-entreprise)<br>${ED.addr}<br>Téléphone : ${ED.telFr}<br>E-mail : ${mail}<br>SIREN ${ED.siren} · SIRET ${ED.siret}, immatriculé au Registre national des entreprises (RNE)<br>Directeur de la publication : ${ED.name}</p>
+<h2>Hébergeur</h2><p>${HOST}</p>
+<h2>Données personnelles</h2><p>Le site ne demande ni compte, ni inscription, ni formulaire. Il ne dépose aucun cookie publicitaire et ne vous suit pas d’un site à l’autre.</p>
+<p>Vos préférences (langue, mode fluide) sont gardées uniquement dans votre navigateur (stockage local). Elles ne nous sont jamais envoyées et vous pouvez les effacer en vidant les données du site dans votre navigateur.</p>
+<p>Comme tout hébergeur, Cloudflare traite techniquement votre adresse IP pour afficher les pages et protéger le site contre les abus. La fréquentation est mesurée sans cookie (Cloudflare Web Analytics), uniquement sous forme de statistiques globales qui ne permettent pas de vous identifier. Les polices de caractères sont hébergées sur le site lui-même : aucune requête n’est envoyée à Google Fonts.</p>
+<p>Si de la publicité est ajoutée au site, cette page sera mise à jour avant, et votre accord vous sera demandé avant tout cookie publicitaire.</p>
+<p>Vous disposez des droits d’accès, de rectification, d’effacement et d’opposition prévus par le RGPD : écrivez à ${mail}. Vous pouvez aussi adresser une réclamation à la <a href="https://www.cnil.fr/">CNIL</a>.</p>
+<h2>Contenus et données</h2><p>Les données des astéroïdes proviennent de la NASA/JPL (données publiques). Les textes, le code et les visuels créés pour le site appartiennent à l’éditeur. Les autres sources et leurs licences sont listées dans le site, rubrique « Crédits ». Les positions sont calculées à partir d’éléments orbitaux arrondis : c’est une visualisation, pas un outil scientifique ou de navigation.</p>
+<p class="note">Mise à jour : 6 décembre 2026.</p>`
+  : `<h1>${title}</h1>
+<h2>Publisher</h2><p>${ED.name}, sole trader (entrepreneur individuel, micro-entreprise, France)<br>${ED.addr}<br>Phone: ${ED.tel}<br>Email: ${mail}<br>SIREN ${ED.siren} · SIRET ${ED.siret}, French national business register (RNE)<br>Publication director: ${ED.name}</p>
+<h2>Host</h2><p>${HOST}</p>
+<h2>Personal data</h2><p>The site asks for no account, sign-up or form. It sets no advertising cookie and does not track you across sites.</p>
+<p>Your preferences (language, smooth mode) are kept only in your browser (local storage). They are never sent to us, and you can erase them by clearing this site’s data in your browser.</p>
+<p>Like any host, Cloudflare technically processes your IP address to serve pages and protect the site against abuse. Traffic is measured without cookies (Cloudflare Web Analytics), only as overall statistics that cannot identify you. Fonts are hosted on the site itself: no request is sent to Google Fonts.</p>
+<p>If advertising is added to the site, this page will be updated first, and your consent will be asked before any advertising cookie.</p>
+<p>You have the rights of access, correction, erasure and objection under the GDPR: write to ${mail}. You can also complain to the French data protection authority, the <a href="https://www.cnil.fr/">CNIL</a>.</p>
+<h2>Content and data</h2><p>Asteroid data comes from NASA/JPL (public data). Texts, code and visuals created for the site belong to the publisher. Other sources and their licences are listed in the site, under “Credits”. Positions are computed from rounded orbital elements: this is a visualisation, not a scientific or navigation tool.</p>
+<p class="note">Last updated: 6 December 2026.</p>`;
+  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body));
 }
 
 // for search engines

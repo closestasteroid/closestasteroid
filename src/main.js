@@ -1530,12 +1530,13 @@ function start() {
       ['d3-celestial — star and constellation data (O. Frohn)', 'https://github.com/ofrohn/d3-celestial', 'BSD-3-Clause'],
       ['Open Exoplanet Catalogue (H. Rein)', 'https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue', 'MIT'],
       ['three.js', 'https://threejs.org/', 'MIT'],
-      ['Inter, Space Grotesk (Google Fonts)', 'https://fonts.google.com/', 'SIL OFL 1.1']
+      ['Inter, Space Grotesk (Fontsource)', 'https://fontsource.org/', 'SIL OFL 1.1']
     ];
     ui.card.innerHTML = `<button class="x" id="cardClose" aria-label="${esc(t('close'))}">×</button><p class="eyebrow">${fr ? 'À propos' : 'About'}</p><h2>${fr ? 'Crédits et licences' : 'Credits and licences'}</h2>
       <p class="fact">${fr ? 'Les textures des petits corps, les galaxies dessinées et le code du site sont créés pour closestasteroid.com. Les sources ci-dessous sont libres d’usage, y compris commercial, à condition de les citer.' : 'Small-body textures, painted galaxies and the site’s code were made for closestasteroid.com. The sources below are free to use, commercially too, provided they are credited.'}</p>
       <ul class="cred">${L.map(([n, u, l]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a> · ${esc(l)}</li>`).join('')}</ul>
-      <p class="note">${fr ? 'Les positions sont calculées à partir d’éléments orbitaux arrondis : c’est une visualisation, pas un outil de navigation.' : 'Positions come from rounded orbital elements: this is a visualisation, not a navigation tool.'}</p>`;
+      <p class="note">${fr ? 'Les positions sont calculées à partir d’éléments orbitaux arrondis : c’est une visualisation, pas un outil de navigation.' : 'Positions come from rounded orbital elements: this is a visualisation, not a navigation tool.'}</p>
+      <p class="note"><a href="/${fr ? 'fr/mentions-legales/' : 'legal/'}">${fr ? 'Mentions légales et confidentialité' : 'Legal notice and privacy'}</a> · <a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a></p>`;
     $('#cardClose').onclick = closeCard;
   }
   function openFlybys() { if (conSel) highlightCon(null); cardHist('flybys'); cardBody = { flybys: true }; ui.card.hidden = false; renderCard(); ui.card.scrollTop = 0; ui.menu.hidden = true; ui.disp.hidden = true; }
