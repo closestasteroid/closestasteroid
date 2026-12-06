@@ -394,7 +394,8 @@ function start() {
   for (const c of SKY.c) skyLabels.push({ kind: 'con', rank: c[4], names: [c[0], c[1]], dir: radecToScene(c[2], c[3]), id: c[5] });
   const CON_ALIAS = { UMa: 'Big Dipper Plough Grande Casserole Chariot', UMi: 'Little Dipper Petite Casserole Petit Chariot Etoile polaire Polaris', Cru: 'Southern Cross Croix du Sud', Ori: 'Baudrier ceinture Orion belt' };
   const CON = {}; for (const c of SKY.c) CON[c[5]] = { names: [c[0].replace(/\s/g, ' '), c[1].replace(/\s/g, ' ')], id: c[5] };
-  for (const [id, segs] of SKY.l) if (CON[id]) CON[id].segs = segs;
+  for (const [id, segs] of SKY.l) if (CON[id]) CON[id].segs = (CON[id].segs || []).concat(segs); // Serpens comes in two parts (head and tail)
+  if (CON.Ser) CON.Ser.names[0] = 'Serpens';
   let conHi = null, conSel = null;
   function highlightCon(id) {
     if (conHi) { skyScene.remove(conHi); conHi.geometry.dispose(); conHi = null; }
@@ -1420,8 +1421,10 @@ function start() {
     if (mode === 'flight') return;
     const wasSurface = mode === 'surface';
     enterFree();
-    // north up, as on a sky chart
-    free.up.copy(Math.abs(h.dir.dot(CEL_N)) > 0.995 ? ECL_UP : CEL_N);
+    // north up, as on a sky chart (measured at the constellation itself, so it also works near the celestial poles)
+    const nUp = CEL_N.clone().addScaledVector(h.dir, -h.dir.dot(CEL_N));
+    if (nUp.lengthSq() < 1e-4) nUp.copy(ECL_UP).addScaledVector(h.dir, -h.dir.dot(ECL_UP));
+    free.up.copy(nUp.normalize());
     // something in the way? (standing on the asteroid, its ground hides half the sky): step off it, on the constellation's side
     let to = null;
     if (wasSurface) to = ast.node.position.clone().addScaledVector(h.dir, Math.max(astR * 8, 0.01));
@@ -1433,8 +1436,9 @@ function start() {
     // frame it in the part of the screen the card leaves free (above the card on a phone, left of it on a computer)
     const sr = ui.stage.getBoundingClientRect(), cr = ui.card.getBoundingClientRect(), sw = Math.max(1, sr.width), sh = Math.max(1, sr.height);
     let x0 = sr.left, x1 = sr.right, y0 = sr.top, y1 = sr.bottom;
-    for (const el of [document.querySelector('header'), ui.pill, $('#hud')]) { if (!el || el.hidden) continue; const r = el.getBoundingClientRect(); if (r.height && r.bottom < sr.top + sh * 0.4) y0 = Math.max(y0, r.bottom + 6); }
+    { const hd = document.querySelector('header'), r = hd && hd.getBoundingClientRect(); if (r && r.height && r.bottom < sr.top + sh * 0.4) y0 = Math.max(y0, r.bottom + 4); } // small texts over the sky can stay on top of the lines
     if (cr.width > sw * 0.6) y1 = Math.min(y1, cr.top - 6); else if (cr.width) x1 = Math.min(x1, cr.left - 6);
+    { const c = $('#controls'), r = c && c.offsetParent !== null && c.getBoundingClientRect(); if (r && r.height && r.top > y0 + 80 && r.top < y1 && r.left < x1) y1 = r.top - 6; } // the buttons at the bottom
     const visW = Math.max(80, x1 - x0), visH = Math.max(80, y1 - y0), aspect = sw / sh, need = h.ext * 2 * 1.3 / DEG;
     const fov1 = Math.min(100, Math.max(25, need * sh / visH, need / aspect * sw / visW));
     const tv = Math.tan(fov1 * DEG / 2), th = tv * aspect, e = need / 2 * DEG;
