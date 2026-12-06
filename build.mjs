@@ -130,7 +130,7 @@ for (const [en, frp, make] of GUIDES) for (const fr of [false, true]) {
 // ---------- records and coming big flybys (EN + FR), from data/extra.json (NASA/JPL, refreshed by the daily robot)
 if (EXTRA) {
   const R = 6371, dJ = (jd, fr) => new Date((jd - 2440587.5) * 86400000).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const nm = x => esc(x.name || x.des), sz = (x, fr) => x.des === '99942' ? '≈ 375 m' : x.h == null ? '?' : '≈ ' + fmtM(diam(x.h, 0.14), fr); // Apophis: measured size
+  const nm = x => esc((x.name || x.des).replace(/^\((.*)\)$/, '$1')), sz = (x, fr) => x.des === '99942' ? '≈ 375 m' : x.h == null ? '?' : '≈ ' + fmtM(diam(x.h, 0.14), fr); // Apophis: measured size
   const apoLink = (x, fr) => /Apophis/.test(x.name || '') ? `<a href="/${fr ? 'fr/guide-apophis-2029/' : 'apophis-2029-guide/'}">${nm(x)}</a>` : nm(x);
   const upd = fr => (fr ? 'Données : base des approches proches de la NASA/JPL, mise à jour le ' : 'Data: NASA/JPL Close-Approach Database, updated ') + dateTxt(EXTRA.updated, fr) + '.';
   const years = Object.keys(EXTRA.perYear).map(Number).sort((a, b) => a - b), thisYear = years[years.length - 1];
