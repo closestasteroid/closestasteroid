@@ -5,7 +5,9 @@
 import fs from 'fs';
 
 const DRY = process.argv.includes('--dry'), INTRO = process.argv.includes('--intro');
-const { BSKY_HANDLE, BSKY_APP_PASSWORD } = process.env;
+const BSKY_HANDLE = (process.env.BSKY_HANDLE || '').trim().replace(/^@/, '').replace(/^https?:\/\/(bsky\.app\/profile\/)?/, '').replace(/\/+$/, '').toLowerCase();
+const BSKY_APP_PASSWORD = (process.env.BSKY_APP_PASSWORD || '').trim();
+if (BSKY_HANDLE && BSKY_APP_PASSWORD) console.log('Bluesky: handle looks', BSKY_HANDLE === 'closestasteroid.com' ? 'right' : 'unexpected (' + BSKY_HANDLE.length + ' characters)', '· app password format', /^[a-z0-9]{4}(-[a-z0-9]{4}){3}$/.test(BSKY_APP_PASSWORD) ? 'OK' : 'unexpected (' + BSKY_APP_PASSWORD.length + ' characters)');
 if (!DRY && (!BSKY_HANDLE || !BSKY_APP_PASSWORD)) { console.log('Bluesky: no account configured yet, skipping'); process.exit(0); }
 
 const AU = 149597870.7, LD = 384400, SITE = 'https://closestasteroid.com';
