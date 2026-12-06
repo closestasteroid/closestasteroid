@@ -66,13 +66,14 @@ const num = (x, fr, d = 0) => x.toLocaleString(fr ? 'fr-FR' : 'en-GB', { maximum
 const fmtM = (m, fr) => m < 1000 ? num(m, fr, m < 10 ? 1 : 0) + ' m' : num(m / 1000, fr, 1) + ' km';
 const when = (jd, fr) => new Date((jd - 2440587.5) * 86400000).toLocaleString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
 const dateTxt = (d, fr) => new Date(d + 'T12:00:00Z').toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const EXTRA = fs.existsSync('data/extra.json') ? JSON.parse(fs.readFileSync('data/extra.json', 'utf8')) : null;
 const shell = (fr, path, twin, title, desc, body) => `<!DOCTYPE html><html lang="${fr ? 'fr' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}/${path}">
 <link rel="alternate" hreflang="${fr ? 'fr' : 'en'}" href="${SITE}/${path}"><link rel="alternate" hreflang="${fr ? 'en' : 'fr'}" href="${SITE}/${twin}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1508701247075470" crossorigin="anonymous"></script>
 <style>@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-weight:500;font-display:swap;src:url(/fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url(/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}body{margin:0;background:#04060c;color:#e8ecf2;font:17px/1.65 Inter,system-ui,sans-serif}a{color:#ffb547}header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid #1c2333}header a{color:#e8ecf2;text-decoration:none;font:700 20px "Space Grotesk",sans-serif}nav a{font:500 15px Inter,sans-serif;margin-left:18px;color:#c9d1dd}main{max-width:720px;margin:0 auto;padding:32px 20px 60px}h1{font:700 clamp(30px,5vw,44px)/1.1 "Space Grotesk",sans-serif;margin:0 0 18px}h2{font:600 22px "Space Grotesk",sans-serif;margin:34px 0 8px}.big{display:inline-block;margin:22px 0;padding:12px 20px;border-radius:999px;background:#ffb547;color:#1a1206;font-weight:600;text-decoration:none}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #1c2333;text-align:left}small,.note{color:#97a2b2}</style>
-</head><body><header><a href="/${fr ? 'fr/' : ''}">closestasteroid</a><nav><a href="/${fr ? 'fr/passages/' : 'flybys/'}">${fr ? 'Passages' : 'Flybys'}</a><a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a><a href="/${twin}">${fr ? 'EN' : 'FR'}</a></nav></header><main>${body}</main><footer style="max-width:720px;margin:0 auto;padding:0 20px 40px;color:#97a2b2;font-size:14px;line-height:2">${(fr ? [['fr/taille-des-asteroides/', 'Taille des astéroïdes'], ['fr/asteroides-dangereux/', 'Sont-ils dangereux ?'], ['fr/guide-apophis-2029/', 'Apophis 2029'], ['fr/a-propos/', 'À propos']] : [['how-big-are-asteroids/', 'How big are asteroids?'], ['are-asteroids-dangerous/', 'Are they dangerous?'], ['apophis-2029-guide/', 'Apophis 2029 guide'], ['about/', 'About']]).map(([u, l]) => `<a href="/${u}">${l}</a>`).join(' · ')}<br><a href="/${fr ? 'fr/mentions-legales/' : 'legal/'}">${fr ? 'Mentions légales et confidentialité' : 'Legal notice and privacy'}</a> · <a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a></footer></body></html>`;
+</head><body><header><a href="/${fr ? 'fr/' : ''}">closestasteroid</a><nav><a href="/${fr ? 'fr/passages/' : 'flybys/'}">${fr ? 'Passages' : 'Flybys'}</a><a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a><a href="/${twin}">${fr ? 'EN' : 'FR'}</a></nav></header><main>${body}</main><footer style="max-width:720px;margin:0 auto;padding:0 20px 40px;color:#97a2b2;font-size:14px;line-height:2">${(fr ? [['fr/taille-des-asteroides/', 'Taille des astéroïdes'], ['fr/asteroides-dangereux/', 'Sont-ils dangereux ?'], ...(EXTRA ? [['fr/passages-les-plus-proches/', 'Records'], ['fr/prochains-grands-passages/', 'Prochains grands passages']] : []), ['fr/guide-apophis-2029/', 'Apophis 2029'], ['fr/a-propos/', 'À propos']] : [['how-big-are-asteroids/', 'How big are asteroids?'], ['are-asteroids-dangerous/', 'Are they dangerous?'], ...(EXTRA ? [['closest-asteroid-flybys-ever/', 'Records'], ['coming-asteroid-flybys/', 'Big flybys coming']] : []), ['apophis-2029-guide/', 'Apophis 2029 guide'], ['about/', 'About']]).map(([u, l]) => `<a href="/${u}">${l}</a>`).join(' · ')}<br><a href="/${fr ? 'fr/mentions-legales/' : 'legal/'}">${fr ? 'Mentions légales et confidentialité' : 'Legal notice and privacy'}</a> · <a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a></footer></body></html>`;
 const extra = [];
 const byAst = {};
 for (const e of arch) {
@@ -124,6 +125,74 @@ for (const fr of [false, true]) {
 for (const [en, frp, make] of GUIDES) for (const fr of [false, true]) {
   const path = fr ? frp : en, twin = fr ? en : frp, p = make(fr, { num, fmtM, diam, near });
   fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, p.title, p.desc, p.body)); extra.push({ path, twin, fr });
+}
+
+// ---------- records and coming big flybys (EN + FR), from data/extra.json (NASA/JPL, refreshed by the daily robot)
+if (EXTRA) {
+  const R = 6371, dJ = (jd, fr) => new Date((jd - 2440587.5) * 86400000).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const nm = x => esc(x.name || x.des), sz = (x, fr) => x.des === '99942' ? '≈ 375 m' : x.h == null ? '?' : '≈ ' + fmtM(diam(x.h, 0.14), fr); // Apophis: measured size
+  const apoLink = (x, fr) => /Apophis/.test(x.name || '') ? `<a href="/${fr ? 'fr/guide-apophis-2029/' : 'apophis-2029-guide/'}">${nm(x)}</a>` : nm(x);
+  const upd = fr => (fr ? 'Données : base des approches proches de la NASA/JPL, mise à jour le ' : 'Data: NASA/JPL Close-Approach Database, updated ') + dateTxt(EXTRA.updated, fr) + '.';
+  const years = Object.keys(EXTRA.perYear).map(Number).sort((a, b) => a - b), thisYear = years[years.length - 1];
+  const rec = EXTRA.records, top = rec[0];
+  for (const fr of [false, true]) {
+    // records
+    {
+      const path = fr ? 'fr/passages-les-plus-proches/' : 'closest-asteroid-flybys-ever/', twin = fr ? 'closest-asteroid-flybys-ever/' : 'fr/passages-les-plus-proches/';
+      const title = fr ? 'Les astéroïdes passés le plus près de la Terre : le classement' : 'Closest asteroid flybys ever recorded: the nearest misses';
+      const desc = fr ? `Les ${rec.length} passages d’astéroïdes les plus proches jamais mesurés, dont ${top.des} à ${num(top.dist * AU - R, true)} km d’altitude, et combien passent chaque année plus près que la Lune. Données NASA/JPL.` : `The ${rec.length} closest asteroid flybys ever measured, including ${top.des} only ${num(top.dist * AU - R, false)} km above the surface, and how many pass closer than the Moon each year. NASA/JPL data.`;
+      const rows = rec.map((x, i) => `<tr><td>${i + 1}</td><td>${nm(x)}<br><small>${dJ(x.jd, fr)}</small></td><td>${num(x.dist * AU - R, fr)} km</td><td>${sz(x, fr)}</td></tr>`).join('');
+      const yr = years.filter(y => y >= 2005).map(y => `<tr><td>${y}${y === thisYear ? (fr ? ' (en cours)' : ' (so far)') : ''}</td><td>${num(EXTRA.perYear[y], fr)}</td></tr>`).join('');
+      const body = fr ? `<h1>Les astéroïdes passés le plus près de la Terre</h1>
+<p>Le record appartient à <strong>${nm(top)}</strong> : le ${dJ(top.jd, true)}, il est passé à seulement <strong>${num(top.dist * AU - R, true)} km au-dessus de la surface</strong>, ${top.dist * AU - R < 36000 ? 'plus bas que les satellites géostationnaires (36 000 km)' : ''}. Il mesurait environ ${fmtM(diam(top.h, 0.14), true)}. Voici les ${rec.length} passages les plus proches jamais mesurés, sans compter les quelques petits objets qui ont réellement touché l’atmosphère.</p>
+<table><tr><th>#</th><th>Astéroïde et date</th><th>Altitude au plus près</th><th>Taille estimée</th></tr>${rows}</table>
+<p class="note">Altitude = distance au centre de la Terre moins son rayon (6 371 km). La taille est estimée d’après l’éclat (albédo 0,14).</p>
+<h2>Pourquoi tous ces records sont-ils récents ?</h2><p>Ces petits astéroïdes de quelques mètres sont invisibles tant qu’ils ne sont pas tout près. Ils passaient déjà avant, mais personne ne les voyait. Depuis les années 2000, des programmes de surveillance automatiques (Catalina, Pan-STARRS, ATLAS…) scrutent le ciel chaque nuit et en trouvent de plus en plus, souvent quelques heures ou quelques jours avant leur passage.</p>
+<h2>Combien d’astéroïdes passent plus près que la Lune chaque année ?</h2><p>Depuis 2000, la NASA/JPL a enregistré <strong>${num(EXTRA.nearTotal, true)} passages</strong> plus proches que la Lune (384 400 km). Le nombre augmente chaque année, non pas parce qu’il y en a plus, mais parce qu’on les détecte mieux.</p>
+<table><tr><th>Année</th><th>Passages plus proches que la Lune</th></tr>${yr}</table>
+<h2>Et ceux qui ont touché la Terre ?</h2><p>Quelques très petits astéroïdes ont été repérés juste avant d’entrer dans l’atmosphère. Le premier fut 2008 TC3, qui s’est désintégré au-dessus du Soudan en octobre 2008 en laissant des météorites dans le désert. Des objets de cette taille se brisent ou brûlent très haut dans l’atmosphère : ils ne représentent pas de danger au sol. Pour en savoir plus : <a href="/fr/asteroides-dangereux/">les astéroïdes sont-ils dangereux ?</a></p>
+<h2>Le passage d’aujourd’hui</h2><p>Chaque jour, closestasteroid.com vous place debout sur l’astéroïde le plus proche de la Terre, à sa vraie taille. Les prochains passages connus sont ici : <a href="/fr/prochains-grands-passages/">les prochains grands passages</a>.</p><a class="big" href="/fr/">Voir l’astéroïde du jour en 3D</a>
+<p class="note">${upd(true)}</p>`
+        : `<h1>Closest asteroid flybys ever recorded</h1>
+<p>The record belongs to <strong>${nm(top)}</strong>: on ${dJ(top.jd, false)} it passed just <strong>${num(top.dist * AU - R, false)} km above the surface</strong>${top.dist * AU - R < 36000 ? ', lower than geostationary satellites (36,000 km)' : ''}. It was about ${fmtM(diam(top.h, 0.14), false)} across. Here are the ${rec.length} closest flybys ever measured, not counting the few tiny objects that actually hit the atmosphere.</p>
+<table><tr><th>#</th><th>Asteroid and date</th><th>Height at closest</th><th>Estimated size</th></tr>${rows}</table>
+<p class="note">Height = distance from Earth’s centre minus its radius (6,371 km). Size estimated from brightness (albedo 0.14).</p>
+<h2>Why are all these records recent?</h2><p>Asteroids a few metres wide are invisible until they are very close. They passed before too, but nobody saw them. Since the 2000s, automatic sky surveys (Catalina, Pan-STARRS, ATLAS…) scan the sky every night and find more and more of them, often only hours or days before they pass.</p>
+<h2>How many asteroids pass closer than the Moon each year?</h2><p>Since 2000, NASA/JPL has recorded <strong>${num(EXTRA.nearTotal, false)} flybys</strong> closer than the Moon (384,400 km). The number grows every year — not because there are more of them, but because we detect them better.</p>
+<table><tr><th>Year</th><th>Flybys closer than the Moon</th></tr>${yr}</table>
+<h2>What about the ones that hit?</h2><p>A few very small asteroids have been spotted just before entering the atmosphere. The first was 2008 TC3, which broke up over Sudan in October 2008, scattering meteorites across the desert. Objects this small break up or burn high in the atmosphere and are no danger on the ground. More: <a href="/are-asteroids-dangerous/">are asteroids dangerous?</a></p>
+<h2>Today’s flyby</h2><p>Every day, closestasteroid.com puts you on the asteroid closest to Earth, at its real size. Known flybys ahead: <a href="/coming-asteroid-flybys/">big asteroid flybys coming up</a>.</p><a class="big" href="/">See today’s asteroid in 3D</a>
+<p class="note">${upd(false)}</p>`;
+      fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body)); extra.push({ path, twin, fr });
+    }
+    // coming big flybys
+    {
+      const path = fr ? 'fr/prochains-grands-passages/' : 'coming-asteroid-flybys/', twin = fr ? 'coming-asteroid-flybys/' : 'fr/prochains-grands-passages/';
+      const up = EXTRA.upcoming, inMoon = up.filter(x => x.dist * AU < LD), big = up.filter(x => x.h != null && x.h <= 22 && x.dist * AU >= LD).sort((a, b) => a.h - b.h).slice(0, 25).sort((a, b) => a.jd - b.jd);
+      const y0 = new Date((up[0].jd - 2440587.5) * 86400000).getUTCFullYear(), y1 = new Date((up[up.length - 1].jd - 2440587.5) * 86400000).getUTCFullYear();
+      const row = x => `<tr><td>${dJ(x.jd, fr)}</td><td>${apoLink(x, fr)}</td><td>${num(x.dist * AU, fr)} km<br><small>${num(x.dist * AU / LD, fr, 2)} ${fr ? 'DL' : 'LD'}</small></td><td>${sz(x, fr)}</td></tr>`;
+      const th = fr ? '<tr><th>Date</th><th>Astéroïde</th><th>Distance au centre de la Terre</th><th>Taille estimée</th></tr>' : '<tr><th>Date</th><th>Asteroid</th><th>Distance from Earth’s centre</th><th>Estimated size</th></tr>';
+      const title = fr ? `Prochains grands passages d’astéroïdes près de la Terre (${y0}–${y1})` : `Big asteroid flybys coming up (${y0}–${y1})`;
+      const desc = fr ? `Les astéroïdes connus qui passeront plus près que la Lune, et les plus gros passages des 10 prochaines années, avec date, distance et taille. Données NASA/JPL mises à jour chaque jour.` : `Known asteroids that will pass closer than the Moon, and the biggest flybys of the next 10 years, with date, distance and size. NASA/JPL data updated daily.`;
+      const body = fr ? `<h1>Les prochains grands passages d’astéroïdes</h1>
+<p>Voici les passages déjà connus pour les dix prochaines années : d’abord ceux qui passeront plus près que la Lune, puis les plus gros astéroïdes (environ 100 m et plus) qui passeront à moins de 20 fois la distance de la Lune. Aucun ne touchera la Terre.</p>
+<h2>Plus près que la Lune</h2><table>${th}${inMoon.map(row).join('')}</table>
+<p class="note">La plupart des petits astéroïdes ne sont découverts que quelques jours avant leur passage : cette liste s’allonge donc en permanence. Les passages de la quinzaine sont ici : <a href="/fr/passages/">passages des prochains jours</a>.</p>
+<h2>Les plus gros passages</h2><table>${th}${big.map(row).join('')}</table>
+<p>Le plus spectaculaire sera celui d’<a href="/fr/guide-apophis-2029/">Apophis le 13 avril 2029</a> : un astéroïde d’environ 375 m qui passera plus bas que les satellites géostationnaires, visible à l’œil nu depuis l’Europe.</p>
+<p>Pour comparer avec le passé : <a href="/fr/passages-les-plus-proches/">les passages les plus proches jamais mesurés</a>.</p><a class="big" href="/fr/">Voir l’astéroïde du jour en 3D</a>
+<p class="note">${upd(true)} DL = distance Terre–Lune (384 400 km). Taille estimée d’après l’éclat (albédo 0,14) : la vraie taille peut être jusqu’à deux fois plus petite ou plus grande.</p>`
+        : `<h1>Big asteroid flybys coming up</h1>
+<p>These are the flybys already known for the next ten years: first those passing closer than the Moon, then the biggest asteroids (about 100 m or more) passing within 20 times the Moon’s distance. None of them will hit Earth.</p>
+<h2>Closer than the Moon</h2><table>${th}${inMoon.map(row).join('')}</table>
+<p class="note">Most small asteroids are only discovered a few days before they pass, so this list keeps growing. This fortnight’s flybys are here: <a href="/flybys/">flybys of the coming days</a>.</p>
+<h2>The biggest flybys</h2><table>${th}${big.map(row).join('')}</table>
+<p>The most spectacular will be <a href="/apophis-2029-guide/">Apophis on 13 April 2029</a>: an asteroid about 375 m wide passing lower than geostationary satellites, visible to the naked eye from Europe.</p>
+<p>To compare with the past: <a href="/closest-asteroid-flybys-ever/">the closest flybys ever measured</a>.</p><a class="big" href="/">See today’s asteroid in 3D</a>
+<p class="note">${upd(false)} LD = Earth–Moon distance (384,400 km). Size estimated from brightness (albedo 0.14): the real size can be up to about twice smaller or larger.</p>`;
+      fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body)); extra.push({ path, twin, fr });
+    }
+  }
 }
 
 // ---------- legal notice + privacy (French law LCEN + GDPR), EN and FR

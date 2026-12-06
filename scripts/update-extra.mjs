@@ -6,10 +6,10 @@ import fs from 'fs';
 const day = (d, n) => new Date(d.getTime() + n * 86400000).toISOString().slice(0, 10);
 const now = new Date(), today = day(now, 0), LD_AU = 384400 / 149597870.7;
 const get = async q => {
-  const res = await fetch('https://ssd-api.jpl.nasa.gov/cad.api?body=Earth&' + q, { headers: { 'User-Agent': 'closestasteroid.com data update (github.com/closestasteroid)' } });
+  const res = await fetch('https://ssd-api.jpl.nasa.gov/cad.api?body=Earth&fullname=true&' + q, { headers: { 'User-Agent': 'closestasteroid.com data update (github.com/closestasteroid)' } });
   if (!res.ok) throw new Error('NASA/JPL ' + res.status + ' for ' + q);
   const j = await res.json(), f = Object.fromEntries(j.fields.map((k, i) => [k, i]));
-  return (j.data || []).map(r => ({ des: r[f.des], jd: +r[f.jd], dist: +r[f.dist], v: +r[f.v_rel], h: r[f.h] == null ? null : +r[f.h] }));
+  return (j.data || []).map(r => ({ des: r[f.des], name: (r[f.fullname] || r[f.des]).trim(), jd: +r[f.jd], dist: +r[f.dist], v: +r[f.v_rel], h: r[f.h] == null ? null : +r[f.h] }));
 };
 try {
   // closest recorded flybys (not counting the few that hit), within ~45,000 km of Earth's centre

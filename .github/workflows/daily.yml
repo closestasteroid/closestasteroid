@@ -30,3 +30,9 @@ jobs:
       - name: Tell search engines (IndexNow), once Cloudflare has published
         if: steps.save.outputs.changed == 'yes'
         run: sleep 240 && node scripts/indexnow.mjs || true
+      - name: Post today's asteroid on Bluesky (skipped until the account secrets exist)
+        if: steps.save.outputs.changed == 'yes'
+        env:
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+        run: node scripts/bluesky.mjs || true
