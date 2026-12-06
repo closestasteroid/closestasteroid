@@ -1,0 +1,26 @@
+name: Daily NASA update
+on:
+  schedule:
+    - cron: '17 3 * * *'   # every day, 03:17 UTC
+  workflow_dispatch: {}    # "Run workflow" button for a manual update
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Fetch NASA/JPL close approaches
+        run: node scripts/update-data.mjs
+      - name: Check the site still builds
+        run: node build.mjs
+      - name: Save the new data (Cloudflare Pages then rebuilds the site)
+        run: |
+          git config user.name "closestasteroid-bot"
+          git config user.email "bot@closestasteroid.com"
+          git add src/cad.json data/archive.json
+          git diff --cached --quiet || (git commit -m "Daily NASA data $(date -u +%F)" && git push)

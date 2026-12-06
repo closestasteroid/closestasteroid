@@ -1,0 +1,17 @@
+{
+  "name": "closestasteroid",
+  "version": "1.0.0",
+  "description": "Stand on the closest asteroid to Earth today, in 3D",
+  "scripts": {
+    "build": "node build.mjs",
+    "update": "node scripts/update-data.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  },
+  "private": true
+}
