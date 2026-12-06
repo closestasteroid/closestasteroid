@@ -1,3 +1,4 @@
+import { GUIDES } from './src/pages.mjs';
 import { build } from 'esbuild';
 import fs from 'fs';
 // One 3D app, published as several real pages (for Google): English and French, home, Apophis 2029 and flybys.
@@ -47,7 +48,7 @@ const AU = 149597870.7, LD = 384400;
 const arch = fs.existsSync('data/archive.json') ? JSON.parse(fs.readFileSync('data/archive.json', 'utf8')) : [];
 const slug = d => d.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const diam = (H, p) => 1329 / Math.sqrt(p) * Math.pow(10, -H / 5) * 1000; // metres
-const REFS = [[1.7, 'a person', 'une personne'], [4.5, 'a car', 'une voiture'], [12, 'a bus', 'un bus'], [30, 'a blue whale', 'une baleine bleue'], [93, 'the Statue of Liberty', 'la statue de la Liberté'], [330, 'the Eiffel Tower', 'la tour Eiffel'], [828, 'the Burj Khalifa', 'la Burj Khalifa']];
+const REFS = [[1.7, 'a person', 'une personne'], [4.5, 'a car', 'une voiture'], [12, 'a bus', 'un bus'], [30, 'a blue whale', 'une baleine bleue'], [45, 'a 15-storey building', 'un immeuble de 15 étages'], [93, 'the Statue of Liberty', 'la statue de la Liberté'], [330, 'the Eiffel Tower', 'la tour Eiffel'], [828, 'the Burj Khalifa', 'la Burj Khalifa']];
 const near = m => REFS.reduce((a, b) => (Math.abs(Math.log(b[0] / m)) < Math.abs(Math.log(a[0] / m)) ? b : a));
 const num = (x, fr, d = 0) => x.toLocaleString(fr ? 'fr-FR' : 'en-GB', { maximumFractionDigits: d, minimumFractionDigits: d });
 const fmtM = (m, fr) => m < 1000 ? num(m, fr, m < 10 ? 1 : 0) + ' m' : num(m / 1000, fr, 1) + ' km';
@@ -58,7 +59,7 @@ const shell = (fr, path, twin, title, desc, body) => `<!DOCTYPE html><html lang=
 <link rel="alternate" hreflang="${fr ? 'fr' : 'en'}" href="${SITE}/${path}"><link rel="alternate" hreflang="${fr ? 'en' : 'fr'}" href="${SITE}/${twin}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-weight:500;font-display:swap;src:url(/fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url(/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}body{margin:0;background:#04060c;color:#e8ecf2;font:17px/1.65 Inter,system-ui,sans-serif}a{color:#ffb547}header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid #1c2333}header a{color:#e8ecf2;text-decoration:none;font:700 20px "Space Grotesk",sans-serif}nav a{font:500 15px Inter,sans-serif;margin-left:18px;color:#c9d1dd}main{max-width:720px;margin:0 auto;padding:32px 20px 60px}h1{font:700 clamp(30px,5vw,44px)/1.1 "Space Grotesk",sans-serif;margin:0 0 18px}h2{font:600 22px "Space Grotesk",sans-serif;margin:34px 0 8px}.big{display:inline-block;margin:22px 0;padding:12px 20px;border-radius:999px;background:#ffb547;color:#1a1206;font-weight:600;text-decoration:none}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #1c2333;text-align:left}small,.note{color:#97a2b2}</style>
-</head><body><header><a href="/${fr ? 'fr/' : ''}">closestasteroid</a><nav><a href="/${fr ? 'fr/passages/' : 'flybys/'}">${fr ? 'Passages' : 'Flybys'}</a><a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a><a href="/${twin}">${fr ? 'EN' : 'FR'}</a></nav></header><main>${body}</main><footer style="max-width:720px;margin:0 auto;padding:0 20px 40px;color:#97a2b2;font-size:14px"><a href="/${fr ? 'fr/mentions-legales/' : 'legal/'}">${fr ? 'Mentions légales et confidentialité' : 'Legal notice and privacy'}</a> · <a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a></footer></body></html>`;
+</head><body><header><a href="/${fr ? 'fr/' : ''}">closestasteroid</a><nav><a href="/${fr ? 'fr/passages/' : 'flybys/'}">${fr ? 'Passages' : 'Flybys'}</a><a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a><a href="/${twin}">${fr ? 'EN' : 'FR'}</a></nav></header><main>${body}</main><footer style="max-width:720px;margin:0 auto;padding:0 20px 40px;color:#97a2b2;font-size:14px;line-height:2">${(fr ? [['fr/taille-des-asteroides/', 'Taille des astéroïdes'], ['fr/asteroides-dangereux/', 'Sont-ils dangereux ?'], ['fr/guide-apophis-2029/', 'Apophis 2029'], ['fr/a-propos/', 'À propos']] : [['how-big-are-asteroids/', 'How big are asteroids?'], ['are-asteroids-dangerous/', 'Are they dangerous?'], ['apophis-2029-guide/', 'Apophis 2029 guide'], ['about/', 'About']]).map(([u, l]) => `<a href="/${u}">${l}</a>`).join(' · ')}<br><a href="/${fr ? 'fr/mentions-legales/' : 'legal/'}">${fr ? 'Mentions légales et confidentialité' : 'Legal notice and privacy'}</a> · <a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a></footer></body></html>`;
 const extra = [];
 const byAst = {};
 for (const e of arch) {
@@ -104,6 +105,12 @@ for (const fr of [false, true]) {
   const rowsH = arch.slice().reverse().map(a => `<tr><td>${dateTxt(a.date, fr)}</td><td>${cell(a)}</td><td>${cell(a.ca)}</td></tr>`).join('');
   const body = `<h1>${esc(title)}</h1><p>${esc(desc)}</p><table><tr><th>${fr ? 'Jour' : 'Day'}</th><th>${fr ? 'Le plus proche de la Terre' : 'Closest to Earth'}</th><th>${fr ? 'Passage le plus proche du jour' : 'Closest flyby of the day'}</th></tr>${rowsH}</table><a class="big" href="/${fr ? 'fr/' : ''}">${fr ? 'Voir l’astéroïde du jour en 3D' : 'See today’s asteroid in 3D'}</a>`;
   fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body)); extra.push({ path, twin, fr });
+}
+
+// ---------- evergreen guides (EN + FR)
+for (const [en, frp, make] of GUIDES) for (const fr of [false, true]) {
+  const path = fr ? frp : en, twin = fr ? en : frp, p = make(fr, { num, fmtM, diam, near });
+  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, p.title, p.desc, p.body)); extra.push({ path, twin, fr });
 }
 
 // ---------- legal notice + privacy (French law LCEN + GDPR), EN and FR

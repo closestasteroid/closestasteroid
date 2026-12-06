@@ -23,4 +23,8 @@ jobs:
           git config user.name "closestasteroid-bot"
           git config user.email "bot@closestasteroid.com"
           git add src/cad.json data/archive.json
-          git diff --cached --quiet || (git commit -m "Daily NASA data $(date -u +%F)" && git push)
+          git diff --cached --quiet && echo "changed=no" >> $GITHUB_OUTPUT || (git commit -m "Daily NASA data $(date -u +%F)" && git push && echo "changed=yes" >> $GITHUB_OUTPUT)
+        id: save
+      - name: Tell search engines (IndexNow), once Cloudflare has published
+        if: steps.save.outputs.changed == 'yes'
+        run: sleep 240 && node scripts/indexnow.mjs || true
