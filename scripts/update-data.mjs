@@ -24,6 +24,11 @@ const distNow = r => Math.hypot(r[2] * AU, r[3] * (jdNow - r[1]) * 86400);
 const best = rows.reduce((a, b) => (distNow(b) < distNow(a) ? b : a));
 const archFile = 'data/archive.json', arch = fs.existsSync(archFile) ? JSON.parse(fs.readFileSync(archFile, 'utf8')) : [];
 const today = now.toISOString().slice(0, 10);
-if (!arch.some(a => a.date === today)) arch.push({ date: today, des: best[0], jd: best[1], dist: best[2], v: best[3], h: best[4], nowKm: Math.round(distNow(best)) });
+// the other usual question: which asteroid makes its closest approach today (UTC day)?
+const caRow = rows.filter(r => new Date((r[1] - 2440587.5) * 86400000).toISOString().slice(0, 10) === today).sort((a, b) => a[2] - b[2])[0];
+const ca = caRow ? { des: caRow[0], jd: caRow[1], dist: caRow[2], v: caRow[3], h: caRow[4] } : null;
+let e = arch.find(a => a.date === today);
+if (!e) arch.push(e = { date: today, des: best[0], jd: best[1], dist: best[2], v: best[3], h: best[4], nowKm: Math.round(distNow(best)) });
+if (!e.ca && ca) e.ca = ca;
 fs.writeFileSync(archFile, JSON.stringify(arch, null, 1) + '\n');
-console.log(rows.length, 'approaches; closest today:', best[0], Math.round(distNow(best)), 'km');
+console.log(rows.length, 'approaches; closest now:', e.des, '; closest flyby today:', ca ? ca.des : 'none');

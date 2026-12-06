@@ -61,26 +61,38 @@ const shell = (fr, path, twin, title, desc, body) => `<!DOCTYPE html><html lang=
 <style>body{margin:0;background:#04060c;color:#e8ecf2;font:17px/1.65 Inter,system-ui,sans-serif}a{color:#ffb547}header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid #1c2333}header a{color:#e8ecf2;text-decoration:none;font:700 20px "Space Grotesk",sans-serif}nav a{font:500 15px Inter,sans-serif;margin-left:18px;color:#c9d1dd}main{max-width:720px;margin:0 auto;padding:32px 20px 60px}h1{font:700 clamp(30px,5vw,44px)/1.1 "Space Grotesk",sans-serif;margin:0 0 18px}h2{font:600 22px "Space Grotesk",sans-serif;margin:34px 0 8px}.big{display:inline-block;margin:22px 0;padding:12px 20px;border-radius:999px;background:#ffb547;color:#1a1206;font-weight:600;text-decoration:none}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #1c2333;text-align:left}small,.note{color:#97a2b2}</style>
 </head><body><header><a href="/${fr ? 'fr/' : ''}">closestasteroid</a><nav><a href="/${fr ? 'fr/passages/' : 'flybys/'}">${fr ? 'Passages' : 'Flybys'}</a><a href="/${fr ? 'fr/archives/' : 'archive/'}">${fr ? 'Archives' : 'Archive'}</a><a href="/${twin}">${fr ? 'EN' : 'FR'}</a></nav></header><main>${body}</main></body></html>`;
 const extra = [];
-const byAst = {}; for (const a of arch) (byAst[a.des] = byAst[a.des] || []).push(a);
-for (const [des, days] of Object.entries(byAst)) {
-  const a = days[0], past = a.jd < Date.now() / 86400000 + 2440587.5, km = a.dist * AU, lo = diam(a.h, 0.25), hi = diam(a.h, 0.05), mid = diam(a.h, 0.14), ref = near(mid), s = slug(des);
+const byAst = {};
+for (const e of arch) {
+  (byAst[e.des] = byAst[e.des] || { a: e, now: [], ca: [] }).now.push(e);
+  if (e.ca) (byAst[e.ca.des] = byAst[e.ca.des] || { a: e.ca, now: [], ca: [] }).ca.push(e);
+}
+const apath = (des, fr) => `/${fr ? 'fr/asteroide/' : 'asteroid/'}${slug(des)}/`;
+for (const [des, { a, now: nowDays, ca: caDays }] of Object.entries(byAst)) {
+  const past = a.jd < Date.now() / 86400000 + 2440587.5, km = a.dist * AU, lo = diam(a.h, 0.25), hi = diam(a.h, 0.05), mid = diam(a.h, 0.14), ref = near(mid), s = slug(des);
+  const first = (nowDays[0] || caDays[0]).date;
   for (const fr of [false, true]) {
     const path = fr ? `fr/asteroide/${s}/` : `asteroid/${s}/`, twin = fr ? `asteroid/${s}/` : `fr/asteroide/${s}/`;
-    const dl = days.map(d => dateTxt(d.date, fr)).join(', ');
-    const title = fr ? `${des} : l’astéroïde le plus proche de la Terre le ${dateTxt(a.date, true)}` : `${des}: the closest asteroid to Earth on ${dateTxt(a.date, false)}`;
-    const desc = fr ? `${des} est passé à ${num(km, true)} km de la Terre (${num(km / LD, true, 2)} fois la distance Terre-Lune), à ${num(a.v, true, 1)} km/s. Taille, comparaison et vue 3D.` : `${des} passed ${num(km, false)} km from Earth (${num(km / LD, false, 2)} times the Earth–Moon distance) at ${num(a.v, false, 1)} km/s. Size, comparison and 3D view.`;
+    const list = ds => ds.map(d => dateTxt(d.date, fr)).join(', ');
+    const title = fr ? `Astéroïde ${des} : taille, distance et passage près de la Terre (${dateTxt(first, true)})` : `Asteroid ${des}: size, distance and Earth flyby (${dateTxt(first, false)})`;
+    const desc = fr ? `${des} ${past ? 'est passé' : 'passera'} à ${num(km, true)} km de la Terre (${num(km / LD, true, 2)} fois la distance Terre-Lune), à ${num(a.v, true, 1)} km/s. Taille, comparaison et vue 3D.` : `${des} ${past ? 'passed' : 'will pass'} ${num(km, false)} km from Earth (${num(km / LD, false, 2)} times the Earth–Moon distance) at ${num(a.v, false, 1)} km/s. Size, comparison and 3D view.`;
+    const roles = [];
+    if (nowDays.length) roles.push(fr ? `Le ${esc(list(nowDays))}, <strong>${esc(des)}</strong> était l’astéroïde connu le plus proche de la Terre.` : `On ${esc(list(nowDays))}, <strong>${esc(des)}</strong> was the closest known asteroid to Earth.`);
+    if (caDays.length) roles.push(fr ? `Le ${esc(list(caDays))}, <strong>${esc(des)}</strong> ${past ? 'a fait' : 'fait'} le passage le plus proche de la journée.` : `On ${esc(list(caDays))}, <strong>${esc(des)}</strong> ${past ? 'made' : 'makes'} the closest flyby of the day.`);
+    const others = [];
+    for (const d of nowDays) if (d.ca && d.ca.des !== des) others.push(fr ? `Ce jour-là, le passage le plus proche de la journée était celui de <a href="${apath(d.ca.des, true)}">${esc(d.ca.des)}</a>.` : `That day, the closest flyby of the day was made by <a href="${apath(d.ca.des, false)}">${esc(d.ca.des)}</a>.`);
+    for (const d of caDays) if (d.des !== des) others.push(fr ? `Ce jour-là, l’astéroïde le plus proche de la Terre était <a href="${apath(d.des, true)}">${esc(d.des)}</a> : passé plus tôt, il était encore plus près.` : `That day, the closest asteroid to Earth was <a href="${apath(d.des, false)}">${esc(d.des)}</a>: it had passed earlier and was still nearer.`);
     const safe = hi < 25 ? (fr ? ' Un objet de cette taille se désintégrerait très probablement dans l’atmosphère s’il la rencontrait.' : ' An object this small would most likely burn up in the atmosphere if it ever hit it.') : '';
-    const body = fr ? `<h1>${esc(title)}</h1>
-<p>Le ${esc(dl)}, l’astéroïde géocroiseur <strong>${esc(des)}</strong> était l’astéroïde connu le plus proche de la Terre. ${past ? 'Il est passé' : 'Il passera'} au plus près le <strong>${esc(when(a.jd, true))}</strong>, à <strong>${num(km, true)} km</strong> de la Terre, soit ${num(km / LD, true, 2)} fois la distance Terre-Lune, à ${num(a.v, true, 1)} km/s par rapport à la Terre.</p>
+    const body = fr ? `<h1>Astéroïde ${esc(des)}</h1>
+<p>${roles.join(' ')} Il ${past ? 'est passé' : 'passera'} au plus près le <strong>${esc(when(a.jd, true))}</strong>, à <strong>${num(km, true)} km</strong> de la Terre, soit ${num(km / LD, true, 2)} fois la distance Terre-Lune, à ${num(a.v, true, 1)} km/s par rapport à la Terre. ${others.join(' ')}</p>
 <h2>Quelle est sa taille ?</h2><p>On estime sa taille d’après son éclat (magnitude absolue H = ${num(a.h, true, 1)}) : entre ${fmtM(lo, true)} et ${fmtM(hi, true)}, le plus probablement environ ${fmtM(mid, true)}, une taille comparable à ${ref[2]}. Sa forme réelle n’est pas connue.</p>
 <h2>Est-il dangereux ?</h2><p>Non : ${past ? 'il est passé' : 'il passera'} ${km < LD ? 'plus près que la Lune, mais sans toucher la Terre' : 'plus loin que la Lune'}.${safe}</p>
-<h2>Le voir en 3D</h2><p>Sur closestasteroid.com, vous êtes debout sur l’astéroïde le plus proche du jour, à sa vraie taille, avec la Terre dans le ciel.</p><a class="big" href="/fr/">Voir l’astéroïde du jour en 3D</a>
+<h2>Le voir en 3D</h2><p>Sur closestasteroid.com, vous êtes debout sur l’astéroïde le plus proche du moment, à sa vraie taille, avec la Terre dans le ciel.</p><a class="big" href="/fr/">Voir l’astéroïde du moment en 3D</a>
 <p class="note">Données : <a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(des)}">NASA/JPL, base des petits corps</a> et base des approches proches. Taille estimée avec un albédo de 0,05 à 0,25.</p>`
-      : `<h1>${esc(title)}</h1>
-<p>On ${esc(dl)}, the near-Earth asteroid <strong>${esc(des)}</strong> was the closest known asteroid to Earth. ${past ? 'It made' : 'It will make'} its closest approach on <strong>${esc(when(a.jd, false))}</strong>, <strong>${num(km, false)} km</strong> from Earth — ${num(km / LD, false, 2)} times the Earth–Moon distance — at ${num(a.v, false, 1)} km/s relative to Earth.</p>
+      : `<h1>Asteroid ${esc(des)}</h1>
+<p>${roles.join(' ')} It ${past ? 'made' : 'will make'} its closest approach on <strong>${esc(when(a.jd, false))}</strong>, <strong>${num(km, false)} km</strong> from Earth — ${num(km / LD, false, 2)} times the Earth–Moon distance — at ${num(a.v, false, 1)} km/s relative to Earth. ${others.join(' ')}</p>
 <h2>How big is it?</h2><p>Its size is estimated from its brightness (absolute magnitude H = ${num(a.h, false, 1)}): between ${fmtM(lo, false)} and ${fmtM(hi, false)} across, most likely about ${fmtM(mid, false)} — roughly the size of ${ref[1]}. Its real shape is unknown.</p>
 <h2>Is it dangerous?</h2><p>No: ${past ? 'it passed' : 'it will pass'} ${km < LD ? 'closer than the Moon, but without hitting Earth' : 'farther away than the Moon'}.${safe}</p>
-<h2>See it in 3D</h2><p>On closestasteroid.com you stand on the day’s closest asteroid, at its real size, with Earth hanging in the sky.</p><a class="big" href="/">See today’s asteroid in 3D</a>
+<h2>See it in 3D</h2><p>On closestasteroid.com you stand on the asteroid closest to Earth right now, at its real size, with Earth hanging in the sky.</p><a class="big" href="/">See it in 3D</a>
 <p class="note">Data: <a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(des)}">NASA/JPL Small-Body Database</a> and Close-Approach Data. Size estimated with an albedo of 0.05 to 0.25.</p>`;
     fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body)); extra.push({ path, twin, fr });
   }
@@ -88,9 +100,10 @@ for (const [des, days] of Object.entries(byAst)) {
 for (const fr of [false, true]) {
   const path = fr ? 'fr/archives/' : 'archive/', twin = fr ? 'archive/' : 'fr/archives/';
   const title = fr ? 'Archives : l’astéroïde le plus proche de la Terre, jour après jour' : 'Archive: the closest asteroid to Earth, day by day';
-  const desc = fr ? 'Chaque jour, l’astéroïde connu le plus proche de la Terre, sa distance et sa taille, d’après la NASA/JPL.' : 'Every day, the closest known asteroid to Earth, its distance and size, from NASA/JPL data.';
-  const rowsH = arch.slice().reverse().map(a => `<tr><td>${dateTxt(a.date, fr)}</td><td><a href="/${fr ? 'fr/asteroide/' : 'asteroid/'}${slug(a.des)}/">${esc(a.des)}</a></td><td>${num(a.dist * AU, fr)} km</td><td>≈ ${fmtM(diam(a.h, 0.14), fr)}</td></tr>`).join('');
-  const body = `<h1>${esc(title)}</h1><p>${esc(desc)}</p><table><tr><th>${fr ? 'Jour' : 'Day'}</th><th>${fr ? 'Astéroïde' : 'Asteroid'}</th><th>${fr ? 'Au plus près' : 'Closest approach'}</th><th>${fr ? 'Taille' : 'Size'}</th></tr>${rowsH}</table><a class="big" href="/${fr ? 'fr/' : ''}">${fr ? 'Voir l’astéroïde du jour en 3D' : 'See today’s asteroid in 3D'}</a>`;
+  const desc = fr ? 'Chaque jour, l’astéroïde connu le plus proche de la Terre et le passage le plus proche de la journée (distance minimale et taille), d’après la NASA/JPL.' : 'Every day, the closest known asteroid to Earth and the closest flyby of the day (minimum distance and size), from NASA/JPL data.';
+  const cell = x => x ? `<a href="${apath(x.des, fr)}">${esc(x.des)}</a><br><small>${num(x.dist * AU, fr)} km · ≈ ${fmtM(diam(x.h, 0.14), fr)}</small>` : '–';
+  const rowsH = arch.slice().reverse().map(a => `<tr><td>${dateTxt(a.date, fr)}</td><td>${cell(a)}</td><td>${cell(a.ca)}</td></tr>`).join('');
+  const body = `<h1>${esc(title)}</h1><p>${esc(desc)}</p><table><tr><th>${fr ? 'Jour' : 'Day'}</th><th>${fr ? 'Le plus proche de la Terre' : 'Closest to Earth'}</th><th>${fr ? 'Passage le plus proche du jour' : 'Closest flyby of the day'}</th></tr>${rowsH}</table><a class="big" href="/${fr ? 'fr/' : ''}">${fr ? 'Voir l’astéroïde du jour en 3D' : 'See today’s asteroid in 3D'}</a>`;
   fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body)); extra.push({ path, twin, fr });
 }
 

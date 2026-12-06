@@ -78,6 +78,8 @@ nav .soon small{font-size:11px;margin-left:4px;opacity:.8}
 #heroDist{font-size:clamp(18px,2vw,22px);color:#d6dce5}
 #heroLd{font-size:clamp(15px,1.6vw,18px);color:var(--muted)}
 #heroCA{font-size:clamp(13px,1.3vw,15px);color:var(--muted);margin-top:2px!important}
+.todaybtn[hidden]{display:none!important}
+.todaybtn{font-size:clamp(13px,1.3vw,15px)!important;color:var(--accent,#ffb547)!important;margin-top:4px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 h1.eyebrow{font-weight:500}
 .namebtn{all:unset;pointer-events:auto;cursor:pointer;font:inherit;letter-spacing:inherit}.namebtn:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}.namebtn:focus-visible{outline:2px solid var(--amber)}
 .stats{display:flex;gap:24px;margin:14px 0 0;padding:0}
@@ -150,6 +152,7 @@ body.ready #loader{opacity:0}
   #heroDist{font-size:14px}
   #heroLd{font-size:12px}
   #heroCA{font-size:11px}
+  .todaybtn{font-size:11px!important}
   .stats{gap:16px;margin-top:8px}
   .stats dt{font-size:11px}
   .stats dd{font-size:13px}
@@ -192,6 +195,7 @@ body.ready #loader{opacity:0}
   <p id="heroDist"></p>
   <p id="heroLd"></p>
   <p id="heroCA"></p>
+  <p><button id="heroToday" class="namebtn todaybtn" hidden></button></p>
   <dl class="stats">
     <div><dt data-t="size"></dt><dd id="statSize"></dd></div>
     <div><dt data-t="speed"></dt><dd id="statSpeed"></dd></div>
