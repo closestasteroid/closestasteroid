@@ -1001,6 +1001,7 @@ function start() {
   // ---------- free flight ("Street View of the sky")
   const free = { fwd: new V3(0, 0, -1), up: new V3(0, 1, 0), keys: new Set(), pad: new Set(), hop: null, nearest: null };
   const ECL_UP = new V3(0, 1, 0);
+  const CEL_N = radecToScene(0, 90); // celestial north pole
   function nearestBody() {
     let best = null, bd = Infinity;
     for (const b of bodies) { if (b.type === 'dso') continue; const d = camera.position.distanceTo(b.node.position) - b.R; if (d < bd) { bd = d; best = b; } } // galaxies and nebulae are too big and diffuse to set the travel speed
@@ -1407,13 +1408,46 @@ function start() {
   function openCard(b) { if (conSel) highlightCon(null); cardHist(b !== ast ? b.id : ''); cardBody = b; ui.card.hidden = false; renderCard(); ui.card.scrollTop = 0; ui.menu.hidden = true; ui.disp.hidden = true; }
   function openCon(id) {
     // constellations are shapes seen from Earth: if we are out among the stars, come home first
-    if (camera.position.distanceTo(sunPos) > 3e12 && mode !== 'flight') { backToAsteroid(); pendingCon = id; return; }
+    // (we fly to Earth's neighbourhood, with Earth behind us, rather than back onto the asteroid)
+    if (camera.position.distanceTo(sunPos) > 3e12 && mode !== 'flight') {
+      const h0 = highlightCon(id); highlightCon(null); if (!h0) return;
+      closeCard(); pendingCon = id;
+      fly({ T: earth.node.position.clone(), u: h0.dir.clone(), d: earth.R * 14, up: CEL_N.clone(), fov: 45 }, 5000, () => enterOrbit(earth, false));
+      refreshUI(); return;
+    }
     const h = highlightCon(id); if (!h) return;
     cardHist(''); cardBody = { con: id }; ui.card.hidden = false; renderCard(); ui.card.scrollTop = 0; ui.menu.hidden = true; ui.disp.hidden = true;
     if (mode === 'flight') return;
+    const wasSurface = mode === 'surface';
     enterFree();
-    const aspect = ui.stage.clientWidth / Math.max(1, stageH()), need = h.ext * 2 * 1.35 / DEG, fov1 = Math.min(100, Math.max(25, aspect < 1 ? need / aspect : need));
-    free.look = { f0: free.fwd.clone(), f1: h.dir.clone(), fov0: camera.fov, fov1, t0: performance.now(), dur: 1600 };
+    // north up, as on a sky chart
+    free.up.copy(Math.abs(h.dir.dot(CEL_N)) > 0.995 ? ECL_UP : CEL_N);
+    // something in the way? (standing on the asteroid, its ground hides half the sky): step off it, on the constellation's side
+    let to = null;
+    if (wasSurface) to = ast.node.position.clone().addScaledVector(h.dir, Math.max(astR * 8, 0.01));
+    else for (const b of bodies) {
+      if (b.type === 'dso' || !b.node.visible) continue;
+      const oc = b.node.position.clone().sub(camera.position), tt = oc.dot(h.dir);
+      if (tt > 0 && oc.lengthSq() - tt * tt < (b.R * 1.1) ** 2) { to = b.node.position.clone().addScaledVector(h.dir, Math.max(b.R * 4, b === ast ? 0.01 : b.R + 50)); break; }
+    }
+    // frame it in the part of the screen the card leaves free (above the card on a phone, left of it on a computer)
+    const sr = ui.stage.getBoundingClientRect(), cr = ui.card.getBoundingClientRect(), sw = Math.max(1, sr.width), sh = Math.max(1, sr.height);
+    let x0 = sr.left, x1 = sr.right, y0 = sr.top, y1 = sr.bottom;
+    for (const el of [document.querySelector('header'), ui.pill, $('#hud')]) { if (!el || el.hidden) continue; const r = el.getBoundingClientRect(); if (r.height && r.bottom < sr.top + sh * 0.4) y0 = Math.max(y0, r.bottom + 6); }
+    if (cr.width > sw * 0.6) y1 = Math.min(y1, cr.top - 6); else if (cr.width) x1 = Math.min(x1, cr.left - 6);
+    const visW = Math.max(80, x1 - x0), visH = Math.max(80, y1 - y0), aspect = sw / sh, need = h.ext * 2 * 1.3 / DEG;
+    const fov1 = Math.min(100, Math.max(25, need * sh / visH, need / aspect * sw / visW));
+    const tv = Math.tan(fov1 * DEG / 2), th = tv * aspect, e = need / 2 * DEG;
+    // when it is too big for the free area, keep its top (or left) edge in view and let the card cover the rest
+    const lim = (c, edge, t) => Math.min(c, Math.tan(Math.atan(edge * t) - e) / t);
+    const vs = sh > sw ? 0.44 : 0; // on a phone the picture is already pushed up while a card is open (viewShift, 22 % of the height)
+    const cx = ((x0 + x1) / 2 - sr.left) / sw * 2 - 1, cy = 1 - ((y0 + y1) / 2 - sr.top) / sh * 2 - vs, ex = (x1 - sr.left) / sw * 2 - 1, ey = 1 - (y1 - sr.top) / sh * 2 - vs;
+    const nx = Math.min(-lim(-cx, 1, th), (cx + ex) / 2), ny = Math.max(lim(cy, 1 - (y0 - sr.top) / sh * 2 - vs, tv), (cy + ey) / 2); // its centre never goes behind the card
+    const right = new V3().crossVectors(h.dir, free.up).normalize(), upv = new V3().crossVectors(right, h.dir);
+    const f1 = h.dir.clone().addScaledVector(right, -nx * th).addScaledVector(upv, -ny * tv).normalize();
+    const t0 = performance.now();
+    free.look = { f0: free.fwd.clone(), f1, fov0: camera.fov, fov1, t0, dur: 1600 };
+    if (to) free.hop = { from: camera.position.clone(), to, f0: free.fwd.clone(), f1, t0, dur: 1600 };
   }
   // each opened card is a step in the browser history: the Back button (phone or browser) closes it instead of leaving the site
   function cardHist(hash) {
