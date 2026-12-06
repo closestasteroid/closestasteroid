@@ -4,7 +4,7 @@
 //        node scripts/bluesky.mjs --dry  → only prints the post
 import fs from 'fs';
 
-const DRY = process.argv.includes('--dry');
+const DRY = process.argv.includes('--dry'), INTRO = process.argv.includes('--intro');
 const { BSKY_HANDLE, BSKY_APP_PASSWORD } = process.env;
 if (!DRY && (!BSKY_HANDLE || !BSKY_APP_PASSWORD)) { console.log('Bluesky: no account configured yet, skipping'); process.exit(0); }
 
@@ -23,11 +23,17 @@ if (e.ca && e.ca.des !== e.des) lines.push(`Closest flyby today: ${e.ca.des}, ${
 lines.push('Stand on it in 3D, at real size:');
 const tags = ['asteroid', 'space', 'astronomy'];
 let text = lines.join('\n') + '\n' + url + '\n' + tags.map(t => '#' + t).join(' ');
+let linkUrl = url, cardTitle = `Asteroid ${e.des}: size, distance and Earth flyby`;
+if (INTRO) { // one-off welcome post, pinned on the profile
+  linkUrl = SITE + '/'; cardTitle = 'Closest Asteroid to Earth Today – live 3D view';
+  text = "Hello Bluesky! Every day, this account posts the asteroid that is closest to Earth right now, from NASA/JPL data.\nOn closestasteroid.com you can stand on it in 3D, at its real size, with Earth hanging in the sky. Most days it's a rock the size of a car.\n" + tags.map(t => '#' + t).join(' ');
+}
 
 // facets: Bluesky needs byte positions for links and hashtags
 const enc = new TextEncoder(), bytePos = i => enc.encode(text.slice(0, i)).length;
 const facets = [];
-const ui = text.indexOf(url); facets.push({ index: { byteStart: bytePos(ui), byteEnd: bytePos(ui + url.length) }, features: [{ $type: 'app.bsky.richtext.facet#link', uri: url }] });
+const linkText = INTRO ? 'closestasteroid.com' : url, ui = text.indexOf(linkText);
+facets.push({ index: { byteStart: bytePos(ui), byteEnd: bytePos(ui + linkText.length) }, features: [{ $type: 'app.bsky.richtext.facet#link', uri: linkUrl }] });
 for (const t of tags) { const i = text.lastIndexOf('#' + t); facets.push({ index: { byteStart: bytePos(i), byteEnd: bytePos(i + t.length + 1) }, features: [{ $type: 'app.bsky.richtext.facet#tag', tag: t }] }); }
 if ([...text].length > 300) { console.error('post too long', [...text].length); process.exit(1); }
 if (DRY) { console.log(text + '\n(' + [...text].length + ' characters)'); process.exit(0); }
@@ -42,11 +48,17 @@ try {
   const s = await call('com.atproto.server.createSession', { identifier: BSKY_HANDLE, password: BSKY_APP_PASSWORD });
   // do not post twice the same day
   const feed = await (await fetch(`${API}app.bsky.feed.getAuthorFeed?actor=${s.did}&limit=5`, { headers: { Authorization: 'Bearer ' + s.accessJwt } })).json();
-  if ((feed.feed || []).some(p => p.post?.record?.text?.includes(e.des) && (p.post.record.createdAt || '').slice(0, 10) === new Date().toISOString().slice(0, 10))) { console.log('Bluesky: already posted today'); process.exit(0); }
+  if (INTRO && (feed.feed || []).some(p => p.post?.record?.text?.startsWith('Hello Bluesky'))) { console.log('Bluesky: welcome post already there'); process.exit(0); }
+  if (!INTRO && (feed.feed || []).some(p => p.post?.record?.text?.includes(e.des) && (p.post.record.createdAt || '').slice(0, 10) === new Date().toISOString().slice(0, 10))) { console.log('Bluesky: already posted today'); process.exit(0); }
   let thumb;
   try { thumb = (await call('com.atproto.repo.uploadBlob', fs.readFileSync('public/og.jpg'), s.accessJwt, 'image/jpeg')).blob; } catch (err) { console.error('no thumbnail:', err.message); }
   const record = { $type: 'app.bsky.feed.post', text, facets, langs: ['en'], createdAt: new Date().toISOString(),
-    embed: { $type: 'app.bsky.embed.external', external: { uri: url, title: `Asteroid ${e.des}: size, distance and Earth flyby`, description: 'Stand on the asteroid closest to Earth today, in 3D, at its real size. Updated daily from NASA/JPL data.', ...(thumb ? { thumb } : {}) } } };
+    embed: { $type: 'app.bsky.embed.external', external: { uri: linkUrl, title: cardTitle, description: 'Stand on the asteroid closest to Earth today, in 3D, at its real size. Updated daily from NASA/JPL data.', ...(thumb ? { thumb } : {}) } } };
   const out = await call('com.atproto.repo.createRecord', { repo: s.did, collection: 'app.bsky.feed.post', record }, s.accessJwt);
   console.log('Bluesky: posted', out.uri);
+  if (INTRO) { // pin it on the profile
+    const prof = await (await fetch(`${API}com.atproto.repo.getRecord?repo=${s.did}&collection=app.bsky.actor.profile&rkey=self`, { headers: { Authorization: 'Bearer ' + s.accessJwt } })).json();
+    await call('com.atproto.repo.putRecord', { repo: s.did, collection: 'app.bsky.actor.profile', rkey: 'self', swapRecord: prof.cid, record: { ...prof.value, pinnedPost: { uri: out.uri, cid: out.cid } } }, s.accessJwt);
+    console.log('Bluesky: pinned');
+  }
 } catch (err) { console.error('Bluesky post failed:', err.message); }

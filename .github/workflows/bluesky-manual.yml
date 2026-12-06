@@ -1,0 +1,20 @@
+name: Bluesky post (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'daily = today''s asteroid, intro = pinned welcome post'
+        default: daily
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Post
+        env:
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+        run: node scripts/bluesky.mjs ${{ github.event.inputs.mode == 'intro' && '--intro' || '' }}
