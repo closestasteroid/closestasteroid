@@ -2,7 +2,10 @@ name: Daily NASA update
 on:
   schedule:
     - cron: '17 3 * * *'   # every day, 03:17 UTC
-  workflow_dispatch: {}    # "Run workflow" button for a manual update
+  workflow_dispatch: {}    # "Run workflow" button; also called on time every day by an outside wake-up (GitHub's own schedule can run hours late)
+concurrency:               # the wake-up and the GitHub schedule may both fire: run one at a time
+  group: daily-update
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -30,8 +33,7 @@ jobs:
       - name: Tell search engines (IndexNow), once Cloudflare has published
         if: steps.save.outputs.changed == 'yes'
         run: sleep 240 && node scripts/indexnow.mjs || true
-      - name: Post today's asteroid on Bluesky (skipped until the account secrets exist)
-        if: steps.save.outputs.changed == 'yes'
+      - name: Post today's asteroid on Bluesky (every day, even without new data; the script never posts twice the same day)
         env:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
