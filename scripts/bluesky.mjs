@@ -20,7 +20,14 @@ const like = m => REFS.reduce((a, b) => (Math.abs(Math.log(b[0] / m)) < Math.abs
 
 const arch = JSON.parse(fs.readFileSync('data/archive.json', 'utf8')), e = arch[arch.length - 1];
 const nowKm = e.nowKm || e.dist * AU, size = diam(e.h), url = `${SITE}/asteroid/${slug(e.des)}/`;
-const lines = [`Closest asteroid to Earth right now: ${e.des}, about ${fmtM(size)} wide (${like(size)}), ${fmtKm(nowKm)} away${nowKm < LD ? ' — closer than the Moon' : ` (${(nowKm / LD).toFixed(1)}× the Moon's distance)`}.`];
+const moon = km => km < LD ? ' — closer than the Moon' : ` (${(km / LD).toFixed(1)}× the Moon's distance)`;
+// if today's asteroid already made its closest pass more than an hour ago (late or manual post), "right now" would be wrong: say when it passed
+const caMs = e.ca ? (e.ca.jd - 2440587.5) * 864e5 : 0, caKm = e.ca ? e.ca.dist * AU : 0;
+const passed = e.ca && e.ca.des === e.des && Date.now() - caMs > 36e5;
+const caTime = new Date(caMs).toISOString().slice(11, 16) + ' UTC';
+const lines = passed
+  ? [`Closest asteroid to Earth today: ${e.des}, about ${fmtM(size)} wide (${like(size)}). It flew past at ${fmtKm(caKm)} at ${caTime}${moon(caKm)}.`]
+  : [`Closest asteroid to Earth right now: ${e.des}, about ${fmtM(size)} wide (${like(size)}), ${fmtKm(nowKm)} away${moon(nowKm)}.`];
 if (e.ca && e.ca.des !== e.des) lines.push(`Closest flyby today: ${e.ca.des}, ${fmtKm(e.ca.dist * AU)} from Earth.`);
 lines.push('Stand on it in 3D, at real size:');
 const tags = ['asteroid', 'space', 'astronomy'];
