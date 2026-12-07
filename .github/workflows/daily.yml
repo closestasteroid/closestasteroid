@@ -23,11 +23,13 @@ jobs:
         run: node scripts/update-extra.mjs || true
       - name: Check the site still builds
         run: node build.mjs
+      - name: Preview picture of today's asteroid (screenshot of the home page; never blocks the update)
+        run: node scripts/snapshot.mjs || true
       - name: Save the new data (Cloudflare Pages then rebuilds the site)
         run: |
           git config user.name "closestasteroid-bot"
           git config user.email "bot@closestasteroid.com"
-          git add src/cad.json data/
+          git add src/cad.json data/ public/og.jpg public/og.json
           git diff --cached --quiet && echo "changed=no" >> $GITHUB_OUTPUT || (git commit -m "Daily NASA data $(date -u +%F)" && git push && echo "changed=yes" >> $GITHUB_OUTPUT)
         id: save
       - name: Tell search engines (IndexNow), once Cloudflare has published
@@ -37,10 +39,4 @@ jobs:
         env:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
-        run: node scripts/bluesky.mjs || true
-      - name: Post on Bluesky (only if the account secrets exist)
-        if: steps.save.outputs.changed == 'yes'
-        env:
-          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
-          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
         run: node scripts/bluesky.mjs || true
