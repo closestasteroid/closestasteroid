@@ -1003,6 +1003,10 @@ function start() {
   const free = { fwd: new V3(0, 0, -1), up: new V3(0, 1, 0), keys: new Set(), pad: new Set(), hop: null, nearest: null };
   const ECL_UP = new V3(0, 1, 0);
   const CEL_N = radecToScene(0, 90); // celestial north pole
+  // Aim the camera from a direction only. camera.lookAt(position + dir) breaks far from the Sun: at 1e15 km a
+  // double can no longer hold "position + 1", so the view snapped in steps and the mouse could not turn it smoothly.
+  const _aimM = new THREE.Matrix4(), _O = new V3();
+  function aim(dir, up) { camera.up.copy(up); _aimM.lookAt(_O, dir, up); camera.quaternion.setFromRotationMatrix(_aimM); }
   function nearestBody() {
     let best = null, bd = Infinity;
     for (const b of bodies) { if (b.type === 'dso') continue; const d = camera.position.distanceTo(b.node.position) - b.R; if (d < bd) { bd = d; best = b; } } // galaxies and nebulae are too big and diffuse to set the travel speed
@@ -1052,7 +1056,7 @@ function start() {
       const d = camera.position.distanceTo(b.node.position), min = b.R * 1.002 + (b === ast ? EYE : 0.002);
       if (d < min) camera.position.sub(b.node.position).setLength(min).add(b.node.position);
     }
-    camera.up.copy(free.up); camera.lookAt(tmp.copy(camera.position).add(free.fwd));
+    aim(free.fwd, free.up);
   }
   function hopToward(x, y) {
     const r = cv.getBoundingClientRect(), ndc = new THREE.Vector2((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
@@ -1077,7 +1081,7 @@ function start() {
     const T = _fT.copy(f.from.T).lerp(f.to.T, kt), d = Math.exp(Math.log(f.from.d) + (Math.log(f.to.d) - Math.log(f.from.d)) * k);
     const q = _fQ.setFromUnitVectors(f.from.u, f.to.u), u = _fU.copy(f.from.u).applyQuaternion(_fQ2.identity().slerp(q, k));
     camera.position.copy(T).add(u.multiplyScalar(d)); camera.up.copy(f.from.up).lerp(f.to.up, k).normalize();
-    camera.fov = f.from.fov + (f.to.fov - f.from.fov) * k; camera.updateProjectionMatrix(); camera.lookAt(T);
+    camera.fov = f.from.fov + (f.to.fov - f.from.fov) * k; camera.updateProjectionMatrix(); aim(tmp.copy(u).negate(), camera.up);
     if (x >= 1) { flight = null; f.done(); }
   }
   // realistic framing: bigger objects look bigger on arrival (size^0.25), the card gives the exact ratio
