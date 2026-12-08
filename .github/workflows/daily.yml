@@ -40,3 +40,24 @@ jobs:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
         run: node scripts/bluesky.mjs || true
+      - name: Post the same message on Mastodon (does nothing until the secret MASTODON_TOKEN exists; never posts twice the same day)
+        env:
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+        run: node scripts/mastodon.mjs || true
+      - name: Get back the latest Threads token (kept encrypted in the Actions cache, see scripts/threads.mjs)
+        uses: actions/cache/restore@v4
+        with:
+          path: .threads-token.enc
+          key: threads-token-${{ github.run_id }}
+          restore-keys: threads-token-
+      - name: Post the same message on Threads (does nothing until the secret THREADS_TOKEN exists; never posts twice the same day)
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: node scripts/threads.mjs || true
+      - name: Keep the refreshed Threads token for tomorrow
+        if: always() && hashFiles('.threads-token.enc') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .threads-token.enc
+          key: threads-token-${{ github.run_id }}-${{ github.run_attempt }}

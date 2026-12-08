@@ -1,10 +1,14 @@
-name: Bluesky post (manual)
+name: Social post (manual)
+# Posts by hand on one network or all of them. The scripts never post the daily message twice the same day.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'daily = today''s asteroid, intro = pinned welcome post'
+        description: 'daily = today''s asteroid, intro = welcome post'
         default: daily
+      network:
+        description: 'bluesky, mastodon, threads or all'
+        default: bluesky
 jobs:
   post:
     runs-on: ubuntu-latest
@@ -13,8 +17,33 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Post
+      - name: Post on Bluesky
+        if: github.event.inputs.network == 'bluesky' || github.event.inputs.network == 'all'
         env:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
         run: node scripts/bluesky.mjs ${{ github.event.inputs.mode == 'intro' && '--intro' || '' }}
+      - name: Post on Mastodon
+        if: github.event.inputs.network == 'mastodon' || github.event.inputs.network == 'all'
+        env:
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+        run: node scripts/mastodon.mjs ${{ github.event.inputs.mode == 'intro' && '--intro' || '' }}
+      - name: Get back the latest Threads token
+        if: github.event.inputs.network == 'threads' || github.event.inputs.network == 'all'
+        uses: actions/cache/restore@v4
+        with:
+          path: .threads-token.enc
+          key: threads-token-${{ github.run_id }}
+          restore-keys: threads-token-
+      - name: Post on Threads
+        if: github.event.inputs.network == 'threads' || github.event.inputs.network == 'all'
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: node scripts/threads.mjs ${{ github.event.inputs.mode == 'intro' && '--intro' || '' }}
+      - name: Keep the refreshed Threads token
+        if: always() && hashFiles('.threads-token.enc') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .threads-token.enc
+          key: threads-token-${{ github.run_id }}-${{ github.run_attempt }}
