@@ -1739,7 +1739,7 @@ function start() {
     ui.search.placeholder = t('searchPh'); ui.search.setAttribute('aria-label', t('searchPh'));
     const dkm = distNow(row, jdNow());
     $('#heroNameBtn').textContent = AST.des; $('#heroNameBtn').setAttribute('aria-label', t('astCard', { n: AST.des })); $('#heroCA').textContent = t('heroCA', { d: fmtKm(AST.dMin), w: fmtWhen(AST.jdCA) });
-    { const r = TODAY_CA || NEXT_CA, b = $('#heroToday'); b.hidden = !r || r[0] === AST.des; if (r) b.textContent = t(TODAY_CA ? 'todayCA' : 'nextCA', { n: r[0], d: fmtKm(r[2] * AU), w: TODAY_CA ? new Date((r[1] - 2440587.5) * 86400000).toLocaleTimeString(lang === 'fr' ? 'fr-FR' : 'en-GB', { hour: '2-digit', minute: '2-digit' }) : fmtWhen(r[1]) }); } $('#pillName').textContent = AST.des;
+    { const r = TODAY_CA || NEXT_CA, b = $('#heroToday'); b.hidden = !r || r[0] === AST.des; if (r) b.textContent = t(TODAY_CA ? 'todayCA' : 'nextCA', { n: r[0], d: fmtKm(r[2] * AU), w: TODAY_CA ? new Date((r[1] - 2440587.5) * 86400000).toLocaleTimeString(lang === 'fr' ? 'fr-FR' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }) : fmtWhen(r[1]) }); } $('#pillName').textContent = AST.des;
     $('#heroDist').textContent = t('fromEarth', { d: fmtKm(dkm) }); $('#heroLd').textContent = t('ld', { x: nf(dkm / LD, 1) });
     $('#statSize').textContent = '≈ ' + fmtM(AST.Dkm * 1000); $('#statSpeed').textContent = nf(AST.v, 1) + ' km/s'; $('#statData').textContent = t('snap');
     $('#pillDist').textContent = fmtKm(dkm);
