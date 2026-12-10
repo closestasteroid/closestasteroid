@@ -6,7 +6,7 @@
 // ACCOUNT is the only X account allowed to connect: anybody else's sign-in is refused and its token revoked,
 // so nobody can use this app (and its paid credits) for another account.
 export const CLIENT_ID = '';
-export const ACCOUNT = 'closestasteroid';
+export const ACCOUNT = 'asteroidtoday';
 export const REDIRECT = 'https://closestasteroid.com/x-connect/callback';
 // The /x-connect page is LOCKED: it only works with ?key=<connect key>, a long random key that Claude gives Romain in the chat
 // when he needs to (re)connect. Only its SHA-256 is stored here (useless without the key). Empty = page closed for everybody.

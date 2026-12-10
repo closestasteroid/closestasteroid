@@ -62,7 +62,7 @@ try {
       break;
     } catch (err) { console.log('X: a refresh token did not work (' + (cand === stored ? 'cached' : 'secret') + '):', err.message.slice(0, 120)); }
   }
-  if (!access) throw new Error('no working token: open https://closestasteroid.com/x-connect, connect @closestasteroid and paste the new code in the GitHub secret X_REFRESH_TOKEN');
+  if (!access) throw new Error('no working token: ask Claude for the private /x-connect link, connect @asteroidtoday and paste the new code in the GitHub secret X_REFRESH_TOKEN');
   const auth = { Authorization: 'Bearer ' + access };
   if (!st.userId) { const me = await api('users/me', { headers: auth }); st.userId = me.data.id; st.username = me.data.username; save(st); }
   console.log('X: logged in as @' + st.username);
