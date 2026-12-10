@@ -45,6 +45,22 @@ jobs:
           MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
           MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
         run: node scripts/mastodon.mjs || true
+      - name: Get back the latest X token (kept encrypted in the Actions cache, see scripts/x.mjs)
+        uses: actions/cache/restore@v4
+        with:
+          path: .x-token.enc
+          key: x-token-${{ github.run_id }}
+          restore-keys: x-token-
+      - name: Post the same message on X, with today's picture and no link (does nothing until the secret X_REFRESH_TOKEN exists; never posts twice the same day)
+        env:
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+        run: node scripts/x.mjs || true
+      - name: Keep the new X token for tomorrow
+        if: always() && hashFiles('.x-token.enc') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .x-token.enc
+          key: x-token-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Get back the latest Threads token (kept encrypted in the Actions cache, see scripts/threads.mjs)
         uses: actions/cache/restore@v4
         with:

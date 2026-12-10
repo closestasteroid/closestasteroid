@@ -7,7 +7,7 @@ on:
         description: 'daily = today''s asteroid, intro = welcome post'
         default: daily
       network:
-        description: 'bluesky, mastodon, threads or all'
+        description: 'bluesky, mastodon, threads, x or all'
         default: bluesky
 jobs:
   post:
@@ -29,6 +29,24 @@ jobs:
           MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
           MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
         run: node scripts/mastodon.mjs ${{ github.event.inputs.mode == 'intro' && '--intro' || '' }}
+      - name: Get back the latest X token
+        if: github.event.inputs.network == 'x' || github.event.inputs.network == 'all'
+        uses: actions/cache/restore@v4
+        with:
+          path: .x-token.enc
+          key: x-token-${{ github.run_id }}
+          restore-keys: x-token-
+      - name: Post on X
+        if: github.event.inputs.network == 'x' || github.event.inputs.network == 'all'
+        env:
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+        run: node scripts/x.mjs ${{ github.event.inputs.mode == 'intro' && '--intro' || '' }}
+      - name: Keep the new X token
+        if: always() && hashFiles('.x-token.enc') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .x-token.enc
+          key: x-token-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Get back the latest Threads token
         if: github.event.inputs.network == 'threads' || github.event.inputs.network == 'all'
         uses: actions/cache/restore@v4

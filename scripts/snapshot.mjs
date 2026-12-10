@@ -33,6 +33,8 @@ try {
   await new Promise(r => setTimeout(r, 8000)); // let textures and the asteroid finish drawing
   const shown = await page.evaluate(() => document.querySelector('#hero h1, #hero')?.textContent || '');
   if (!shown.includes(e.des)) throw new Error(`the page shows another asteroid than ${e.des}`);
+  // the site's address written on the picture: on X the post carries no clickable link (a link costs 13 times more there)
+  await page.evaluate(() => { const l = document.querySelector('a.logo'); if (l) l.textContent = 'closestasteroid.com'; });
   await page.screenshot({ path: 'public/og.jpg', type: 'jpeg', quality: 85, clip: { x: 0, y: 0, width: 1200, height: 630 } });
   fs.writeFileSync('public/og.json', JSON.stringify({ des: e.des, date: new Date().toISOString().slice(0, 10) }) + '\n');
   console.log('snapshot: public/og.jpg now shows', e.des);

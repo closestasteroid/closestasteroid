@@ -26,13 +26,15 @@ export function buildPost({ intro = false, network = 'Bluesky' } = {}) {
   if (e.ca && e.ca.des !== e.des) lines.push(`Closest flyby today: ${e.ca.des}, ${fmtKm(e.ca.dist * AU)} from Earth.`);
   lines.push('Stand on it in 3D, at real size:');
   const hashtags = TAGS.map(t => '#' + t).join(' ');
-  let text = lines.join('\n') + '\n' + url + '\n' + hashtags;
+  // X: no web address in the text (a post with a link costs $0.20 instead of $0.015 there); the address is written on the picture and in the bio
+  let text = network === 'X' ? lines.join('\n').replace(/:$/, ' (link in bio).') + '\n' + hashtags : lines.join('\n') + '\n' + url + '\n' + hashtags;
   let linkUrl = url, linkText = url, cardTitle = `Asteroid ${e.des}: size, distance and Earth flyby`;
   if (intro) { // one-off welcome post, pinned on the profile
     linkUrl = SITE + '/'; linkText = 'closestasteroid.com'; cardTitle = 'Closest Asteroid to Earth Today – live 3D view';
     // Bluesky turns "closestasteroid.com" into a link card itself; Mastodon and Threads need the full address to show the preview picture
-    const site = network === 'Bluesky' ? 'closestasteroid.com' : SITE;
+    const site = network === 'Bluesky' ? 'closestasteroid.com' : network === 'X' ? 'our website (link in bio)' : SITE;
     text = `Hello ${network}! Every day, this account posts the asteroid that is closest to Earth right now, from NASA/JPL data.\nOn ${site} you can stand on it in 3D, at its real size, with Earth hanging in the sky. Most days it's a rock the size of a car.\n` + hashtags;
+    if (network === 'X') text = text.replace('the asteroid that is closest', 'the asteroid closest'); // X: 280 characters max
   }
   // the preview picture (public/og.jpg, made by scripts/snapshot.mjs) must show the asteroid named in the post
   let og = {}; try { og = JSON.parse(fs.readFileSync('public/og.json', 'utf8')); } catch {}
