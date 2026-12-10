@@ -1,20 +1,23 @@
 // https://closestasteroid.com/x-connect/callback — step 2: X comes back here after "Authorize app".
 // Swaps the one-time code for tokens, checks the account is the site's own, and shows the refresh token
 // once, to paste into the GitHub secret X_REFRESH_TOKEN. Nothing is stored on the server.
-import { CLIENT_ID, ACCOUNT, REDIRECT, basic } from '../_x-client.js';
-import { page, esc } from './_page.js';
+import { CLIENT_ID, ACCOUNT, REDIRECT, CONNECT_KEY_SHA256, basic } from '../_x-client.js';
+import { page, esc, sign, same, closed } from './_page.js';
 
 const clear = { 'Set-Cookie': 'xconnect=; Path=/x-connect; HttpOnly; Secure; SameSite=Lax; Max-Age=0' };
-const again = '<p><a href="/x-connect" style="color:#a5b4fc">Recommencer</a></p>';
+const again = '<p>Pour recommencer, rouvre le lien d\'accès que Claude t\'a donné.</p>';
 
 export async function onRequestGet({ request, env }) {
-  if (!CLIENT_ID || !env.X_CLIENT_SECRET) return page('Pas encore prêt', '<p>Cette page n\'est pas encore configurée.</p>', 503);
+  if (!CONNECT_KEY_SHA256 || !CLIENT_ID || !env.X_CLIENT_SECRET) return closed();
   const authz = basic(env.X_CLIENT_SECRET);
   const q = new URL(request.url).searchParams;
-  if (q.get('error')) return page('Connexion annulée', `<p>X a répondu : ${esc(q.get('error'))}. Rien n'a été changé.</p>${again}`, 400, clear);
   const cookie = (request.headers.get('Cookie') || '').match(/(?:^|;\s*)xconnect=([^;]+)/);
-  const [state, verifier] = cookie ? cookie[1].split('.') : [];
-  if (!state || !verifier || state !== q.get('state') || !q.get('code')) return page('Lien expiré', `<p>Cette page doit être ouverte juste après avoir cliqué sur « Authorize app » sur X, dans le même navigateur, en moins de 10 minutes.</p>${again}`, 400, clear);
+  const [state, verifier, mac] = cookie ? cookie[1].split('.') : [];
+  // the cookie must have been made by /x-connect itself (signed with the Client Secret), which only happens with the key:
+  // otherwise stop here, before any call to X
+  if (!state || !verifier || !mac || !same(mac, await sign(state + '.' + verifier, env.X_CLIENT_SECRET))) return closed();
+  if (q.get('error')) return page('Connexion annulée', `<p>X a répondu : ${esc(q.get('error'))}. Rien n'a été changé.</p>${again}`, 400, clear);
+  if (state !== q.get('state') || !q.get('code')) return page('Lien expiré', `<p>Cette page doit être ouverte juste après avoir cliqué sur « Authorize app » sur X, dans le même navigateur, en moins de 10 minutes.</p>${again}`, 400, clear);
 
   const tok = await fetch('https://api.x.com/2/oauth2/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Authorization: authz },
     body: new URLSearchParams({ grant_type: 'authorization_code', code: q.get('code'), redirect_uri: REDIRECT, code_verifier: verifier, client_id: CLIENT_ID }) });

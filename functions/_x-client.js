@@ -8,5 +8,9 @@
 export const CLIENT_ID = '';
 export const ACCOUNT = 'closestasteroid';
 export const REDIRECT = 'https://closestasteroid.com/x-connect/callback';
+// The /x-connect page is LOCKED: it only works with ?key=<connect key>, a long random key that Claude gives Romain in the chat
+// when he needs to (re)connect. Only its SHA-256 is stored here (useless without the key). Empty = page closed for everybody.
+// Without the key the page stops before calling X at all, so a stranger cannot cost anything.
+export const CONNECT_KEY_SHA256 = '';
 export const SCOPES = 'tweet.read tweet.write users.read media.write offline.access';
 export const basic = secret => 'Basic ' + btoa(CLIENT_ID + ':' + secret);
