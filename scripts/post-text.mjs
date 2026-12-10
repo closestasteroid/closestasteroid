@@ -30,7 +30,9 @@ export function buildPost({ intro = false, network = 'Bluesky' } = {}) {
   let linkUrl = url, linkText = url, cardTitle = `Asteroid ${e.des}: size, distance and Earth flyby`;
   if (intro) { // one-off welcome post, pinned on the profile
     linkUrl = SITE + '/'; linkText = 'closestasteroid.com'; cardTitle = 'Closest Asteroid to Earth Today – live 3D view';
-    text = `Hello ${network}! Every day, this account posts the asteroid that is closest to Earth right now, from NASA/JPL data.\nOn closestasteroid.com you can stand on it in 3D, at its real size, with Earth hanging in the sky. Most days it's a rock the size of a car.\n` + hashtags;
+    // Bluesky turns "closestasteroid.com" into a link card itself; Mastodon and Threads need the full address to show the preview picture
+    const site = network === 'Bluesky' ? 'closestasteroid.com' : SITE;
+    text = `Hello ${network}! Every day, this account posts the asteroid that is closest to Earth right now, from NASA/JPL data.\nOn ${site} you can stand on it in 3D, at its real size, with Earth hanging in the sky. Most days it's a rock the size of a car.\n` + hashtags;
   }
   // the preview picture (public/og.jpg, made by scripts/snapshot.mjs) must show the asteroid named in the post
   let og = {}; try { og = JSON.parse(fs.readFileSync('public/og.json', 'utf8')); } catch {}

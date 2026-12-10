@@ -4,6 +4,7 @@
 // Usage: node scripts/mastodon.mjs          → posts today's asteroid (never twice the same day)
 //        node scripts/mastodon.mjs --intro  → one-off welcome post, pinned, and marks the account as a bot
 //        node scripts/mastodon.mjs --dry    → only prints the post
+import crypto from 'crypto';
 import { buildPost, today } from './post-text.mjs';
 
 const DRY = process.argv.includes('--dry'), INTRO = process.argv.includes('--intro');
@@ -28,7 +29,7 @@ try {
   const mine = await call('GET', `accounts/${me.id}/statuses?limit=10&exclude_replies=true&exclude_reblogs=true`);
   if (INTRO && mine.some(p => (p.content || '').includes('Hello Mastodon'))) { console.log('Mastodon: welcome post already there'); process.exit(0); }
   if (!INTRO && mine.some(p => (p.content || '').includes(des) && (p.created_at || '').slice(0, 10) === today())) { console.log('Mastodon: already posted today'); process.exit(0); }
-  const out = await call('POST', 'statuses', { status: text, visibility: 'public', language: 'en' }, { 'Idempotency-Key': `closestasteroid-${INTRO ? 'intro' : today() + '-' + des}` });
+  const out = await call('POST', 'statuses', { status: text, visibility: 'public', language: 'en' }, { 'Idempotency-Key': 'closestasteroid-' + crypto.createHash('sha256').update(today() + text).digest('hex').slice(0, 32) });
   console.log('Mastodon: posted', out.url);
   if (INTRO) {
     try { await call('POST', `statuses/${out.id}/pin`); console.log('Mastodon: pinned'); } catch (err) { console.error('Mastodon: could not pin:', err.message); }
