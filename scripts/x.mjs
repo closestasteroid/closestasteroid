@@ -1,6 +1,7 @@
 // Daily X (Twitter) post: the same message as on Bluesky, but WITHOUT a web address (on X a post with a link costs $0.20
 // instead of $0.015) and WITH today's picture (public/og.jpg, which shows closestasteroid.com; one picture costs one more $0.015).
-// Does nothing until the GitHub secret X_REFRESH_TOKEN exists (from https://closestasteroid.com/x-connect, see functions/).
+// Does nothing until the GitHub secret X_REFRESH_TOKEN exists (from https://closestasteroid.com/x-connect, see functions/),
+// plus X_CLIENT_SECRET (the app is a confidential client: no token can be made without it).
 // OAuth 2.0: each refresh gives a NEW refresh token and kills the old one, and a workflow cannot rewrite a GitHub secret,
 // so the latest one is kept, encrypted, in the GitHub Actions cache (file .x-token.enc, restored/saved by the workflow).
 // The encryption key comes from the X_REFRESH_TOKEN secret: the cache is useless to anyone without it.
@@ -15,6 +16,7 @@ import { buildPost, today } from './post-text.mjs';
 const DRY = process.argv.includes('--dry'), INTRO = process.argv.includes('--intro');
 const SEED = (process.env.X_REFRESH_TOKEN || '').trim();
 const CLIENT_ID = (process.env.X_CLIENT_ID || '').trim() || (fs.readFileSync('functions/_x-client.js', 'utf8').match(/CLIENT_ID = '([^']*)'/) || [])[1] || '';
+const SECRET = (process.env.X_CLIENT_SECRET || '').trim();
 const FILE = '.x-token.enc', PICTURE = 'public/og.jpg';
 if (!DRY && !SEED) { console.log('X: no account configured yet, skipping'); process.exit(0); }
 
@@ -23,7 +25,7 @@ const withPicture = pictureMatches && fs.existsSync(PICTURE);
 if ([...text].length > 280) { console.error('X: post too long', [...text].length); process.exit(1); }
 if (/https?:\/\/|\b[a-z0-9-]+\.(com|net|org|app|io|gov)\b/i.test(text)) { console.error('X: the text contains a web address (would cost $0.20): not posting'); process.exit(1); }
 if (DRY) { console.log(text + '\n(' + [...text].length + ' characters, ' + (withPicture ? 'with today\'s picture' : 'no picture') + ')'); process.exit(0); }
-if (!CLIENT_ID) { console.error('X post failed: CLIENT_ID missing in functions/_x-client.js'); process.exit(0); }
+if (!CLIENT_ID || !SECRET) { console.error('X post failed: ' + (!CLIENT_ID ? 'CLIENT_ID missing in functions/_x-client.js' : 'GitHub secret X_CLIENT_SECRET missing')); process.exit(0); }
 
 // encrypted store: { refresh, userId, username, lastPosted, introDone }
 const key = crypto.createHash('sha256').update('closestasteroid-x|' + SEED).digest();
@@ -53,7 +55,7 @@ try {
   for (const cand of [stored, { refresh: SEED }]) {
     if (!cand?.refresh) continue;
     try {
-      const t = await api('oauth2/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: cand.refresh, client_id: CLIENT_ID }) });
+      const t = await api('oauth2/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Authorization: 'Basic ' + Buffer.from(CLIENT_ID + ':' + SECRET).toString('base64') }, body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: cand.refresh, client_id: CLIENT_ID }) });
       st = { ...(cand === stored ? stored : {}), refresh: t.refresh_token || cand.refresh };
       access = t.access_token;
       save(st); // at once: the old refresh token no longer works
