@@ -31,13 +31,13 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{min-height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}html{overflow-x:hidden}
 a{color:var(--ink)}a:hover{color:var(--amber)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #stage{position:fixed;left:0;right:0;top:0;bottom:var(--ad)}
 #stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.38) 100%)}
-#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}body.engaged #stage canvas{touch-action:none}
 #labels{position:fixed;left:0;right:0;top:0;bottom:var(--ad);pointer-events:none;overflow:hidden}
 .label.pick{pointer-events:auto;cursor:pointer;padding:4px 6px;margin:-4px -6px}.etag.pick{pointer-events:auto;cursor:pointer}.label.pick:hover{color:#fff;text-decoration:underline}
 .label{position:absolute;left:0;top:0;font-size:12px;color:#c9d1dc;white-space:nowrap;text-shadow:0 1px 3px #000;display:none}
@@ -153,7 +153,7 @@ body.ready #loader{opacity:0}
 .below table{display:block;overflow-x:auto;border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;border:1px solid var(--line);border-radius:12px}.below table tbody{display:table;width:100%}.below th{background:#0e1422;font-size:13px;color:#c9d1dd;text-align:left}.below td,.below th{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .below .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:0;list-style:none}.below .card{display:flex;flex-direction:column;gap:6px;height:100%;background:#0b101c;border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}.below .card:hover{border-color:rgba(255,181,71,.6)}.below .card b{font:600 17px/1.3 "Space Grotesk",sans-serif}.below .card span{font-size:14px;line-height:1.5;color:var(--muted)}.below .card em{font-style:normal;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
 .below .bfoot{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}.below .bfoot a{color:var(--muted);text-decoration:none}.below .bfoot a:hover{color:var(--ink);text-decoration:underline}
-#sitefoot .morel{color:var(--amber)!important;font-weight:600}
+.readmore{text-decoration:none;border-color:rgba(255,181,71,.55)!important;color:var(--amber)!important;margin-left:6px}#sitefoot .morel{color:var(--amber)!important;font-weight:600}
 /* no WebGL: the readable page takes over, nothing overlaps */
 body.nogl #loader,body.nogl #controls,body.nogl #hint,body.nogl #pad,body.nogl #shareBtn,body.nogl #stage,body.nogl #labels{display:none!important}
 body.nogl .below{margin-top:min(100vh,560px)}
@@ -202,9 +202,9 @@ body.nogl #fallback{inset:auto 24px auto;position:absolute;top:calc(min(100vh,56
   <a class="logo" href="{{HOME}}">closestasteroid</a>
   <nav>
     <a class="navl" href="{{NAVFLY}}" id="navFly"><span data-t="next">{{NEXTL}}</span></a>
-    <a class="navl soon" href="{{NAVGUI2}}" data-hen="/guides/" data-hfr="/fr/guides/" data-t="lGuides">Guides</a>
-    <a class="navl" href="{{NAVAPO}}" id="navApo">Apophis<span class="yr"> 2029</span></a>
-    <button class="pillbtn" id="langBtn">FR</button>
+    <a class="navl" href="{{NAVGUI2}}" data-hen="/guides/" data-hfr="/fr/guides/" data-t="lGuides">Guides</a>
+    <a class="navl soon" href="{{NAVAPO}}" id="navApo">Apophis<span class="yr"> 2029</span></a>
+    <button class="pillbtn" id="langBtn">{{LANGBTN}}</button>
   </nav>
 </header>
 <noscript><div style="padding:120px 24px;max-width:640px;color:#e8ecf2;font:16px/1.6 Inter,system-ui,sans-serif">{{NOSCRIPT}}</div></noscript>
@@ -216,7 +216,7 @@ body.nogl #fallback{inset:auto 24px auto;position:absolute;top:calc(min(100vh,56
   <p id="heroCA"></p>
   <p><button id="heroToday" class="namebtn todaybtn" hidden></button></p>
   <dl class="stats">{{STATS}}</dl>
-  <button id="shareBtn" class="share"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2l6.7 3.4A3 3 0 1 0 18 16z"/></svg><span data-t="share">{{SHARE}}</span></button>
+  <button id="shareBtn" class="share"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2l6.7 3.4A3 3 0 1 0 18 16z"/></svg><span data-t="share">{{SHARE}}</span></button> <a href="#more" class="share readmore" data-t="lMore">{{MORE}}</a>
   <p class="heroabout"><span data-t="daily">{{DAILY}}</span> <a href="{{NAVGUI}}" data-hen="/guides/" data-hfr="/fr/guides/" data-t="readGuides">{{READG}}</a></p>
 </section>
 <button id="pill" hidden><span class="pl" data-t="pill"></span><span class="ps" data-t="pillS"></span><b id="pillName"></b><span id="pillDist"></span></button>
