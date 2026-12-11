@@ -23,11 +23,20 @@ export function buildPost({ intro = false, network = 'Bluesky' } = {}) {
   const lines = passed
     ? [`Closest asteroid to Earth today: ${e.des}, about ${fmtM(size)} wide (${like(size)}). It flew past at ${fmtKm(caKm)} at ${caTime}${moon(caKm)}.`]
     : [`Closest asteroid to Earth right now: ${e.des}, about ${fmtM(size)} wide (${like(size)}), ${fmtKm(nowKm)} away${moon(nowKm)}.`];
-  if (e.ca && e.ca.des !== e.des) lines.push(`Closest flyby today: ${e.ca.des}, ${fmtKm(e.ca.dist * AU)} from Earth.`);
+  // "Closest flyby today" is always shown, even when it is the same asteroid as the closest one right now
+  const flyby = !e.ca ? null
+    : e.ca.des !== e.des ? `Closest flyby today: ${e.ca.des}, ${fmtKm(caKm)} from Earth.`
+    : passed ? `Closest flyby today: ${e.ca.des} too.`
+    : `Closest flyby today: ${e.ca.des} too, at ${fmtKm(caKm)} (${caTime}).`;
+  if (flyby) lines.push(flyby);
   lines.push('Stand on it in 3D, at real size:');
   const hashtags = TAGS.map(t => '#' + t).join(' ');
   // X: no web address in the text (a post with a link costs $0.20 instead of $0.015 there); the address is written on the picture and in the bio
-  let text = network === 'X' ? lines.join('\n').replace(/:$/, ' (link in bio).') + '\n' + hashtags : lines.join('\n') + '\n' + url + '\n' + hashtags;
+  const compose = ls => network === 'X' ? ls.join('\n').replace(/:$/, ' (link in bio).') + '\n' + hashtags : ls.join('\n') + '\n' + url + '\n' + hashtags;
+  let text = compose(lines);
+  // safety: if the flyby line makes the post too long for the network (X 280, Bluesky 300 characters), leave it out rather than fail
+  const max = network === 'X' ? 280 : network === 'Bluesky' ? 300 : 500;
+  if (flyby && [...text].length > max) text = compose(lines.filter(l => l !== flyby));
   let linkUrl = url, linkText = url, cardTitle = `Asteroid ${e.des}: size, distance and Earth flyby`;
   if (intro) { // one-off welcome post, pinned on the profile
     linkUrl = SITE + '/'; linkText = 'closestasteroid.com'; cardTitle = 'Closest Asteroid to Earth Today – live 3D view';
