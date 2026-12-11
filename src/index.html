@@ -77,6 +77,7 @@ nav .soon small{font-size:11px;margin-left:4px;opacity:.8}
 .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin:0 0 6px}
 #heroName{margin:0 0 8px;font:700 clamp(48px,7vw,84px)/.95 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em}
 #heroDist{font-size:clamp(18px,2vw,22px);color:#d6dce5}
+.heroabout{margin-top:14px!important;font-size:13px;color:var(--muted)}.heroabout a{pointer-events:auto;color:var(--amber)}
 #heroLd{font-size:clamp(15px,1.6vw,18px);color:var(--muted)}
 #heroCA{font-size:clamp(13px,1.3vw,15px);color:var(--muted);margin-top:2px!important}
 .todaybtn[hidden]{display:none!important}
@@ -152,6 +153,7 @@ body.ready #loader{opacity:0}
   #heroName{font-size:30px;margin-bottom:4px}
   #heroDist{font-size:14px}
   #heroLd{font-size:12px}
+  .heroabout{display:none}
   #heroCA{font-size:11px}
   .todaybtn{font-size:11px!important}
   .stats{gap:16px;margin-top:8px}
@@ -186,7 +188,7 @@ body.ready #loader{opacity:0}
   <a class="logo" href="#">closestasteroid</a>
   <nav>
     <a class="navl" href="{{NAVFLY}}" id="navFly"><span data-t="next"></span></a>
-    <a class="navl soon" href="{{NAVGUI}}" data-hen="/guides/" data-hfr="/fr/guides/" data-t="lGuides">Guides</a>
+    <a class="navl soon" href="{{NAVGUI2}}" data-hen="/guides/" data-hfr="/fr/guides/" data-t="lGuides">Guides</a>
     <a class="navl" href="{{NAVAPO}}" id="navApo">Apophis<span class="yr"> 2029</span></a>
     <button class="pillbtn" id="langBtn">FR</button>
   </nav>
@@ -195,7 +197,7 @@ body.ready #loader{opacity:0}
 <section id="hero" aria-live="polite">
   <h1 class="eyebrow" data-t="standing">{{STANDING}}</h1>
   <p id="heroName"><button id="heroNameBtn" class="namebtn">{{ASTNAME}}</button></p>
-  <p id="heroDist"></p>
+  <p id="heroDist">{{HERODIST}}</p>
   <p id="heroLd"></p>
   <p id="heroCA"></p>
   <p><button id="heroToday" class="namebtn todaybtn" hidden></button></p>
@@ -205,6 +207,7 @@ body.ready #loader{opacity:0}
     <div><dt data-t="updated"></dt><dd id="statData"></dd></div>
   </dl>
   <button id="shareBtn" class="share"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2l6.7 3.4A3 3 0 1 0 18 16z"/></svg><span data-t="share"></span></button>
+  <p class="heroabout"><span data-t="daily">{{DAILY}}</span> <a href="{{NAVGUI}}" data-hen="/guides/" data-hfr="/fr/guides/" data-t="readGuides">{{READG}}</a></p>
 </section>
 <button id="pill" hidden><span class="pl" data-t="pill"></span><span class="ps" data-t="pillS"></span><b id="pillName"></b><span id="pillDist"></span></button>
 <div id="controls">

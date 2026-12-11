@@ -1,4 +1,5 @@
 import { GUIDES } from './src/pages.mjs';
+import { ADD, FAQ, MORE } from './src/pages_more.mjs';
 import { build } from 'esbuild';
 import fs from 'fs';
 import { createHash } from 'crypto';
@@ -15,6 +16,8 @@ const tpl = fs.readFileSync('src/index.html', 'utf8');
 const CADD = JSON.parse(fs.readFileSync('src/cad.json', 'utf8')), jdB = Date.now() / 86400000 + 2440587.5;
 const heroRow = CADD.rows.reduce((a, r) => (Math.hypot(r[2] * 149597870.7, r[3] * (jdB - r[1]) * 86400) < Math.hypot(a[2] * 149597870.7, a[3] * (jdB - a[1]) * 86400) ? r : a));
 const STANDING = { en: 'Closest asteroid to Earth right now', fr: 'L’astéroïde le plus proche de la Terre en ce moment' };
+const heroKm = Math.round(Math.hypot(heroRow[2] * 149597870.7, heroRow[3] * (jdB - heroRow[1]) * 86400) / 1000) * 1000;
+const heroTxt = fr => fr ? `à ${heroKm.toLocaleString('fr-FR')} km de la Terre` : `${heroKm.toLocaleString('en-GB')} km from Earth`;
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const PAGES = [
   { path: '', twin: 'fr/', lang: 'en', open: '', title: 'Closest Asteroid to Earth Today – live 3D view | closestasteroid.com',
@@ -37,8 +40,24 @@ const PAGES = [
     nos: '<h1>Passages d’astéroïdes de la quinzaine</h1><p>Chaque astéroïde qui passe à moins de 20 fois la distance de la Lune, avec sa date, sa distance, sa taille et sa vitesse, d’après les données de la NASA/JPL.</p>' }
 ];
 // Site links (both languages): footer strip of the 3D pages, footer of the text pages. Lets visitors and crawlers reach every guide from any page.
-const LINKS = [['guides/', 'fr/guides/', 'Guides', 'Guides', 'lGuides'], ['about/', 'fr/a-propos/', 'About', 'À propos', 'lAbout'], ['archive/', 'fr/archives/', 'Archive', 'Archives', 'lArchive'], ['closest-asteroid-flybys-ever/', 'fr/passages-les-plus-proches/', 'Records', 'Records', 'lRecords'], ['legal/', 'fr/mentions-legales/', 'Legal notice & privacy', 'Mentions légales et confidentialité', 'lLegal']];
+const LINKS = [['guides/', 'fr/guides/', 'Guides', 'Guides', 'lGuides'], ['about/', 'fr/a-propos/', 'About', 'À propos', 'lAbout'], ['archive/', 'fr/archives/', 'Archive', 'Archives', 'lArchive'], ['closest-asteroid-flybys-ever/', 'fr/passages-les-plus-proches/', 'Records', 'Records', 'lRecords'], ['contact/', 'fr/contact/', 'Contact', 'Contact', 'lContact'], ['legal/', 'fr/mentions-legales/', 'Legal notice & privacy', 'Mentions légales et confidentialité', 'lLegal']];
 const footLinks = fr => LINKS.map(([en, f, le, lf, k]) => `<a href="/${fr ? f : en}" data-hen="/${en}" data-hfr="/${f}" data-t="${k}">${fr ? lf : le}</a>`).join('');
+const EXTRA = fs.existsSync('data/extra.json') ? JSON.parse(fs.readFileSync('data/extra.json', 'utf8')) : null;
+// every guide: [enPath, frPath, EN label, FR label, EN summary, FR summary, EN category, FR category]
+// Used by the Guides page, the footer, the breadcrumbs and the "keep reading" cards.
+const GUIDE_META = [
+  ['how-big-are-asteroids/', 'fr/taille-des-asteroides/', 'How big are asteroids?', 'Quelle est la taille des astéroïdes ?', 'How astronomers estimate an asteroid’s size from its brightness, with a size table and familiar comparisons.', 'Comment on estime la taille d’un astéroïde à partir de son éclat, avec un tableau et des comparaisons.', 'Basics', 'Les bases'],
+  ['asteroid-comet-meteor-difference/', 'fr/asteroide-comete-meteore-difference/', 'Asteroid, comet, meteor, meteorite', 'Astéroïde, comète, météore, météorite', 'Asteroid, comet, meteoroid, meteor, meteorite, near-Earth object: simple definitions, with examples.', 'Astéroïde, comète, météoroïde, météore, météorite, géocroiseur : des définitions simples, avec des exemples.', 'Basics', 'Les bases'],
+  ['are-asteroids-dangerous/', 'fr/asteroides-dangereux/', 'Are asteroids dangerous?', 'Les astéroïdes sont-ils dangereux ?', 'What happens depending on size, from shooting stars to Chelyabinsk and Tunguska, the Torino scale and planetary defence.', 'Ce qui se passe selon la taille, de l’étoile filante à Tcheliabinsk et Toungouska, l’échelle de Turin et la défense planétaire.', 'Safety', 'Sécurité'],
+  ['how-asteroids-are-found/', 'fr/comment-on-trouve-les-asteroides/', 'How asteroids are found and tracked', 'Comment on découvre les astéroïdes', 'Sky surveys, the Minor Planet Center, orbits, impact risk, and how to read a name like “2026 XE4”.', 'Télescopes de surveillance, Minor Planet Center, orbites, risque d’impact, et comment lire un nom comme « 2026 XE4 ».', 'Science', 'Science'],
+  ['asteroid-missions/', 'fr/missions-vers-les-asteroides/', 'Spacecraft that visited asteroids', 'Les sondes qui ont visité des astéroïdes', 'From NEAR Shoemaker to OSIRIS-REx, DART, Lucy and Psyche: every major mission to asteroids, and what each one found.', 'De NEAR Shoemaker à OSIRIS-REx, DART, Lucy et Psyche : les grandes missions vers les astéroïdes et ce qu’elles ont trouvé.', 'Exploration', 'Exploration'],
+  ['apophis-2029-guide/', 'fr/guide-apophis-2029/', 'Apophis on 13 April 2029', 'Apophis le 13 avril 2029', 'When and how to see asteroid Apophis with the naked eye, why it once worried astronomers, and the missions that will meet it.', 'Quand et comment voir Apophis à l’œil nu, pourquoi il a inquiété les astronomes, et les sondes qui vont le rejoindre.', 'Event', 'Événement'],
+  ...(EXTRA ? [['coming-asteroid-flybys/', 'fr/prochains-grands-passages/', 'Big asteroid flybys coming up', 'Les prochains grands passages', 'The closest and biggest asteroid flybys expected in the coming years, from NASA/JPL data.', 'Les passages d’astéroïdes les plus proches et les plus gros attendus dans les prochaines années, d’après la NASA/JPL.', 'Data', 'Données'],
+    ['closest-asteroid-flybys-ever/', 'fr/passages-les-plus-proches/', 'Closest flybys ever recorded', 'Les passages les plus proches jamais mesurés', 'The nearest asteroid flybys ever measured, and how many pass closer than the Moon each year.', 'Les passages d’astéroïdes les plus proches jamais mesurés, et combien passent plus près que la Lune chaque année.', 'Data', 'Données']] : []),
+  ['asteroid-glossary/', 'fr/glossaire-asteroides/', 'Asteroid glossary', 'Glossaire des astéroïdes', 'Lunar distance, astronomical unit, absolute magnitude, albedo, NEO, PHA, Torino scale…: the words of this site, explained.', 'Distance lunaire, unité astronomique, magnitude absolue, albédo, géocroiseur, PHA, échelle de Turin… : les mots du site, expliqués.', 'Reference', 'Référence']
+];
+const GUIDE_LINKS = GUIDE_META; // kept for older code: [en, fr, EN label, FR label, …]
+const metaOf = path => GUIDE_META.find(g => g[0] === path || g[1] === path);
 fs.mkdirSync('dist', { recursive: true });
 let total = 0;
 for (const p of PAGES) {
@@ -47,8 +66,8 @@ for (const p of PAGES) {
   const alt = `<link rel="alternate" hreflang="en" href="${SITE}/${enPath}">\n<link rel="alternate" hreflang="fr" href="${SITE}/${frPath}">\n<link rel="alternate" hreflang="x-default" href="${SITE}/${enPath}">`;
   const html = tpl.replaceAll('{{LANG}}', p.lang).replaceAll('{{TITLE}}', esc(p.title)).replaceAll('{{DESC}}', esc(p.desc)).replaceAll('{{CANON}}', `${SITE}/${p.path}`)
     .replace('{{ALT}}', alt).replace('{{NAVFLY}}', fr ? '/fr/passages/' : '/flybys/').replace('{{NAVAPO}}', fr ? '/fr/apophis-2029/' : '/apophis-2029/')
-    .replace('{{NAVGUI}}', fr ? '/fr/guides/' : '/guides/').replace('{{FOOTLINKS}}', footLinks(fr)).replace('{{NOSCRIPT}}', p.nos).replace('{{PAGE}}', JSON.stringify({ base, lang: p.lang, open: p.open }))
-    .replace('{{STANDING}}', STANDING[p.lang]).replace('{{ASTNAME}}', esc(heroRow[0])).replace('<script>/*BUNDLE*/</script>', `<script defer src="/${jsName}"></script>`);
+    .replaceAll('{{NAVGUI}}', fr ? '/fr/guides/' : '/guides/').replace('{{NAVGUI2}}', fr ? '/fr/guides/' : '/guides/').replace('{{DAILY}}', fr ? 'Mis à jour chaque jour avec les données NASA/JPL.' : 'Updated every day from NASA/JPL data.').replace('{{READG}}', fr ? 'Lire les guides sur les astéroïdes →' : 'Read the asteroid guides →').replace('{{FOOTLINKS}}', footLinks(fr)).replace('{{NOSCRIPT}}', p.nos + `<p>${fr ? 'À lire :' : 'Read:'} ${GUIDE_META.map(g => `<a href="/${fr ? g[1] : g[0]}">${g[fr ? 3 : 2]}</a>`).join(' · ')}</p>`).replace('{{PAGE}}', JSON.stringify({ base, lang: p.lang, open: p.open }))
+    .replace('{{STANDING}}', STANDING[p.lang]).replace('{{HERODIST}}', heroTxt(p.lang === 'fr')).replace('{{ASTNAME}}', esc(heroRow[0])).replace('<script>/*BUNDLE*/</script>', `<script defer src="/${jsName}"></script>`);
   fs.mkdirSync('dist/' + p.path, { recursive: true });
   fs.writeFileSync('dist/' + p.path + 'index.html', html); total += html.length;
 }
@@ -69,44 +88,145 @@ const num = (x, fr, d = 0) => x.toLocaleString(fr ? 'fr-FR' : 'en-GB', { maximum
 const fmtM = (m, fr) => m < 1000 ? num(m, fr, m < 10 ? 1 : 0) + ' m' : num(m / 1000, fr, 1) + ' km';
 const when = (jd, fr) => new Date((jd - 2440587.5) * 86400000).toLocaleString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
 const dateTxt = (d, fr) => new Date(d + 'T12:00:00Z').toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const EXTRA = fs.existsSync('data/extra.json') ? JSON.parse(fs.readFileSync('data/extra.json', 'utf8')) : null;
-// every guide, for the footer of text pages and the Guides page: [enPath, frPath, EN label, FR label]
-const GUIDE_LINKS = [['how-big-are-asteroids/', 'fr/taille-des-asteroides/', 'How big are asteroids?', 'Taille des astéroïdes'], ['are-asteroids-dangerous/', 'fr/asteroides-dangereux/', 'Are they dangerous?', 'Sont-ils dangereux ?'],
-  ['asteroid-comet-meteor-difference/', 'fr/asteroide-comete-meteore-difference/', 'Asteroid, comet, meteor?', 'Astéroïde, comète, météore ?'], ['how-asteroids-are-found/', 'fr/comment-on-trouve-les-asteroides/', 'How asteroids are found', 'Comment on les découvre'],
-  ...(EXTRA ? [['coming-asteroid-flybys/', 'fr/prochains-grands-passages/', 'Big flybys coming', 'Prochains grands passages']] : []), ['apophis-2029-guide/', 'fr/guide-apophis-2029/', 'Apophis 2029 guide', 'Apophis 2029']];
-// structured data for text pages: the page, the site it belongs to, and its breadcrumb trail (Home > [Archive >] page)
-const ldJson = (fr, path, title, desc) => {
-  const home = SITE + '/' + (fr ? 'fr/' : ''), crumbs = [[fr ? 'Accueil' : 'Home', home]];
-  if (/^(fr\/)?asteroide?\//.test(path)) crumbs.push([fr ? 'Archives' : 'Archive', SITE + (fr ? '/fr/archives/' : '/archive/')]);
-  crumbs.push([title, SITE + '/' + path]);
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [
-    { '@type': 'WebPage', '@id': SITE + '/' + path, url: SITE + '/' + path, name: title, description: desc, inLanguage: fr ? 'fr' : 'en', isPartOf: { '@type': 'WebSite', name: 'Closest Asteroid Today', url: SITE + '/' } },
-    { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] }).replace(/</g, '\\u003c');
+const SITE_LINKS = fr => [[fr ? 'fr/' : '', fr ? 'L’astéroïde du jour en 3D' : 'Today’s asteroid in 3D'], [fr ? 'fr/passages/' : 'flybys/', fr ? 'Passages de la quinzaine' : 'Flybys this fortnight'], [fr ? 'fr/archives/' : 'archive/', fr ? 'Archives jour par jour' : 'Day-by-day archive'],
+  [fr ? 'fr/a-propos/' : 'about/', fr ? 'À propos et méthode' : 'About and method'], [fr ? 'fr/contact/' : 'contact/', 'Contact'], [fr ? 'fr/mentions-legales/' : 'legal/', fr ? 'Mentions légales et confidentialité' : 'Legal notice and privacy']];
+const LONG = { en: { day: 'numeric', month: 'long', year: 'numeric' } };
+const longDate = (d, fr) => new Date(d + 'T12:00:00Z').toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const idOf = s => s.replace(/<[^>]+>/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+const textOf = h => h.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ');
+const GUIDE_DATE = '2026-12-11'; // last editorial update of the guides
+
+// structured data for text pages: the page (an Article for guides), its breadcrumb trail, and its FAQ
+const ldJson = (fr, path, title, desc, crumbs, o) => {
+  const url = SITE + '/' + path, graph = [];
+  const pub = { '@type': 'Organization', name: 'closestasteroid.com', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png' } };
+  if (o.kind === 'guide') graph.push({ '@type': 'Article', '@id': url + '#article', headline: title.slice(0, 110), description: desc, inLanguage: fr ? 'fr' : 'en', url, mainEntityOfPage: url, image: SITE + '/og.jpg',
+    datePublished: o.published || '2026-12-06', dateModified: o.updated || GUIDE_DATE, author: pub, publisher: pub, isPartOf: { '@type': 'WebSite', name: 'Closest Asteroid Today', url: SITE + '/' } });
+  else graph.push({ '@type': o.kind === 'hub' || o.kind === 'list' ? 'CollectionPage' : 'WebPage', '@id': url, url, name: title, description: desc, inLanguage: fr ? 'fr' : 'en', isPartOf: { '@type': 'WebSite', name: 'Closest Asteroid Today', url: SITE + '/' } });
+  graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + '/' + item })) });
+  if (o.faq && o.faq.length) graph.push({ '@type': 'FAQPage', mainEntity: o.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 };
-const shell = (fr, path, twin, title, desc, body, ads = true) => `<!DOCTYPE html><html lang="${fr ? 'fr' : 'en'}"><head><meta charset="utf-8"><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "891e7acb27a0426dbbf68030e6c7f04d"}'></script><meta name="viewport" content="width=device-width, initial-scale=1">
+
+const CSS = `@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-weight:500;font-display:swap;src:url(/fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url(/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#04060c;--ink:#e8ecf2;--muted:#9aa5b5;--line:#1c2333;--panel:#0b101c;--amber:#ffb547}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg) radial-gradient(1200px 500px at 70% -200px,rgba(255,181,71,.10),transparent 70%) no-repeat;color:var(--ink);font:17px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--amber);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--amber);color:#1a1206;padding:8px 12px;border-radius:8px;z-index:9}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(16px,4vw,40px);background:rgba(4,6,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font:700 20px/1 "Space Grotesk",sans-serif;letter-spacing:-.01em}.logo i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe2b0,#ffb547 45%,#8a5a12);box-shadow:0 0 12px rgba(255,181,71,.6)}
+.top nav{display:flex;align-items:center;gap:18px}.top nav a{font:500 15px Inter,sans-serif;color:#c9d1dd;text-decoration:none}.top nav a:hover,.top nav a[aria-current]{color:var(--ink);text-decoration:underline}
+.top nav .show{display:none}.top nav .cta{white-space:nowrap;color:#1a1206;background:var(--amber);padding:7px 14px;border-radius:999px;font-weight:600}.top nav .cta:hover{color:#1a1206;text-decoration:none;filter:brightness(1.08)}
+main{max-width:740px;margin:0 auto;padding:22px 20px 40px}
+.crumbs{font-size:13px;color:var(--muted);margin:6px 0 18px}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}.crumbs span{margin:0 6px;opacity:.6}
+.kicker{display:inline-block;font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+h1{font:700 clamp(32px,5.4vw,48px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:600 clamp(21px,2.6vw,25px)/1.25 "Space Grotesk",sans-serif;margin:42px 0 10px;scroll-margin-top:84px;text-wrap:balance}
+h3{font:600 17px/1.35 Inter,sans-serif;margin:22px 0 4px}
+p{margin:0 0 16px}.lead{font-size:19px;color:#d6dce5}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:24px 0 8px}.toc strong{display:block;font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.toc ol{margin:0;padding-left:20px;font-size:15px;line-height:1.9}.toc a{color:#d6dce5;text-decoration:none}.toc a:hover{color:var(--amber);text-decoration:underline}
+.tw{overflow-x:auto;margin:16px 0 18px;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}th{background:#0e1422;font-weight:600;color:#c9d1dd;font-size:13px;letter-spacing:.02em}td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}tr:last-child td{border-bottom:0}tbody tr:nth-child(even) td,table tr:nth-child(even) td{background:rgba(255,255,255,.018)}td small{color:var(--muted)}
+.big{display:inline-flex;align-items:center;gap:8px;margin:20px 0;padding:13px 22px;border-radius:999px;background:var(--amber);color:#1a1206;font-weight:600;text-decoration:none;box-shadow:0 6px 24px rgba(255,181,71,.18)}.big:hover{filter:brightness(1.06);text-decoration:none}.big::after{content:"→"}
+small,.note{color:var(--muted)}.note{font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:20px 0}.facts div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.facts dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.facts dd{margin:2px 0 0;font:600 18px/1.25 "Space Grotesk",sans-serif}
+.callout{border-left:3px solid var(--amber);background:rgba(255,181,71,.06);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.gloss{margin:20px 0}.gloss dt{font:600 18px/1.3 "Space Grotesk",sans-serif;margin:22px 0 4px;scroll-margin-top:84px}.gloss dd{margin:0;color:#d6dce5}.faq h3{margin-top:18px}.faq p{color:#d6dce5}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0 8px;padding:0;list-style:none}
+.card{display:flex;flex-direction:column;gap:6px;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}.card:hover{border-color:rgba(255,181,71,.6);transform:translateY(-2px)}
+.card b{font:600 17px/1.3 "Space Grotesk",sans-serif}.card span{font-size:14px;line-height:1.5;color:var(--muted)}.card em{font-style:normal;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.more{margin-top:46px;padding-top:8px;border-top:1px solid var(--line)}
+.see3d{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:36px 0 0;padding:20px 22px;border-radius:16px;background:linear-gradient(135deg,rgba(255,181,71,.14),rgba(127,184,255,.07));border:1px solid rgba(255,181,71,.3)}.see3d p{margin:0;font-size:16px;color:#d6dce5;flex:1 1 260px}.see3d .big{margin:0}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0;font-size:15px}.pn a{text-decoration:none}
+.site{border-top:1px solid var(--line);margin-top:30px;padding:34px clamp(16px,4vw,40px) 40px;color:var(--muted);font-size:14px;line-height:1.9}
+.site .cols{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}.site h2{font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c9d1dd;margin:0 0 8px}.site ul{list-style:none;margin:0;padding:0}.site a{color:var(--muted);text-decoration:none}.site a:hover{color:var(--ink);text-decoration:underline}.site p{margin:0 0 8px;line-height:1.6}
+@media (max-width:760px){body{font-size:16.5px}.top nav{gap:14px}.top nav .hide{display:none}.top nav .show{display:inline}.site .cols{grid-template-columns:1fr 1fr}.site .cols>div:first-child{grid-column:1/-1}.lead{font-size:17.5px}}
+@media (max-width:380px){.logo{font-size:18px}.top nav a{font-size:14px}.top nav .cta{padding:6px 11px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}`;
+
+// o = { kind: 'guide' | 'hub' | 'list' | 'asteroid' | 'page', faq: [[q, a]], updated: 'YYYY-MM-DD', crumb: 'short name', prev/next: [href, label] }
+const shell = (fr, path, twin, title, desc, body, ads = true, o = {}) => {
+  const L = (en, f) => fr ? f : en, home = fr ? 'fr/' : '';
+  const gm = metaOf(path), short = o.crumb || (gm ? gm[fr ? 3 : 2] : title.replace(/ [–|:].*$/, ''));
+  const crumbs = [[L('Home', 'Accueil'), home]];
+  if (o.kind === 'guide') crumbs.push(['Guides', fr ? 'fr/guides/' : 'guides/']);
+  if (o.kind === 'asteroid') crumbs.push([L('Archive', 'Archives'), fr ? 'fr/archives/' : 'archive/']);
+  crumbs.push([short, path]);
+  // tables scroll sideways on phones instead of breaking the page
+  body = body.replace(/<table/g, '<div class="tw"><table').replace(/<\/table>/g, '</table></div>');
+  // ids on h2 headings, for the table of contents and for direct links
+  const heads = [];
+  body = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, t) => { const id = idOf(t); heads.push([id, t.replace(/<[^>]+>/g, '')]); return `<h2 id="${id}">${t}</h2>`; });
+  // FAQ block (visible text + FAQPage data)
+  if (o.faq && o.faq.length) { const f = `<section class="faq"><h2 id="faq">${L('Frequently asked questions', 'Questions fréquentes')}</h2>${o.faq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>`, k = body.lastIndexOf('<a class="big"'); body = k < 0 ? body + f : body.slice(0, k) + f + body.slice(k); }
+  if (o.faq && o.faq.length) heads.push(['faq', L('Frequently asked questions', 'Questions fréquentes')]);
+  // guides: reading time, date, sources, table of contents, and a "see it in 3D" panel instead of the bare button
+  if (o.kind === 'guide') {
+    const words = textOf(body).split(/\s+/).filter(Boolean).length, min = Math.max(2, Math.round(words / 220));
+    const meta = `<p class="meta"><span>${L(`${min} min read`, `Lecture : ${min} min`)}</span><span>${L('Updated', 'Mis à jour le')} ${longDate(o.updated || GUIDE_DATE, fr)}</span><span>${L('Sources: NASA/JPL, ESA, IAU', 'Sources : NASA/JPL, ESA, UAI')}</span></p>`;
+    const toc = heads.length >= 4 ? `<nav class="toc" aria-label="${L('Contents', 'Sommaire')}"><strong>${L('Contents', 'Sommaire')}</strong><ol>${heads.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>` : '';
+    body = body.replace(/<\/h1>/, `</h1>${meta}`).replace(/(<\/h1>[\s\S]*?<\/p>[\s\S]*?<\/p>)/, `$1${toc}`);
+  }
+  body = body.replace(/(<\/h1>(?:<p class="meta">[\s\S]*?<\/p>)?\s*)<p>/, '$1<p class="lead">');
+  if (gm && gm[6]) body = body.replace(/<h1>/, `<p class="kicker">${gm[fr ? 7 : 6]}</p><h1>`);
+  body = body.replace(/<a class="big" href="([^"]*)">([^<]*)<\/a>/, (m, h, t) => `<div class="see3d"><p>${L('Every day, closestasteroid.com puts you on the asteroid closest to Earth, at its real size, with Earth hanging in the sky.', 'Chaque jour, closestasteroid.com vous place sur l’astéroïde le plus proche de la Terre, à sa vraie taille, avec la Terre dans le ciel.')}</p><a class="big" href="${h}">${t}</a></div>`);
+  // keep reading: three other guides
+  if (o.kind === 'guide' || o.kind === 'asteroid' || o.kind === 'page') {
+    const i = GUIDE_META.findIndex(g => g === gm), pick = GUIDE_META.filter(g => g !== gm), start = i >= 0 ? i % pick.length : (path.length % pick.length);
+    const three = [0, 1, 2].map(k => pick[(start + k) % pick.length]);
+    body += `<section class="more"><h2 id="more">${L('Keep reading', 'À lire aussi')}</h2><ul class="cards">${three.map(g => `<li><a class="card" href="/${fr ? g[1] : g[0]}"><em>${g[fr ? 7 : 6]}</em><b>${g[fr ? 3 : 2]}</b><span>${g[fr ? 5 : 4]}</span></a></li>`).join('')}</ul></section>`;
+  }
+  if (o.prev || o.next) body += `<nav class="pn" aria-label="${L('Day by day', 'Jour par jour')}">${o.prev ? `<a href="${o.prev[0]}">← ${o.prev[1]}</a>` : '<span></span>'}${o.next ? `<a href="${o.next[0]}">${o.next[1]} →</a>` : '<span></span>'}</nav>`;
+  const crumbHtml = path === '404' ? '' : `<nav class="crumbs" aria-label="${L('Breadcrumb', 'Fil d’Ariane')}">${crumbs.map(([n, u], k) => k === crumbs.length - 1 ? `<span aria-current="page" style="margin:0;opacity:1">${n}</span>` : `<a href="/${u}">${n}</a><span>›</span>`).join('')}</nav>`;
+  const cur = u => (path === u ? ' aria-current="page"' : '');
+  return `<!DOCTYPE html><html lang="${fr ? 'fr' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "891e7acb27a0426dbbf68030e6c7f04d"}'></script>
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}/${path}"><meta name="theme-color" content="#04060c">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><link rel="manifest" href="/site.webmanifest"><link rel="me" href="https://mastodon.social/@closestasteroid">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}/${path}">
-<link rel="alternate" hreflang="${fr ? 'fr' : 'en'}" href="${SITE}/${path}"><link rel="alternate" hreflang="${fr ? 'en' : 'fr'}" href="${SITE}/${twin}"><link rel="alternate" hreflang="x-default" href="${SITE}/${fr ? twin : path}">
-<meta property="og:type" content="article"><meta property="og:url" content="${SITE}/${path}"><meta property="og:site_name" content="closestasteroid.com"><meta property="og:locale" content="${fr ? 'fr_FR' : 'en_GB'}">
-<script type="application/ld+json">${ldJson(fr, path, title, desc)}</script>
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/og.jpg"><meta name="twitter:card" content="summary_large_image">
+${path === '404' ? '' : `<link rel="alternate" hreflang="${fr ? 'fr' : 'en'}" href="${SITE}/${path}"><link rel="alternate" hreflang="${fr ? 'en' : 'fr'}" href="${SITE}/${twin}"><link rel="alternate" hreflang="x-default" href="${SITE}/${fr ? twin : path}">`}
+<meta property="og:type" content="${o.kind === 'guide' ? 'article' : 'website'}"><meta property="og:url" content="${SITE}/${path}"><meta property="og:site_name" content="closestasteroid.com"><meta property="og:locale" content="${fr ? 'fr_FR' : 'en_GB'}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+${o.kind === 'guide' ? `<meta property="article:modified_time" content="${o.updated || GUIDE_DATE}">` : ''}
+<script type="application/ld+json">${ldJson(fr, path, title, desc, crumbs, o)}</script>
 ${ads ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1508701247075470" crossorigin="anonymous"></script>' : ''}
-<style>@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-weight:500;font-display:swap;src:url(/fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url(/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}body{margin:0;background:#04060c;color:#e8ecf2;font:17px/1.65 Inter,system-ui,sans-serif}a{color:#ffb547}header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid #1c2333}header a{color:#e8ecf2;text-decoration:none;font:700 20px "Space Grotesk",sans-serif}nav a{font:500 15px Inter,sans-serif;margin-left:18px;color:#c9d1dd}main{max-width:720px;margin:0 auto;padding:32px 20px 60px}h1{font:700 clamp(30px,5vw,44px)/1.1 "Space Grotesk",sans-serif;margin:0 0 18px}h2{font:600 22px "Space Grotesk",sans-serif;margin:34px 0 8px}.big{display:inline-block;margin:22px 0;padding:12px 20px;border-radius:999px;background:#ffb547;color:#1a1206;font-weight:600;text-decoration:none}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #1c2333;text-align:left}small,.note{color:#97a2b2}</style>
-</head><body><header><a href="/${fr ? 'fr/' : ''}">closestasteroid</a><nav><a href="/${fr ? 'fr/passages/' : 'flybys/'}">${fr ? 'Passages' : 'Flybys'}</a><a href="/${fr ? 'fr/guides/' : 'guides/'}">Guides</a><a href="/${twin}">${fr ? 'EN' : 'FR'}</a></nav></header><main>${body}</main><footer style="max-width:720px;margin:0 auto;padding:0 20px 40px;color:#97a2b2;font-size:14px;line-height:2">${GUIDE_LINKS.map(([en, f, le, lf]) => `<a href="/${fr ? f : en}">${fr ? lf : le}</a>`).join(' · ')}<br>${LINKS.filter(l => l[0] !== 'guides/').map(([en, f, le, lf]) => `<a href="/${fr ? f : en}">${fr ? lf : le}</a>`).join(' · ')}</footer></body></html>`;
+<style>${CSS}</style>
+</head><body><a class="skip" href="#main">${L('Skip to content', 'Aller au contenu')}</a><header class="top"><a class="logo" href="/${home}"><i aria-hidden="true"></i>closestasteroid</a><nav aria-label="${L('Main', 'Principal')}"><a class="hide" href="/${fr ? 'fr/passages/' : 'flybys/'}"${cur(fr ? 'fr/passages/' : 'flybys/')}>${L('Flybys', 'Passages')}</a><a href="/${fr ? 'fr/guides/' : 'guides/'}"${cur(fr ? 'fr/guides/' : 'guides/')}>Guides</a><a href="/${twin}" hreflang="${fr ? 'en' : 'fr'}" lang="${fr ? 'en' : 'fr'}">${fr ? 'EN' : 'FR'}</a><a class="cta" href="/${home}"><span class="hide">${L('3D view', 'Vue 3D')}</span><span class="show" aria-hidden="true">3D</span></a></nav></header>
+<main id="main">${crumbHtml}${body}</main>
+<footer class="site"><div class="cols"><div><h2>closestasteroid.com</h2><p>${L('The asteroid closest to Earth right now, at its real size, in an interactive 3D solar system. Updated every day from NASA/JPL data.', 'L’astéroïde le plus proche de la Terre en ce moment, à sa vraie taille, dans un système solaire en 3D interactif. Mis à jour chaque jour avec les données de la NASA/JPL.')}</p><p>${L('Free, no account, no tracking cookies without your consent.', 'Gratuit, sans compte, sans cookie de suivi sans votre accord.')}</p></div>
+<div><h2>Guides</h2><ul>${GUIDE_META.map(g => `<li><a href="/${fr ? g[1] : g[0]}">${g[fr ? 3 : 2]}</a></li>`).join('')}</ul></div>
+<div><h2>${L('Site', 'Le site')}</h2><ul>${SITE_LINKS(fr).map(([u, l]) => `<li><a href="/${u}">${l}</a></li>`).join('')}</ul></div></div></footer></body></html>`;
+};
+
 const extra = [];
 const byAst = {};
 for (const e of arch) {
   (byAst[e.des] = byAst[e.des] || { a: e, now: [], ca: [] }).now.push(e);
   if (e.ca) (byAst[e.ca.des] = byAst[e.ca.des] || { a: e.ca, now: [], ca: [] }).ca.push(e);
 }
+// asteroid pages in the order they were featured, for "previous / next" links; and ranked by distance, for comparisons
+const ORDER = Object.entries(byAst).map(([d, v]) => [d, (v.now[0] || v.ca[0]).date]).sort((x, y) => x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0).map(x => x[0]);
+const RANKED = Object.entries(byAst).sort((x, y) => x[1].a.dist - y[1].a.dist).map(x => x[0]);
+// reads a provisional designation such as "2026 XE4": year, half-month, order of discovery in that half-month
+const decodeDes = (des, fr) => {
+  const m = /^(\d{4}) ([A-HJ-Y])([A-HJ-Z])(\d*)$/.exec(des); if (!m) return '';
+  const hi = 'ABCDEFGHJKLMNOPQRSTUVWXY'.indexOf(m[2]), n = 'ABCDEFGHJKLMNOPQRSTUVWXYZ'.indexOf(m[3]) + 1 + 25 * (+m[4] || 0);
+  const mon = new Date(Date.UTC(2026, Math.floor(hi / 2), 1)).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { month: 'long', timeZone: 'UTC' });
+  const half = hi % 2 ? (fr ? `du 16 à la fin ${/^[aeiou]/.test(mon) ? 'd’' : 'de '}${mon}` : `16 to end of ${mon}`) : (fr ? `du 1er au 15 ${mon}` : `1–15 ${mon}`);
+  return fr ? `il a été découvert en ${m[1]}, pendant la quinzaine ${half} (lettre ${m[2]}), et c’était le ${n === 1 ? '1er' : n + 'e'} objet signalé dans cette quinzaine (${m[3]}${m[4] ? ` et ${m[4]} tour${+m[4] > 1 ? 's' : ''} d’alphabet` : ''}). Il recevra un numéro définitif quand son orbite sera assez précise.`
+    : `it was discovered in ${m[1]}, during the half-month ${half} (letter ${m[2]}), and was the ${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'} object reported in that half-month (${m[3]}${m[4] ? ` plus ${m[4]} full alphabet${+m[4] > 1 ? 's' : ''}` : ''}). It will get a permanent number once its orbit is precise enough.`;
+};
 const apath = (des, fr) => `/${fr ? 'fr/asteroide/' : 'asteroid/'}${slug(des)}/`;
 for (const [des, { a, now: nowDays, ca: caDays }] of Object.entries(byAst)) {
   const past = a.jd < Date.now() / 86400000 + 2440587.5, km = a.dist * AU, lo = diam(a.h, 0.25), hi = diam(a.h, 0.05), mid = diam(a.h, 0.14), ref = near(mid), s = slug(des);
   const first = (nowDays[0] || caDays[0]).date;
+  const oi = ORDER.indexOf(des), pd = ORDER[oi - 1], nd = ORDER[oi + 1];
+  const nav = fr => ({ prev: pd && [apath(pd, fr), pd], next: nd && [apath(nd, fr), nd] });
   for (const fr of [false, true]) {
     const path = fr ? `fr/asteroide/${s}/` : `asteroid/${s}/`, twin = fr ? `asteroid/${s}/` : `fr/asteroide/${s}/`;
     const list = ds => ds.map(d => dateTxt(d.date, fr)).join(', ');
-    const title = fr ? `Astéroïde ${des} : taille, distance et passage près de la Terre (${dateTxt(first, true)})` : `Asteroid ${des}: size, distance and Earth flyby (${dateTxt(first, false)})`;
+    const title = fr ? `Astéroïde ${des} : taille, distance et passage (${dateTxt(first, true)})` : `Asteroid ${des}: size, distance and Earth flyby (${dateTxt(first, false)})`;
     const desc = fr ? `${des} ${past ? 'est passé' : 'passera'} à ${num(km, true)} km de la Terre (${num(km / LD, true, 2)} fois la distance Terre-Lune), à ${num(a.v, true, 1)} km/s. Taille, comparaison et vue 3D.` : `${des} ${past ? 'passed' : 'will pass'} ${num(km, false)} km from Earth (${num(km / LD, false, 2)} times the Earth–Moon distance) at ${num(a.v, false, 1)} km/s. Size, comparison and 3D view.`;
     const roles = [];
     if (nowDays.length && list(nowDays) === list(caDays)) roles.push(fr ? `Le ${esc(list(nowDays))}, <strong>${esc(des)}</strong> était l’astéroïde connu le plus proche de la Terre, et ${past ? 'a fait' : 'fait'} aussi le passage le plus proche de la journée.` : `On ${esc(list(nowDays))}, <strong>${esc(des)}</strong> was the closest known asteroid to Earth, and ${past ? 'made' : 'makes'} the closest flyby of the day too.`);
@@ -116,19 +236,32 @@ for (const [des, { a, now: nowDays, ca: caDays }] of Object.entries(byAst)) {
     for (const d of nowDays) if (d.ca && d.ca.des !== des) others.push(fr ? `Ce jour-là, le passage le plus proche de la journée était celui de <a href="${apath(d.ca.des, true)}">${esc(d.ca.des)}</a>.` : `That day, the closest flyby of the day was made by <a href="${apath(d.ca.des, false)}">${esc(d.ca.des)}</a>.`);
     for (const d of caDays) if (d.des !== des) others.push(fr ? `Ce jour-là, l’astéroïde le plus proche de la Terre était <a href="${apath(d.des, true)}">${esc(d.des)}</a> : passé plus tôt, il était encore plus près.` : `That day, the closest asteroid to Earth was <a href="${apath(d.des, false)}">${esc(d.des)}</a>: it had passed earlier and was still nearer.`);
     const safe = hi < 25 ? (fr ? ' Un objet de cette taille se désintégrerait très probablement dans l’atmosphère s’il la rencontrait.' : ' An object this small would most likely burn up in the atmosphere if it ever hit it.') : '';
+    const light = km / 299792.458, crossH = LD / a.v / 3600, rank = RANKED.indexOf(des) + 1, dn = decodeDes(des, fr);
+    const geo = km < 42164 ? (fr ? ` C’est plus près que l’orbite des satellites géostationnaires (environ 36 000 km d’altitude).` : ` That is closer than the orbit of geostationary satellites (about 36,000 km up).`) : '';
+    const facts = `<dl class="facts"><div><dt>${fr ? 'Au plus près' : 'Closest approach'}</dt><dd>${dateTxt(new Date((a.jd - 2440587.5) * 86400000).toISOString().slice(0, 10), fr)}</dd></div><div><dt>Distance</dt><dd>${num(km, fr)} km</dd></div><div><dt>${fr ? 'Distance lunaire' : 'Lunar distance'}</dt><dd>${num(km / LD, fr, 2)} LD</dd></div><div><dt>${fr ? 'Vitesse' : 'Speed'}</dt><dd>${num(a.v, fr, 1)} km/s</dd></div><div><dt>${fr ? 'Taille estimée' : 'Estimated size'}</dt><dd>≈ ${fmtM(mid, fr)}</dd></div></dl>`;
+    const faq = fr ? [[`${esc(des)} va-t-il toucher la Terre ?`, `Non. Sa trajectoire, calculée par la NASA/JPL, le fait passer à ${num(km, true)} km de la Terre.${safe}`],
+      [`Quelle est la taille de ${esc(des)} ?`, `Environ ${fmtM(mid, true)}, entre ${fmtM(lo, true)} et ${fmtM(hi, true)} selon la couleur de sa surface, qui n’est pas connue.`],
+      [`Peut-on voir ${esc(des)} à l’œil nu ?`, `Non. Un astéroïde de cette taille reste beaucoup trop faible pour l’œil nu ; seuls les grands télescopes peuvent le photographier lors de son passage.`]]
+      : [[`Will ${esc(des)} hit Earth?`, `No. Its path, computed by NASA/JPL, takes it ${num(km, false)} km from Earth.${safe}`],
+      [`How big is ${esc(des)}?`, `About ${fmtM(mid, false)}, between ${fmtM(lo, false)} and ${fmtM(hi, false)} depending on how dark its surface is, which is not known.`],
+      [`Can you see ${esc(des)} with the naked eye?`, `No. An asteroid this size is far too faint for the naked eye; only large telescopes can image it as it passes.`]];
     const body = fr ? `<h1>Astéroïde ${esc(des)}</h1>
-<p>${roles.join(' ')} Il ${past ? 'est passé' : 'passera'} au plus près le <strong>${esc(when(a.jd, true))}</strong>, à <strong>${num(km, true)} km</strong> de la Terre, soit ${num(km / LD, true, 2)} fois la distance Terre-Lune, à ${num(a.v, true, 1)} km/s par rapport à la Terre. ${others.join(' ')}</p>
+<p>${roles.join(' ')} Il ${past ? 'est passé' : 'passera'} au plus près le <strong>${esc(when(a.jd, true))}</strong>, à <strong>${num(km, true)} km</strong> de la Terre, soit ${num(km / LD, true, 2)} fois la distance Terre-Lune, à ${num(a.v, true, 1)} km/s par rapport à la Terre. ${others.join(' ')}</p>${facts}
+<h2>À quel point est-ce proche ?</h2><p>La lumière met ${num(light, true, light < 10 ? 1 : 0)} seconde${light >= 2 ? 's' : ''} pour parcourir cette distance, contre 1,3 seconde jusqu’à la Lune.${geo} À ${num(a.v, true, 1)} km/s, ${esc(des)} parcourrait la distance Terre-Lune en ${num(crossH, true, 1)} heures${a.v >= 3 ? `, soit environ ${Math.round(a.v)} fois la vitesse d’une balle de fusil (environ 1 km/s)` : ''}.${rank ? ` Parmi les ${RANKED.length} astéroïdes présentés sur ce site depuis son lancement, c’est le ${rank === 1 ? 'plus proche' : `${rank}e plus proche`}.` : ''}</p>
 <h2>Quelle est sa taille ?</h2><p>On estime sa taille d’après son éclat (magnitude absolue H = ${num(a.h, true, 1)}) : entre ${fmtM(lo, true)} et ${fmtM(hi, true)}, le plus probablement environ ${fmtM(mid, true)}, une taille comparable à ${ref[2]}. Sa forme réelle n’est pas connue. <a href="/fr/taille-des-asteroides/">Comment mesure-t-on la taille d’un astéroïde ?</a></p>
+${dn ? `<h2>Que veut dire son nom ?</h2><p>« ${esc(des)} » est une désignation provisoire : ${dn} <a href="/fr/comment-on-trouve-les-asteroides/">Comment on découvre et nomme les astéroïdes</a>.</p>` : ''}
 <h2>Est-il dangereux ?</h2><p>Non : ${past ? 'il est passé' : 'il passera'} ${km < LD ? 'plus près que la Lune, mais sans toucher la Terre' : 'plus loin que la Lune'}.${safe} <a href="/fr/asteroides-dangereux/">Le risque selon la taille</a>.</p>
-<h2>Le voir en 3D</h2><p>Sur closestasteroid.com, vous êtes debout sur l’astéroïde le plus proche du moment, à sa vraie taille, avec la Terre dans le ciel.</p><a class="big" href="/fr/">Voir l’astéroïde du moment en 3D</a>
+<h2>Le voir en 3D</h2><p>Sur closestasteroid.com, vous êtes debout sur l’astéroïde le plus proche du moment, à sa vraie taille, avec la Terre dans le ciel. Les prochains passages sont listés sur la page <a href="/fr/passages/">passages de la quinzaine</a>.</p><a class="big" href="/fr/">Voir l’astéroïde du moment en 3D</a>
 <p class="note">Données : <a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(des)}">NASA/JPL, base des petits corps</a> et base des approches proches. Taille estimée avec un albédo de 0,05 à 0,25.</p>`
       : `<h1>Asteroid ${esc(des)}</h1>
-<p>${roles.join(' ')} It ${past ? 'made' : 'will make'} its closest approach on <strong>${esc(when(a.jd, false))}</strong>, <strong>${num(km, false)} km</strong> from Earth — ${num(km / LD, false, 2)} times the Earth–Moon distance — at ${num(a.v, false, 1)} km/s relative to Earth. ${others.join(' ')}</p>
+<p>${roles.join(' ')} It ${past ? 'made' : 'will make'} its closest approach on <strong>${esc(when(a.jd, false))}</strong>, <strong>${num(km, false)} km</strong> from Earth — ${num(km / LD, false, 2)} times the Earth–Moon distance — at ${num(a.v, false, 1)} km/s relative to Earth. ${others.join(' ')}</p>${facts}
+<h2>How close is that?</h2><p>Light takes ${num(light, false, light < 10 ? 1 : 0)} second${light >= 1.05 ? 's' : ''} to cover that distance, against 1.3 seconds to the Moon.${geo} At ${num(a.v, false, 1)} km/s, ${esc(des)} would cross the Earth–Moon distance in ${num(crossH, false, 1)} hours${a.v >= 3 ? ` — about ${Math.round(a.v)} times the speed of a rifle bullet (about 1 km/s)` : ''}.${rank ? ` Of the ${RANKED.length} asteroids featured on this site since it launched, it is the ${rank === 1 ? 'closest' : `${rank}${['th', 'st', 'nd', 'rd'][rank % 100 > 10 && rank % 100 < 14 ? 0 : Math.min(rank % 10, 4) % 4] || 'th'} closest`}.` : ''}</p>
 <h2>How big is it?</h2><p>Its size is estimated from its brightness (absolute magnitude H = ${num(a.h, false, 1)}): between ${fmtM(lo, false)} and ${fmtM(hi, false)} across, most likely about ${fmtM(mid, false)} — roughly the size of ${ref[1]}. Its real shape is unknown. <a href="/how-big-are-asteroids/">How is an asteroid’s size measured?</a></p>
+${dn ? `<h2>What does its name mean?</h2><p>“${esc(des)}” is a provisional designation: ${dn} <a href="/how-asteroids-are-found/">How asteroids are found and named</a>.</p>` : ''}
 <h2>Is it dangerous?</h2><p>No: ${past ? 'it passed' : 'it will pass'} ${km < LD ? 'closer than the Moon, but without hitting Earth' : 'farther away than the Moon'}.${safe} <a href="/are-asteroids-dangerous/">The risk by size</a>.</p>
-<h2>See it in 3D</h2><p>On closestasteroid.com you stand on the asteroid closest to Earth right now, at its real size, with Earth hanging in the sky.</p><a class="big" href="/">See it in 3D</a>
+<h2>See it in 3D</h2><p>On closestasteroid.com you stand on the asteroid closest to Earth right now, at its real size, with Earth hanging in the sky. The coming flybys are listed on the <a href="/flybys/">flybys of this fortnight</a> page.</p><a class="big" href="/">See it in 3D</a>
 <p class="note">Data: <a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(des)}">NASA/JPL Small-Body Database</a> and Close-Approach Data. Size estimated with an albedo of 0.05 to 0.25.</p>`;
-    fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, false)); extra.push({ path, twin, fr });
+    fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, false, { kind: 'asteroid', crumb: des, faq, ...nav(fr) })); extra.push({ path, twin, fr, lastmod: first });
   }
 }
 for (const fr of [false, true]) {
@@ -138,35 +271,29 @@ for (const fr of [false, true]) {
   const cell = x => x ? `<a href="${apath(x.des, fr)}">${esc(x.des)}</a><br><small>${num(x.dist * AU, fr)} km · ≈ ${fmtM(diam(x.h, 0.14), fr)}</small>` : '–';
   const rowsH = arch.slice().reverse().map(a => `<tr><td>${dateTxt(a.date, fr)}</td><td>${cell(a)}</td><td>${cell(a.ca)}</td></tr>`).join('');
   const body = `<h1>${esc(title)}</h1><p>${esc(desc)}</p><table><tr><th>${fr ? 'Jour' : 'Day'}</th><th>${fr ? 'Le plus proche de la Terre' : 'Closest to Earth'}</th><th>${fr ? 'Passage le plus proche du jour' : 'Closest flyby of the day'}</th></tr>${rowsH}</table><a class="big" href="/${fr ? 'fr/' : ''}">${fr ? 'Voir l’astéroïde du jour en 3D' : 'See today’s asteroid in 3D'}</a>`;
-  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, false)); extra.push({ path, twin, fr });
+  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, false, { kind: 'list' })); extra.push({ path, twin, fr });
 }
 
 // ---------- evergreen guides (EN + FR)
-for (const [en, frp, make] of GUIDES) for (const fr of [false, true]) {
+for (const [en, frp, make] of [...GUIDES, ...MORE]) for (const fr of [false, true]) {
   const path = fr ? frp : en, twin = fr ? en : frp, p = make(fr, { num, fmtM, diam, near });
-  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, p.title, p.desc, p.body)); extra.push({ path, twin, fr });
+  if (en === 'about/') p.kind = 'page';
+  if (ADD[en]) { const k = p.body.lastIndexOf('<a class="big"'), add = ADD[en][fr ? 'fr' : 'en']; p.body = k < 0 ? p.body + add : p.body.slice(0, k) + add + p.body.slice(k); }
+  if (!p.faq && FAQ[en]) p.faq = FAQ[en][fr ? 'fr' : 'en'];
+  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, p.title, p.desc, p.body, true, { kind: p.kind || 'guide', faq: p.faq, updated: p.updated })); extra.push({ path, twin, fr, lastmod: p.updated || GUIDE_DATE });
 }
 
-// ---------- Guides page (EN + FR): one place that lists every article of the site
-const GUIDE_INTRO = {
-  'how-big-are-asteroids/': ['How astronomers estimate an asteroid’s size from its brightness, with a size table and familiar comparisons.', 'Comment on estime la taille d’un astéroïde à partir de son éclat, avec un tableau et des comparaisons.'],
-  'are-asteroids-dangerous/': ['What happens depending on size, from shooting stars to Chelyabinsk and Tunguska, and how Earth is protected.', 'Ce qui se passe selon la taille, des étoiles filantes à Tcheliabinsk et Toungouska, et comment la Terre est protégée.'],
-  'asteroid-comet-meteor-difference/': ['Asteroid, comet, meteoroid, meteor, meteorite, near-Earth object: simple definitions.', 'Astéroïde, comète, météoroïde, météore, météorite, géocroiseur : des définitions simples.'],
-  'how-asteroids-are-found/': ['Sky surveys, the Minor Planet Center, orbits, impact risk, and how to read a name like “2026 XE4”.', 'Télescopes de surveillance, Minor Planet Center, orbites, risque d’impact, et comment lire un nom comme « 2026 XE4 ».'],
-  'coming-asteroid-flybys/': ['The closest and biggest asteroid flybys expected in the coming years, from NASA/JPL data.', 'Les passages d’astéroïdes les plus proches et les plus gros attendus dans les prochaines années, d’après la NASA/JPL.'],
-  'apophis-2029-guide/': ['When and how to see asteroid Apophis with the naked eye on 13 April 2029.', 'Quand et comment voir l’astéroïde Apophis à l’œil nu le 13 avril 2029.']
-};
+// ---------- Guides page (EN + FR): every article of the site, as cards grouped by theme
 for (const fr of [false, true]) {
   const path = fr ? 'fr/guides/' : 'guides/', twin = fr ? 'guides/' : 'fr/guides/';
-  const title = fr ? 'Guides : tout comprendre sur les astéroïdes' : 'Guides: understanding asteroids';
-  const desc = fr ? 'Les articles de closestasteroid.com : taille et danger des astéroïdes, différence avec les comètes et météores, comment on les découvre, records et Apophis 2029.' : 'All closestasteroid.com articles: asteroid size and danger, how they differ from comets and meteors, how they are found, records and Apophis 2029.';
-  const items = [...GUIDE_LINKS, ['closest-asteroid-flybys-ever/', 'fr/passages-les-plus-proches/', 'Closest flybys ever recorded', 'Les passages les plus proches jamais mesurés']]
-    .map(([en, f, le, lf]) => `<li><a href="/${fr ? f : en}"><strong>${fr ? lf : le}</strong></a><br>${(GUIDE_INTRO[en] || ['The nearest asteroid flybys ever measured, and how many pass closer than the Moon each year.', 'Les passages d’astéroïdes les plus proches jamais mesurés, et combien passent plus près que la Lune chaque année.'])[fr ? 1 : 0]}</li>`).join('');
-  const body = fr ? `<h1>${title}</h1><p>Chaque jour, closestasteroid.com vous place debout sur l’astéroïde le plus proche de la Terre. Ces guides expliquent ce que vous voyez : d’où viennent ces petits corps, comment on les trouve, quelle est leur taille et s’ils sont dangereux. Tous les chiffres viennent de sources publiques (NASA/JPL, ESA).</p><ul style="padding-left:20px;line-height:1.6">${items}</ul>
-<h2>Les données du jour</h2><p>Pour les passages des prochains jours, voir les <a href="/fr/passages/">passages de la quinzaine</a> ; pour l’historique, les <a href="/fr/archives/">archives jour par jour</a>. La méthode de calcul est expliquée dans <a href="/fr/a-propos/">À propos</a>.</p><a class="big" href="/fr/">Voir l’astéroïde du moment en 3D</a>`
-    : `<h1>${title}</h1><p>Every day, closestasteroid.com puts you on the asteroid closest to Earth. These guides explain what you are looking at: where these small bodies come from, how they are found, how big they are and whether they are dangerous. All figures come from public sources (NASA/JPL, ESA).</p><ul style="padding-left:20px;line-height:1.6">${items}</ul>
-<h2>Today’s data</h2><p>For the flybys of the coming days, see <a href="/flybys/">this fortnight’s flybys</a>; for the history, the <a href="/archive/">day-by-day archive</a>. The method is explained in <a href="/about/">About</a>.</p><a class="big" href="/">See today’s asteroid in 3D</a>`;
-  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body)); extra.push({ path, twin, fr });
+  const title = fr ? 'Guides : tout comprendre sur les astéroïdes' : 'Asteroid guides: everything you need to know';
+  const desc = fr ? 'Taille et danger des astéroïdes, comètes et météores, découvertes, missions spatiales, records, Apophis 2029 et glossaire : tous nos guides.' : 'Asteroid size and danger, comets and meteors, how asteroids are found, space missions, records, Apophis 2029 and a glossary: all our guides.';
+  const groups = `<h2>${fr ? 'Tous les guides' : 'All guides'}</h2><ul class="cards">${GUIDE_META.map(g => `<li><a class="card" href="/${fr ? g[1] : g[0]}"><em>${g[fr ? 7 : 6]}</em><b>${g[fr ? 3 : 2]}</b><span>${g[fr ? 5 : 4]}</span></a></li>`).join('')}</ul>`;
+  const body = fr ? `<h1>Tout comprendre sur les astéroïdes</h1><p>Chaque jour, closestasteroid.com vous place debout sur l’astéroïde le plus proche de la Terre. Ces guides expliquent ce que vous voyez : d’où viennent ces petits corps, comment on les trouve, quelle est leur taille, s’ils sont dangereux et ce que les sondes spatiales ont découvert. Tous les chiffres viennent de sources publiques (NASA/JPL, ESA, Union astronomique internationale) et sont revus régulièrement.</p>${groups}
+<h2>Les données du jour</h2><p>Pour les passages des prochains jours, voir les <a href="/fr/passages/">passages de la quinzaine</a> ; pour l’historique, les <a href="/fr/archives/">archives jour par jour</a>, avec une page pour chaque astéroïde du jour. La méthode de calcul est expliquée dans <a href="/fr/a-propos/">À propos</a>. Une erreur ou une question ? <a href="/fr/contact/">Écrivez-nous</a>.</p><a class="big" href="/fr/">Voir l’astéroïde du moment en 3D</a>`
+    : `<h1>Everything you need to know about asteroids</h1><p>Every day, closestasteroid.com puts you on the asteroid closest to Earth. These guides explain what you are looking at: where these small bodies come from, how they are found, how big they are, whether they are dangerous and what spacecraft have discovered. All figures come from public sources (NASA/JPL, ESA, International Astronomical Union) and are reviewed regularly.</p>${groups}
+<h2>Today’s data</h2><p>For the flybys of the coming days, see <a href="/flybys/">this fortnight’s flybys</a>; for the history, the <a href="/archive/">day-by-day archive</a>, with a page for every asteroid of the day. The method is explained in <a href="/about/">About</a>. Found an error or have a question? <a href="/contact/">Get in touch</a>.</p><a class="big" href="/">See today’s asteroid in 3D</a>`;
+  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, true, { kind: 'hub', crumb: 'Guides' })); extra.push({ path, twin, fr, lastmod: GUIDE_DATE });
 }
 
 // ---------- real "page not found" (Cloudflare Pages sends it with a 404 status instead of the home page)
@@ -208,7 +335,7 @@ if (EXTRA) {
 <h2>What about the ones that hit?</h2><p>A few very small asteroids have been spotted just before entering the atmosphere. The first was 2008 TC3, which broke up over Sudan in October 2008, scattering meteorites across the desert. Objects this small break up or burn high in the atmosphere and are no danger on the ground. More: <a href="/are-asteroids-dangerous/">are asteroids dangerous?</a></p>
 <h2>Today’s flyby</h2><p>Every day, closestasteroid.com puts you on the asteroid closest to Earth, at its real size. Known flybys ahead: <a href="/coming-asteroid-flybys/">big asteroid flybys coming up</a>.</p><a class="big" href="/">See today’s asteroid in 3D</a>
 <p class="note">${upd(false)}</p>`;
-      fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body)); extra.push({ path, twin, fr });
+      fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, true, { kind: 'guide', updated: EXTRA.updated })); extra.push({ path, twin, fr, lastmod: EXTRA.updated });
     }
     // coming big flybys
     {
@@ -235,7 +362,7 @@ if (EXTRA) {
 <p>The most spectacular will be <a href="/apophis-2029-guide/">Apophis on 13 April 2029</a>: an asteroid about 375 m wide passing lower than geostationary satellites, visible to the naked eye from Europe.</p>
 <p>To compare with the past: <a href="/closest-asteroid-flybys-ever/">the closest flybys ever measured</a>.</p><a class="big" href="/">See today’s asteroid in 3D</a>
 <p class="note">${upd(false)} LD = Earth–Moon distance (384,400 km). Size estimated from brightness (albedo 0.14): the real size can be up to about twice smaller or larger.</p>`;
-      fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body)); extra.push({ path, twin, fr });
+      fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, true, { kind: 'guide', updated: EXTRA.updated })); extra.push({ path, twin, fr, lastmod: EXTRA.updated });
     }
   }
 }
@@ -268,14 +395,16 @@ for (const fr of [false, true]) {
 <p>You have the rights of access, correction, erasure and objection under the GDPR: write to ${mail}. You can also complain to the French data protection authority, the <a href="https://www.cnil.fr/">CNIL</a>.</p>
 <h2>Content and data</h2><p>Asteroid data comes from NASA/JPL (public data). Texts, code and visuals created for the site belong to the publisher. Other sources and their licences are listed in the site, under “Credits”. Positions are computed from rounded orbital elements: this is a visualisation, not a scientific or navigation tool.</p>
 <p class="note">Last updated: 6 December 2026.</p>`;
-  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body));
+  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, true, { kind: 'page' })); extra.push({ path, twin, fr, lastmod: '2026-12-06' });
 }
 
+// short or guessed addresses that should not end on a 404 (Cloudflare Pages reads _redirects)
+fs.writeFileSync('dist/_redirects', ['/privacy /legal/ 301', '/privacy-policy /legal/ 301', '/fr/confidentialite /fr/mentions-legales/ 301', '/mentions-legales /fr/mentions-legales/ 301', '/a-propos /fr/a-propos/ 301', '/glossary /asteroid-glossary/ 301', '/fr/glossaire /fr/glossaire-asteroides/ 301', '/missions /asteroid-missions/ 301', '/apophis /apophis-2029-guide/ 301', '/fr/apophis /fr/guide-apophis-2029/ 301', '/asteroid /archive/ 301', '/fr/asteroide /fr/archives/ 301'].join('\n') + '\n');
 // for search engines
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
   [...PAGES.map(p => ({ path: p.path, twin: p.twin, fr: p.lang === 'fr' })), ...extra].map(p => { const en = p.fr ? p.twin : p.path, frp = p.fr ? p.path : p.twin;
-    return `  <url><loc>${SITE}/${p.path}</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="en" href="${SITE}/${en}"/><xhtml:link rel="alternate" hreflang="fr" href="${SITE}/${frp}"/></url>`; }).join('\n') + '\n</urlset>\n');
+    return `  <url><loc>${SITE}/${p.path}</loc><lastmod>${p.lastmod || today}</lastmod><xhtml:link rel="alternate" hreflang="en" href="${SITE}/${en}"/><xhtml:link rel="alternate" hreflang="fr" href="${SITE}/${frp}"/></url>`; }).join('\n') + '\n</urlset>\n');
 console.log('ok', PAGES.length, '3D pages,', extra.length, 'text pages,', (total / PAGES.length / 1024).toFixed(0), 'KB each + shared', jsName, (jsText.length / 1024).toFixed(0), 'KB;', WEBP.length, 'webp textures; hero:', heroRow[0]);
 

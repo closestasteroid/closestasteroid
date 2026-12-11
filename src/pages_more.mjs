@@ -1,0 +1,233 @@
+// More evergreen content (EN + FR): extra sections for existing guides, FAQs, and new pages.
+// ADD[enPath] is inserted before the final "see in 3D" button of that guide; FAQ[enPath] becomes a visible FAQ + FAQPage data.
+
+export const ADD = {
+  'apophis-2029-guide/': {
+    en: `<h2>Why Apophis once worried astronomers</h2>
+<p>Apophis was discovered on 19 June 2004 by Roy Tucker, David Tholen and Fabrizio Bernardi at Kitt Peak, Arizona. In December 2004, with only a few months of observations, the chance that it would hit Earth in 2029 briefly rose to about 2.7%. It reached level 4 on the Torino scale, the highest rating any asteroid has ever received.</p>
+<p>Older images found in archives, and new observations, quickly ruled out an impact in 2029. Small chances remained for 2036 and then 2068. In March 2021, radar measurements made during a more distant flyby sharpened the orbit enough for NASA to rule out any impact for at least the next hundred years.</p>
+<h2>Why 2029 matters to science</h2>
+<p>Asteroids of this size pass this close to Earth only about once every thousand years on average. For the first time, scientists will watch such an encounter in detail: how Earth’s gravity changes the asteroid’s spin, whether it triggers small landslides on its surface, and what its interior is made of. What we learn will help prepare for the day an asteroid needs to be deflected.</p>
+<h2>How it compares</h2>
+<table><tr><th></th><th>Distance from Earth’s surface</th></tr>
+<tr><td>International Space Station</td><td>about 400 km</td></tr>
+<tr><td>GPS satellites</td><td>about 20,200 km</td></tr>
+<tr><td><strong>Apophis, 13 April 2029</strong></td><td><strong>about 31,600 km</strong></td></tr>
+<tr><td>Geostationary satellites</td><td>about 35,800 km</td></tr>
+<tr><td>The Moon</td><td>about 384,000 km (centre to centre)</td></tr></table>`,
+    fr: `<h2>Pourquoi Apophis a inquiété les astronomes</h2>
+<p>Apophis a été découvert le 19 juin 2004 par Roy Tucker, David Tholen et Fabrizio Bernardi, à Kitt Peak (Arizona). En décembre 2004, avec seulement quelques mois d’observations, la probabilité qu’il touche la Terre en 2029 est brièvement montée à environ 2,7 %. Il a atteint le niveau 4 sur l’échelle de Turin, le plus haut jamais attribué à un astéroïde.</p>
+<p>Des images plus anciennes retrouvées dans les archives, puis de nouvelles observations, ont vite exclu un impact en 2029. De faibles probabilités subsistaient pour 2036, puis pour 2068. En mars 2021, des mesures radar faites lors d’un passage plus lointain ont assez précisé l’orbite pour que la NASA exclue tout impact pendant au moins cent ans.</p>
+<h2>Pourquoi 2029 compte pour la science</h2>
+<p>Un astéroïde de cette taille ne passe aussi près de la Terre qu’environ une fois tous les mille ans en moyenne. Pour la première fois, les scientifiques pourront observer une telle rencontre en détail : comment la gravité terrestre modifie la rotation de l’astéroïde, si elle déclenche de petits glissements de terrain à sa surface, et de quoi est fait son intérieur. Ces connaissances aideront à préparer le jour où il faudra dévier un astéroïde.</p>
+<h2>Pour comparer</h2>
+<table><tr><th></th><th>Distance à la surface de la Terre</th></tr>
+<tr><td>Station spatiale internationale</td><td>environ 400 km</td></tr>
+<tr><td>Satellites GPS</td><td>environ 20 200 km</td></tr>
+<tr><td><strong>Apophis, 13 avril 2029</strong></td><td><strong>environ 31 600 km</strong></td></tr>
+<tr><td>Satellites géostationnaires</td><td>environ 35 800 km</td></tr>
+<tr><td>La Lune</td><td>environ 384 000 km (de centre à centre)</td></tr></table>`
+  },
+  'are-asteroids-dangerous/': {
+    en: `<h2>The Torino scale, explained</h2>
+<p>When a newly found asteroid has a small chance of hitting Earth in the next century, astronomers rate it on the Torino scale. It combines the probability of impact with the energy the impact would release.</p>
+<table><tr><th>Level</th><th>Meaning</th></tr>
+<tr><td>0 (white)</td><td>No hazard: the chance of a collision is zero or practically zero. Almost every known asteroid is here.</td></tr>
+<tr><td>1 (green)</td><td>Normal: a routine discovery whose chance of impact is extremely low. New observations almost always bring it back to 0.</td></tr>
+<tr><td>2–4 (yellow)</td><td>Deserves attention from astronomers. Apophis reached 4 in December 2004 before being cleared.</td></tr>
+<tr><td>5–7 (orange)</td><td>Threatening: a close encounter with a serious but uncertain risk. No asteroid has ever been rated this high.</td></tr>
+<tr><td>8–10 (red)</td><td>Certain collision, with local (8), regional (9) or global (10) consequences.</td></tr></table>
+<p>Specialists also use the Palermo scale, which compares an object’s risk with the natural background risk of an impact between now and the predicted date.</p>
+<h2>Who protects the planet?</h2>
+<p>NASA set up a Planetary Defense Coordination Office in 2016 to find and track potentially hazardous objects and to plan a response. ESA runs its own Planetary Defence Office and the Near-Earth Object Coordination Centre near Rome. Under the United Nations, the International Asteroid Warning Network shares information between observatories, and the Space Mission Planning Advisory Group brings space agencies together to prepare deflection missions. After DART, ESA’s Hera spacecraft, launched in October 2024, was sent to survey Dimorphos and measure the effects of the impact in detail.</p>`,
+    fr: `<h2>L’échelle de Turin, expliquée</h2>
+<p>Quand un astéroïde qui vient d’être découvert a une faible probabilité de toucher la Terre au cours du siècle, les astronomes le classent sur l’échelle de Turin. Elle combine la probabilité d’impact et l’énergie que libérerait l’impact.</p>
+<table><tr><th>Niveau</th><th>Signification</th></tr>
+<tr><td>0 (blanc)</td><td>Aucun danger : la probabilité de collision est nulle ou pratiquement nulle. Presque tous les astéroïdes connus sont à ce niveau.</td></tr>
+<tr><td>1 (vert)</td><td>Normal : une découverte de routine, avec une probabilité d’impact extrêmement faible. De nouvelles observations la ramènent presque toujours à 0.</td></tr>
+<tr><td>2 à 4 (jaune)</td><td>Mérite l’attention des astronomes. Apophis a atteint 4 en décembre 2004 avant d’être mis hors de cause.</td></tr>
+<tr><td>5 à 7 (orange)</td><td>Menaçant : une rencontre proche avec un risque sérieux mais incertain. Aucun astéroïde n’a jamais été classé aussi haut.</td></tr>
+<tr><td>8 à 10 (rouge)</td><td>Collision certaine, aux conséquences locales (8), régionales (9) ou mondiales (10).</td></tr></table>
+<p>Les spécialistes utilisent aussi l’échelle de Palerme, qui compare le risque d’un objet au risque naturel d’impact d’ici la date prévue.</p>
+<h2>Qui protège la planète ?</h2>
+<p>La NASA a créé en 2016 un bureau de coordination de la défense planétaire, chargé de repérer et suivre les objets potentiellement dangereux et de préparer une réponse. L’ESA a son propre bureau de défense planétaire et son centre de coordination des objets géocroiseurs, près de Rome. Sous l’égide des Nations unies, le réseau international d’alerte aux astéroïdes (IAWN) partage les informations entre observatoires, et le groupe consultatif SMPAG réunit les agences spatiales pour préparer d’éventuelles missions de déviation. Après DART, la sonde Hera de l’ESA, lancée en octobre 2024, a été envoyée étudier Dimorphos pour mesurer en détail les effets de l’impact.</p>`
+  },
+  'how-big-are-asteroids/': {
+    en: `<h2>The biggest asteroids</h2>
+<table><tr><th>Asteroid</th><th>Diameter</th><th>Note</th></tr>
+<tr><td>Ceres</td><td>about 940 km</td><td>Dwarf planet, orbited by NASA’s Dawn (2015–2018)</td></tr>
+<tr><td>Vesta</td><td>about 525 km</td><td>Orbited by Dawn (2011–2012); sometimes visible to the naked eye</td></tr>
+<tr><td>Pallas</td><td>about 510 km</td><td>Steeply tilted orbit</td></tr>
+<tr><td>Hygiea</td><td>about 430 km</td><td>Nearly round</td></tr></table>
+<p>All the asteroids of the main belt put together have less than 5% of the mass of our Moon, and Ceres alone holds about a third of it.</p>`,
+    fr: `<h2>Les plus gros astéroïdes</h2>
+<table><tr><th>Astéroïde</th><th>Diamètre</th><th>Remarque</th></tr>
+<tr><td>Cérès</td><td>environ 940 km</td><td>Planète naine, étudiée en orbite par la sonde Dawn de la NASA (2015-2018)</td></tr>
+<tr><td>Vesta</td><td>environ 525 km</td><td>Étudiée par Dawn (2011-2012) ; parfois visible à l’œil nu</td></tr>
+<tr><td>Pallas</td><td>environ 510 km</td><td>Orbite très inclinée</td></tr>
+<tr><td>Hygie</td><td>environ 430 km</td><td>Presque ronde</td></tr></table>
+<p>Tous les astéroïdes de la ceinture principale réunis ont moins de 5 % de la masse de notre Lune, et Cérès en représente à elle seule environ un tiers.</p>`
+  }
+};
+
+export const FAQ = {
+  'how-big-are-asteroids/': {
+    en: [['What is the largest asteroid?', 'Ceres, about 940 km across, in the main belt between Mars and Jupiter. It is also classed as a dwarf planet.'],
+      ['How big are the asteroids that pass close to Earth?', 'Most of those passing closer than the Moon are a few metres to a few tens of metres across: the size of a car, a bus or a house. Larger ones pass much less often.'],
+      ['Why is an asteroid’s size given as a range?', 'Because it is estimated from its brightness, and the same brightness can come from a small bright object or a larger dark one. Until its albedo is measured, the size stays uncertain by up to a factor of two.']],
+    fr: [['Quel est le plus gros astéroïde ?', 'Cérès, environ 940 km de diamètre, dans la ceinture principale entre Mars et Jupiter. Elle est aussi classée comme planète naine.'],
+      ['Quelle taille font les astéroïdes qui passent près de la Terre ?', 'La plupart de ceux qui passent plus près que la Lune mesurent de quelques mètres à quelques dizaines de mètres : la taille d’une voiture, d’un bus ou d’une maison. Les plus gros passent beaucoup plus rarement.'],
+      ['Pourquoi la taille d’un astéroïde est-elle donnée sous forme de fourchette ?', 'Parce qu’elle est estimée à partir de son éclat, et qu’un même éclat peut venir d’un petit objet clair ou d’un objet plus gros et sombre. Tant que son albédo n’est pas mesuré, la taille reste incertaine, jusqu’à un facteur deux.']]
+  },
+  'are-asteroids-dangerous/': {
+    en: [['Is an asteroid going to hit Earth soon?', 'No known asteroid larger than about 140 m has a significant chance of hitting Earth in the next hundred years. Small objects hit regularly but break up in the atmosphere.'],
+      ['How often do asteroids hit Earth?', 'Dust and pebbles every day; objects of a few metres several times a year, usually exploding harmlessly high in the atmosphere; an object like Chelyabinsk (about 20 m) roughly once or twice a century.'],
+      ['Could we stop an asteroid heading for Earth?', 'For a small or medium asteroid found years in advance, yes: NASA’s DART mission showed in 2022 that hitting an asteroid with a spacecraft can change its path.']],
+    fr: [['Un astéroïde va-t-il bientôt toucher la Terre ?', 'Aucun astéroïde connu de plus d’environ 140 m n’a de probabilité significative de toucher la Terre dans les cent prochaines années. Les petits objets la touchent régulièrement mais se désintègrent dans l’atmosphère.'],
+      ['À quelle fréquence les astéroïdes touchent-ils la Terre ?', 'Des poussières et des cailloux chaque jour ; des objets de quelques mètres plusieurs fois par an, qui explosent en général sans danger très haut dans l’atmosphère ; un objet comme celui de Tcheliabinsk (environ 20 m) environ une à deux fois par siècle.'],
+      ['Pourrait-on arrêter un astéroïde qui se dirige vers la Terre ?', 'Pour un astéroïde petit ou moyen repéré des années à l’avance, oui : la mission DART de la NASA a montré en 2022 qu’en percutant un astéroïde avec une sonde, on peut modifier sa trajectoire.']]
+  },
+  'apophis-2029-guide/': {
+    en: [['Will Apophis hit Earth in 2029?', 'No. Its orbit is known very precisely: it will pass about 31,600 km above Earth’s surface, and NASA has ruled out any impact for at least a century.'],
+      ['What time is the Apophis flyby?', 'Closest approach is expected around 21:45 UTC on Friday 13 April 2029, which is 23:45 in France (summer time).'],
+      ['Will I need a telescope to see Apophis?', 'No. From Europe, Africa and western Asia it should be visible to the naked eye as a moving point of light, if the sky is clear and dark. Binoculars make it easier to follow.']],
+    fr: [['Apophis va-t-il toucher la Terre en 2029 ?', 'Non. Son orbite est connue très précisément : il passera à environ 31 600 km au-dessus de la surface de la Terre, et la NASA a exclu tout impact pendant au moins un siècle.'],
+      ['À quelle heure passera Apophis ?', 'Le passage au plus près est attendu vers 21 h 45 UTC le vendredi 13 avril 2029, soit vers 23 h 45 en France (heure d’été).'],
+      ['Faudra-t-il un télescope pour voir Apophis ?', 'Non. Depuis l’Europe, l’Afrique et l’ouest de l’Asie, il devrait être visible à l’œil nu comme un point lumineux qui se déplace, si le ciel est dégagé et sombre. Des jumelles aideront à le suivre.']]
+  },
+  'asteroid-comet-meteor-difference/': {
+    en: [['Is a shooting star a falling star?', 'No. A shooting star is a meteor: a small piece of space debris, often smaller than a grain of sand, burning up in the atmosphere. It has nothing to do with stars.'],
+      ['What is the difference between a meteor and a meteorite?', 'The meteor is the streak of light in the sky; the meteorite is the piece of rock or metal that survives and lands on the ground.'],
+      ['Can an asteroid become a comet?', 'Some objects blur the line: a few “active asteroids” release dust, and some old comets that have lost their ice look like asteroids. The difference mostly comes down to how much ice they contain.']],
+    fr: [['Une étoile filante est-elle une étoile qui tombe ?', 'Non. Une étoile filante est un météore : un petit débris venu de l’espace, souvent plus petit qu’un grain de sable, qui se consume dans l’atmosphère. Cela n’a rien à voir avec les étoiles.'],
+      ['Quelle est la différence entre un météore et une météorite ?', 'Le météore est la traînée de lumière dans le ciel ; la météorite est le morceau de roche ou de métal qui survit et tombe au sol.'],
+      ['Un astéroïde peut-il devenir une comète ?', 'Certains objets brouillent la frontière : quelques « astéroïdes actifs » libèrent de la poussière, et de vieilles comètes qui ont perdu leur glace ressemblent à des astéroïdes. La différence tient surtout à la quantité de glace qu’ils contiennent.']]
+  },
+  'how-asteroids-are-found/': {
+    en: [['How many near-Earth asteroids are known?', 'Tens of thousands, and several thousand new ones are found every year. The Minor Planet Center and NASA/JPL keep the up-to-date counts.'],
+      ['Can amateurs discover asteroids?', 'Yes. Amateur astronomers have discovered many asteroids and still play a useful role in follow-up observations that confirm new discoveries and refine their orbits.'],
+      ['Why are some asteroids only found after they pass?', 'Small asteroids coming from the direction of the Sun are hidden in daylight glare, so ground-based telescopes cannot see them until they are on the night side of Earth.']],
+    fr: [['Combien d’astéroïdes géocroiseurs connaît-on ?', 'Des dizaines de milliers, et plusieurs milliers de nouveaux sont découverts chaque année. Le Minor Planet Center et la NASA/JPL tiennent les décomptes à jour.'],
+      ['Les amateurs peuvent-ils découvrir des astéroïdes ?', 'Oui. Des astronomes amateurs ont découvert de nombreux astéroïdes et jouent toujours un rôle utile dans les observations de suivi qui confirment les découvertes et précisent les orbites.'],
+      ['Pourquoi certains astéroïdes ne sont-ils découverts qu’après leur passage ?', 'Les petits astéroïdes qui arrivent depuis la direction du Soleil sont noyés dans la lumière du jour : les télescopes au sol ne peuvent les voir qu’une fois passés du côté nuit de la Terre.']]
+  }
+};
+
+// New pages: [enPath, frPath, (fr) => ({ title, desc, body, faq?, kind? })]
+export const MORE = [
+['asteroid-missions/', 'fr/missions-vers-les-asteroides/', (fr) => fr ? {
+  title: 'Les sondes qui ont visité des astéroïdes : toutes les grandes missions',
+  desc: 'Galileo, NEAR Shoemaker, Hayabusa, Dawn, OSIRIS-REx, DART, Lucy, Psyche, Hera, Tianwen-2 : les missions vers les astéroïdes et ce qu’elles ont découvert.',
+  body: `<h1>Les sondes qui ont visité des astéroïdes</h1>
+<p>Depuis 1991, plus d’une douzaine de sondes ont survolé, photographié, touché ou même rapporté sur Terre des morceaux d’astéroïdes. Ces missions ont montré que ces petits corps sont bien plus variés qu’on ne l’imaginait : tas de cailloux, blocs de métal, astéroïdes doubles ou à lune. Voici les grandes étapes.</p>
+<h2>Les premiers survols</h2>
+<p>En 1991, la sonde Galileo de la NASA, en route vers Jupiter, réalise le premier survol d’un astéroïde : Gaspra. Deux ans plus tard, elle découvre qu’Ida possède une petite lune, Dactyle : c’est la première preuve qu’un astéroïde peut avoir un satellite.</p>
+<h2>Se poser sur un astéroïde</h2>
+<p>La sonde NEAR Shoemaker de la NASA se met en orbite autour d’Éros en 2000, l’étudie pendant un an, puis s’y pose le 12 février 2001 : c’est le premier atterrissage sur un astéroïde, alors que la sonde n’avait pas été conçue pour cela.</p>
+<h2>Rapporter des échantillons</h2>
+<table><tr><th>Mission</th><th>Astéroïde</th><th>Retour sur Terre</th></tr>
+<tr><td>Hayabusa (Japon)</td><td>Itokawa</td><td>2010 : premiers grains d’astéroïde rapportés sur Terre</td></tr>
+<tr><td>Hayabusa2 (Japon)</td><td>Ryugu</td><td>Décembre 2020 : environ 5 g d’un astéroïde riche en carbone</td></tr>
+<tr><td>OSIRIS-REx (NASA)</td><td>Bennu</td><td>24 septembre 2023 : environ 120 g, le plus gros échantillon d’astéroïde</td></tr></table>
+<p>Ces échantillons contiennent des minéraux formés en présence d’eau et des molécules organiques, dont des acides aminés : ils aident à comprendre d’où viennent l’eau et les briques de la vie sur Terre. La Chine a lancé en mai 2025 la sonde Tianwen-2, qui doit rapporter des échantillons du petit astéroïde géocroiseur Kamoʻoalewa.</p>
+<h2>Les géants de la ceinture</h2>
+<p>La sonde Dawn de la NASA est la première à s’être mise en orbite autour de deux corps différents : Vesta (2011-2012), puis Cérès (2015-2018). Elle a révélé sur Cérès des taches très brillantes, des dépôts de sels laissés par une eau salée venue de l’intérieur.</p>
+<h2>Dévier un astéroïde</h2>
+<p>Le 26 septembre 2022, la sonde DART de la NASA a percuté volontairement Dimorphos, la petite lune de l’astéroïde Didymos, à environ 6 km/s. L’orbite de Dimorphos autour de Didymos a été raccourcie d’environ 32 minutes : c’est la première fois que l’humanité modifie le mouvement d’un corps céleste. La sonde Hera de l’ESA, lancée en octobre 2024, a été envoyée sur place pour mesurer les effets de l’impact.</p>
+<h2>Les missions en cours</h2>
+<p><strong>Lucy</strong> (NASA, lancée en 2021) part explorer les astéroïdes troyens, qui partagent l’orbite de Jupiter. En chemin, elle a survolé Dinkinesh en 2023, découvrant que sa lune était faite de deux lobes collés, puis Donaldjohanson en 2025. <strong>Psyche</strong> (NASA, lancée en octobre 2023) doit atteindre en 2029 l’astéroïde (16) Psyché, peut-être le cœur métallique d’une ancienne planète en formation. <strong>OSIRIS-APEX</strong>, l’ancienne OSIRIS-REx, est en route pour rejoindre <a href="/fr/guide-apophis-2029/">Apophis</a> juste après son passage près de la Terre en avril 2029.</p>
+<h2>Et les comètes ?</h2>
+<p>La sonde européenne Rosetta a accompagné la comète 67P/Tchourioumov-Guérassimenko de 2014 à 2016, et son atterrisseur Philae s’y est posé en novembre 2014 : une première sur une comète. Pour la différence entre comètes et astéroïdes, voir <a href="/fr/asteroide-comete-meteore-difference/">astéroïde, comète, météore</a>.</p>
+<a class="big" href="/fr/">Voir l’astéroïde du moment en 3D</a>`,
+  faq: [['Quel est le premier astéroïde visité par une sonde ?', 'Gaspra, survolé par la sonde Galileo de la NASA en octobre 1991.'],
+    ['A-t-on déjà rapporté des morceaux d’astéroïde sur Terre ?', 'Oui : le Japon depuis Itokawa (2010) et Ryugu (2020), et la NASA depuis Bennu (2023).'],
+    ['A-t-on déjà dévié un astéroïde ?', 'Oui, à titre de test : en 2022, la sonde DART a modifié l’orbite de Dimorphos autour de Didymos d’environ 32 minutes.']]
+} : {
+  title: 'Spacecraft that visited asteroids: every major mission',
+  desc: 'Galileo, NEAR Shoemaker, Hayabusa, Dawn, OSIRIS-REx, DART, Lucy, Psyche, Hera, Tianwen-2: the missions to asteroids and what they discovered.',
+  body: `<h1>Spacecraft that visited asteroids</h1>
+<p>Since 1991, more than a dozen spacecraft have flown past, photographed, touched or even brought back pieces of asteroids. These missions showed that these small bodies are far more varied than expected: rubble piles, blocks of metal, double asteroids and asteroids with moons. Here are the milestones.</p>
+<h2>The first flybys</h2>
+<p>In 1991, NASA’s Galileo spacecraft, on its way to Jupiter, made the first flyby of an asteroid: Gaspra. Two years later it found that Ida has a small moon, Dactyl — the first proof that an asteroid can have a satellite.</p>
+<h2>Landing on an asteroid</h2>
+<p>NASA’s NEAR Shoemaker went into orbit around Eros in 2000, studied it for a year, then touched down on 12 February 2001: the first landing on an asteroid, by a spacecraft that was never designed to land.</p>
+<h2>Bringing samples home</h2>
+<table><tr><th>Mission</th><th>Asteroid</th><th>Return to Earth</th></tr>
+<tr><td>Hayabusa (Japan)</td><td>Itokawa</td><td>2010: the first asteroid grains brought to Earth</td></tr>
+<tr><td>Hayabusa2 (Japan)</td><td>Ryugu</td><td>December 2020: about 5 g from a carbon-rich asteroid</td></tr>
+<tr><td>OSIRIS-REx (NASA)</td><td>Bennu</td><td>24 September 2023: about 120 g, the largest asteroid sample</td></tr></table>
+<p>These samples contain minerals formed in the presence of water and organic molecules, including amino acids: they help explain where Earth’s water and the building blocks of life came from. In May 2025 China launched Tianwen-2, which is to bring back samples from the small near-Earth asteroid Kamoʻoalewa.</p>
+<h2>The giants of the belt</h2>
+<p>NASA’s Dawn was the first spacecraft to orbit two different bodies: Vesta (2011–2012), then Ceres (2015–2018). On Ceres it revealed very bright spots, salt deposits left by briny water from inside.</p>
+<h2>Deflecting an asteroid</h2>
+<p>On 26 September 2022, NASA’s DART spacecraft deliberately hit Dimorphos, the small moon of asteroid Didymos, at about 6 km/s. Dimorphos’s orbit around Didymos was shortened by about 32 minutes: the first time humanity changed the motion of a celestial body. ESA’s Hera spacecraft, launched in October 2024, was sent there to measure the effects of the impact.</p>
+<h2>Missions under way</h2>
+<p><strong>Lucy</strong> (NASA, launched 2021) is heading to the Trojan asteroids, which share Jupiter’s orbit. On the way it flew past Dinkinesh in 2023 — finding that its moon is made of two lobes stuck together — and Donaldjohanson in 2025. <strong>Psyche</strong> (NASA, launched October 2023) is due to reach asteroid (16) Psyche in 2029, possibly the metal core of an early planet. <strong>OSIRIS-APEX</strong>, formerly OSIRIS-REx, is on its way to meet <a href="/apophis-2029-guide/">Apophis</a> just after its close pass by Earth in April 2029.</p>
+<h2>What about comets?</h2>
+<p>ESA’s Rosetta accompanied comet 67P/Churyumov–Gerasimenko from 2014 to 2016, and its Philae lander touched down in November 2014 — a first on a comet. For how comets differ from asteroids, see <a href="/asteroid-comet-meteor-difference/">asteroid, comet, meteor</a>.</p>
+<a class="big" href="/">See today’s asteroid in 3D</a>`,
+  faq: [['What was the first asteroid visited by a spacecraft?', 'Gaspra, flown past by NASA’s Galileo in October 1991.'],
+    ['Have pieces of asteroids been brought to Earth?', 'Yes: by Japan from Itokawa (2010) and Ryugu (2020), and by NASA from Bennu (2023).'],
+    ['Has an asteroid ever been deflected?', 'Yes, as a test: in 2022 NASA’s DART changed the orbit of Dimorphos around Didymos by about 32 minutes.']]
+}],
+['asteroid-glossary/', 'fr/glossaire-asteroides/', (fr) => {
+  const T = fr ? [
+    ['Albédo', 'Part de la lumière du Soleil renvoyée par une surface : environ 5 % pour un astéroïde très sombre, 25 % ou plus pour un astéroïde clair. Il sert à passer de l’éclat à la taille.'],
+    ['Amor, Apollo, Aten, Atira', 'Les quatre familles d’astéroïdes géocroiseurs, selon leur orbite. Les Apollo et les Aten croisent l’orbite de la Terre ; les Amor s’en approchent par l’extérieur sans la croiser ; les Atira restent entièrement à l’intérieur de l’orbite terrestre.'],
+    ['Approche proche', 'Moment où un astéroïde passe au plus près de la Terre (ou d’une autre planète), avec la distance minimale et la vitesse relative à ce moment. La NASA/JPL publie la liste de ces approches.'],
+    ['Astéroïde potentiellement dangereux (PHA)', 'Astéroïde dont l’orbite passe à moins de 0,05 unité astronomique (environ 7,5 millions de km) de celle de la Terre et dont la magnitude absolue est de 22 ou moins (environ 140 m ou plus). Ce n’est pas une prédiction d’impact, seulement une catégorie à surveiller.'],
+    ['Boule de feu (bolide)', 'Météore particulièrement brillant, plus lumineux que la planète Vénus. Les réseaux de caméras et les satellites en détectent plusieurs par jour dans le monde.'],
+    ['Ceinture principale', 'Zone entre Mars et Jupiter où tourne la grande majorité des astéroïdes connus.'],
+    ['Désignation provisoire', 'Nom donné à la découverte, comme « 2026 XE4 » : l’année, une lettre pour la quinzaine, une lettre et un nombre pour l’ordre de découverte. Voir <a href="/fr/comment-on-trouve-les-asteroides/">comment on découvre les astéroïdes</a>.'],
+    ['Distance lunaire (DL ou LD)', 'Distance moyenne entre la Terre et la Lune, environ 384 400 km. Unité pratique pour les passages d’astéroïdes : « 0,5 LD » veut dire deux fois plus près que la Lune.'],
+    ['Échelle de Palerme', 'Échelle logarithmique utilisée par les spécialistes : elle compare le risque d’impact d’un objet au risque naturel moyen d’ici la même date. Une valeur négative signifie un risque inférieur au risque de fond.'],
+    ['Échelle de Turin', 'Échelle de 0 à 10 qui résume le risque d’impact d’un objet pour le public. Presque tous les astéroïdes sont classés 0. Voir <a href="/fr/asteroides-dangereux/">les astéroïdes sont-ils dangereux ?</a>.'],
+    ['Géocroiseur (NEO, NEA)', 'Objet (astéroïde ou comète) dont l’orbite l’amène, au plus près du Soleil, à moins de 1,3 unité astronomique de celui-ci, donc près de l’orbite de la Terre.'],
+    ['Magnitude absolue (H)', 'Éclat qu’aurait un astéroïde s’il était placé à 1 unité astronomique du Soleil et de la Terre, éclairé de face. Plus H est grand, plus l’objet est petit : H = 22 correspond à environ 140 m, H = 28 à une dizaine de mètres.'],
+    ['Météore, météorite, météoroïde', 'Le météoroïde est un petit débris dans l’espace ; le météore est la traînée de lumière quand il entre dans l’atmosphère ; la météorite est le morceau qui arrive au sol. Voir <a href="/fr/asteroide-comete-meteore-difference/">la différence en détail</a>.'],
+    ['Minor Planet Center', 'Organisme mandaté par l’Union astronomique internationale pour recevoir toutes les observations d’astéroïdes et de comètes, attribuer les désignations et publier les orbites.'],
+    ['MOID', 'Distance minimale entre deux orbites (de l’anglais <em>Minimum Orbit Intersection Distance</em>). Une MOID faible avec la Terre signifie que les orbites se frôlent, pas que les deux corps s’y trouveront au même moment.'],
+    ['Périhélie, aphélie', 'Points de l’orbite où l’objet est respectivement le plus près et le plus loin du Soleil.'],
+    ['Tas de gravats', 'Astéroïde fait de blocs et de cailloux tenus ensemble par leur faible gravité, plutôt que d’un seul bloc de roche. Ryugu et Bennu en sont des exemples.'],
+    ['Troyens', 'Astéroïdes qui partagent l’orbite d’une planète, en avance ou en retard de 60° sur elle. Ceux de Jupiter se comptent par milliers ; la sonde Lucy part les explorer.'],
+    ['Unité astronomique (UA ou AU)', 'Distance moyenne entre la Terre et le Soleil, fixée à 149 597 870,7 km. Environ 390 fois la distance Terre-Lune.']
+  ] : [
+    ['Absolute magnitude (H)', 'The brightness an asteroid would have if placed 1 astronomical unit from both the Sun and Earth, fully lit. The larger H is, the smaller the object: H = 22 is about 140 m, H = 28 about ten metres.'],
+    ['Albedo', 'The share of sunlight a surface reflects: about 5% for a very dark asteroid, 25% or more for a bright one. It links brightness to size.'],
+    ['Amor, Apollo, Aten, Atira', 'The four families of near-Earth asteroids, by orbit. Apollos and Atens cross Earth’s orbit; Amors approach it from outside without crossing; Atiras stay entirely inside Earth’s orbit.'],
+    ['Astronomical unit (AU)', 'The average Earth–Sun distance, fixed at 149,597,870.7 km. About 390 times the Earth–Moon distance.'],
+    ['Close approach', 'The moment an asteroid passes nearest to Earth (or another planet), with the minimum distance and relative speed at that time. NASA/JPL publishes the list of these approaches.'],
+    ['Fireball (bolide)', 'An especially bright meteor, brighter than the planet Venus. Camera networks and satellites detect several every day worldwide.'],
+    ['Lunar distance (LD)', 'The average Earth–Moon distance, about 384,400 km. A handy unit for asteroid flybys: “0.5 LD” means twice as close as the Moon.'],
+    ['Main belt', 'The region between Mars and Jupiter where the vast majority of known asteroids orbit.'],
+    ['Meteor, meteorite, meteoroid', 'The meteoroid is a small piece of debris in space; the meteor is the streak of light when it enters the atmosphere; the meteorite is the piece that reaches the ground. See <a href="/asteroid-comet-meteor-difference/">the difference in detail</a>.'],
+    ['Minor Planet Center', 'The body appointed by the International Astronomical Union to receive every observation of asteroids and comets, assign designations and publish orbits.'],
+    ['MOID', 'Minimum Orbit Intersection Distance: the closest distance between two orbits. A small MOID with Earth means the orbits come close, not that both bodies will be there at the same time.'],
+    ['Near-Earth object (NEO, NEA)', 'An asteroid or comet whose orbit brings it, at its closest to the Sun, within 1.3 astronomical units of it, and so near Earth’s orbit.'],
+    ['Palermo scale', 'A logarithmic scale used by specialists: it compares an object’s impact risk with the average natural risk up to the same date. A negative value means less than the background risk.'],
+    ['Perihelion, aphelion', 'The points of an orbit closest to and farthest from the Sun.'],
+    ['Potentially hazardous asteroid (PHA)', 'An asteroid whose orbit comes within 0.05 astronomical units (about 7.5 million km) of Earth’s and whose absolute magnitude is 22 or less (about 140 m or larger). It is not an impact prediction, only a category to watch.'],
+    ['Provisional designation', 'The name given at discovery, such as “2026 XE4”: the year, a letter for the half-month, then a letter and number for the order of discovery. See <a href="/how-asteroids-are-found/">how asteroids are found</a>.'],
+    ['Rubble pile', 'An asteroid made of boulders and pebbles held together by their weak gravity, rather than one solid rock. Ryugu and Bennu are examples.'],
+    ['Torino scale', 'A 0 to 10 scale summing up an object’s impact risk for the public. Almost every asteroid is rated 0. See <a href="/are-asteroids-dangerous/">are asteroids dangerous?</a>'],
+    ['Trojans', 'Asteroids that share a planet’s orbit, 60° ahead of or behind it. Jupiter’s number in the thousands; NASA’s Lucy is on its way to explore them.']
+  ];
+  return fr ? { title: 'Glossaire des astéroïdes : les mots à connaître, expliqués simplement', desc: 'Distance lunaire, unité astronomique, magnitude absolue, albédo, géocroiseur, PHA, MOID, échelles de Turin et de Palerme : le vocabulaire des astéroïdes expliqué simplement.',
+    body: `<h1>Glossaire des astéroïdes</h1><p>Les mots utilisés sur closestasteroid.com et dans l’actualité des astéroïdes, expliqués simplement, par ordre alphabétique. Pour aller plus loin, chaque définition renvoie vers le guide qui en parle.</p><dl class="gloss">${T.map(([k, v]) => `<dt id="${k.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}">${k}</dt><dd>${v}</dd>`).join('')}</dl><a class="big" href="/fr/">Voir l’astéroïde du moment en 3D</a>` }
+    : { title: 'Asteroid glossary: the words you need, explained simply', desc: 'Lunar distance, astronomical unit, absolute magnitude, albedo, near-Earth object, PHA, MOID, Torino and Palermo scales: asteroid vocabulary explained simply.',
+    body: `<h1>Asteroid glossary</h1><p>The words used on closestasteroid.com and in asteroid news, explained simply, in alphabetical order. Each definition links to the guide that covers it in more depth.</p><dl class="gloss">${T.map(([k, v]) => `<dt id="${k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}">${k}</dt><dd>${v}</dd>`).join('')}</dl><a class="big" href="/">See today’s asteroid in 3D</a>` };
+}],
+['contact/', 'fr/contact/', (fr) => fr ? {
+  kind: 'page', title: 'Nous contacter – closestasteroid.com', desc: 'Signaler une erreur, proposer une idée ou poser une question sur closestasteroid.com.',
+  body: `<h1>Contact</h1><p>Une erreur dans un chiffre, une idée pour le site, une question sur un astéroïde ? Écrivez à <a href="mailto:monpotagerenpoche.app@gmail.com">monpotagerenpoche.app@gmail.com</a>. Les messages sont lus personnellement ; nous répondons dès que possible, en français ou en anglais.</p>
+<h2>Pour signaler une erreur</h2><p>Indiquez la page concernée (son adresse), ce qui vous semble faux et, si possible, votre source. Les données des astéroïdes viennent de la NASA/JPL et sont mises à jour chaque nuit : un écart de quelques kilomètres peut simplement venir d’un nouveau calcul d’orbite.</p>
+<h2>Suivre le site</h2><p>L’astéroïde du jour est publié chaque matin sur <a href="https://bsky.app/profile/closestasteroid.com">Bluesky</a>, <a href="https://mastodon.social/@closestasteroid">Mastodon</a> et <a href="https://x.com/asteroidtoday">X</a>.</p>
+<h2>Vos données</h2><p>Aucune donnée n’est demandée pour utiliser le site. Si vous nous écrivez, votre adresse sert uniquement à vous répondre. Voir les <a href="/fr/mentions-legales/">mentions légales et la confidentialité</a>.</p>`
+} : {
+  kind: 'page', title: 'Contact – closestasteroid.com', desc: 'Report an error, suggest an idea or ask a question about closestasteroid.com.',
+  body: `<h1>Contact</h1><p>Spotted a wrong figure, have an idea for the site, or a question about an asteroid? Write to <a href="mailto:monpotagerenpoche.app@gmail.com">monpotagerenpoche.app@gmail.com</a>. Messages are read personally and answered as soon as possible, in English or French.</p>
+<h2>Reporting an error</h2><p>Please give the page concerned (its address), what looks wrong and, if possible, your source. Asteroid data comes from NASA/JPL and is refreshed every night: a difference of a few kilometres may simply come from a new orbit calculation.</p>
+<h2>Follow the site</h2><p>Today’s asteroid is posted every morning on <a href="https://bsky.app/profile/closestasteroid.com">Bluesky</a>, <a href="https://mastodon.social/@closestasteroid">Mastodon</a> and <a href="https://x.com/asteroidtoday">X</a>.</p>
+<h2>Your data</h2><p>No data is needed to use the site. If you write to us, your address is used only to reply. See the <a href="/legal/">legal notice and privacy</a> page.</p>`
+}]
+];
