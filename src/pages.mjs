@@ -118,6 +118,112 @@ export const GUIDES = [
 <p>Earth’s gravity will alter Apophis’s orbit: it will widen, and the asteroid will move from the Aten family to the Apollo family.</p>
 <a class="big" href="/apophis-2029/">See the Apophis flyby in 3D</a>`
 }],
+['asteroid-comet-meteor-difference/', 'fr/asteroide-comete-meteore-difference/', (fr) => fr ? {
+  title: 'Astéroïde, comète, météore, météorite : quelle différence ?',
+  desc: 'Astéroïde, comète, météoroïde, météore, météorite, objet géocroiseur : des définitions simples, avec des exemples, pour ne plus confondre.',
+  body: `<h1>Astéroïde, comète, météore, météorite : quelle différence ?</h1>
+<p>Ces mots désignent tous de petits corps du Système solaire, mais pas au même moment de leur histoire ni au même endroit. Voici des définitions simples, du plus gros au plus petit, puis ce qui se passe quand l’un d’eux rencontre la Terre.</p>
+<h2>Astéroïde</h2>
+<p>Un astéroïde est un corps rocheux ou métallique qui tourne autour du Soleil, trop petit pour être une planète. La plupart se trouvent dans la <strong>ceinture principale</strong>, entre Mars et Jupiter. Leur taille va de quelques mètres à plusieurs centaines de kilomètres. Le plus grand, Cérès (environ 940 km), est aujourd’hui classé comme planète naine. Les astéroïdes sont des restes de la formation des planètes, il y a environ 4,6 milliards d’années : ils n’ont presque pas changé depuis, c’est pourquoi les sondes vont y chercher des échantillons.</p>
+<h2>Comète</h2>
+<p>Une comète est un noyau de glace, de poussière et de roche, souvent décrit comme une « boule de neige sale ». Les comètes viennent des régions lointaines et froides du Système solaire : la ceinture de Kuiper, au-delà de Neptune, et le nuage d’Oort, beaucoup plus loin. Quand une comète s’approche du Soleil, sa glace se transforme en gaz et libère de la poussière : elle s’entoure d’une chevelure (la coma) et développe une ou deux queues qui peuvent s’étendre sur des millions de kilomètres. Loin du Soleil, une comète ressemble à un astéroïde sombre ; la différence tient surtout à sa composition riche en glace.</p>
+<h2>Météoroïde</h2>
+<p>Un météoroïde est un tout petit corps qui voyage dans l’espace, du grain de poussière au rocher d’environ un mètre. En dessous d’un mètre environ, on parle de météoroïde ; au-dessus, d’astéroïde. Beaucoup de météoroïdes sont des débris laissés par les comètes le long de leur orbite, ou des éclats arrachés à des astéroïdes lors de collisions.</p>
+<h2>Météore (ou étoile filante)</h2>
+<p>Le météore n’est pas un objet mais un <strong>phénomène lumineux</strong> : la traînée de lumière que l’on voit quand un météoroïde entre dans l’atmosphère à plusieurs dizaines de kilomètres par seconde. L’air devant lui est si fortement comprimé et chauffé qu’il brille, le plus souvent entre 80 et 120 km d’altitude. Un météore particulièrement brillant s’appelle une <strong>boule de feu</strong> (ou bolide).</p>
+<h2>Météorite</h2>
+<p>Une météorite est un morceau qui a survécu à la traversée de l’atmosphère et qui est arrivé jusqu’au sol. On en distingue trois grandes familles : les météorites pierreuses (les plus courantes), les météorites métalliques (fer et nickel) et les mixtes. Les musées en conservent beaucoup, et certaines viennent de la Lune ou de Mars, éjectées par d’anciens impacts.</p>
+<h2>Pourquoi les pluies d’étoiles filantes reviennent-elles chaque année ?</h2>
+<p>Chaque année, aux mêmes dates, la Terre traverse les traînées de poussières laissées par certaines comètes. Les Perséides, autour du 12 août, viennent de la comète Swift-Tuttle. Les Géminides, autour du 14 décembre, sont une exception : elles viennent d’un objet qui ressemble à un astéroïde, (3200) Phaéton.</p>
+<h2>Et les objets géocroiseurs ?</h2>
+<p>Un <strong>objet géocroiseur</strong> est un astéroïde ou une comète dont l’orbite passe près de celle de la Terre (au plus près du Soleil, il s’en approche à moins de 1,3 fois la distance Terre-Soleil). Les astronomes les classent en quatre familles selon leur orbite : Atira, Aten, Apollo et Amor. Ce sont eux que closestasteroid.com montre chaque jour : l’astéroïde le plus proche de la Terre en ce moment est toujours un géocroiseur, en général petit. Pour savoir s’ils représentent un risque, voir <a href="/fr/asteroides-dangereux/">les astéroïdes sont-ils dangereux ?</a>.</p>
+<h2>En résumé</h2>
+<table><tr><th>Mot</th><th>Ce que c’est</th></tr>
+<tr><td>Astéroïde</td><td>Corps rocheux ou métallique de plus d’un mètre environ, en orbite autour du Soleil</td></tr>
+<tr><td>Comète</td><td>Noyau de glace et de poussière, avec chevelure et queue près du Soleil</td></tr>
+<tr><td>Météoroïde</td><td>Petit débris de moins d’un mètre environ, dans l’espace</td></tr>
+<tr><td>Météore</td><td>La traînée de lumière dans le ciel quand un météoroïde entre dans l’atmosphère</td></tr>
+<tr><td>Météorite</td><td>Le morceau qui atteint le sol</td></tr></table>
+<a class="big" href="/fr/">Voir l’astéroïde le plus proche en 3D</a>`
+} : {
+  title: 'Asteroid, comet, meteor, meteorite: what is the difference?',
+  desc: 'Asteroid, comet, meteoroid, meteor, meteorite and near-Earth object: simple definitions with examples, so you never mix them up again.',
+  body: `<h1>Asteroid, comet, meteor, meteorite: what is the difference?</h1>
+<p>These words all describe small bodies of the Solar System, but at different stages of their story and in different places. Here are simple definitions, from the largest to the smallest, and what happens when one of them meets Earth.</p>
+<h2>Asteroid</h2>
+<p>An asteroid is a rocky or metallic body orbiting the Sun, too small to be a planet. Most of them are in the <strong>main belt</strong>, between Mars and Jupiter. They range from a few metres to several hundred kilometres across. The largest, Ceres (about 940 km), is now classed as a dwarf planet. Asteroids are leftovers from the formation of the planets about 4.6 billion years ago: they have barely changed since, which is why spacecraft go there to collect samples.</p>
+<h2>Comet</h2>
+<p>A comet is a nucleus of ice, dust and rock, often called a “dirty snowball”. Comets come from the distant, cold regions of the Solar System: the Kuiper Belt beyond Neptune, and the much more remote Oort Cloud. When a comet nears the Sun, its ice turns into gas and releases dust: it grows a hazy head (the coma) and one or two tails that can stretch for millions of kilometres. Far from the Sun, a comet looks like a dark asteroid; the difference lies mainly in its ice-rich make-up.</p>
+<h2>Meteoroid</h2>
+<p>A meteoroid is a very small body travelling through space, from a grain of dust to a boulder about one metre across. Below roughly one metre it is a meteoroid; above, an asteroid. Many meteoroids are debris shed by comets along their orbits, or chips knocked off asteroids in collisions.</p>
+<h2>Meteor (or shooting star)</h2>
+<p>A meteor is not an object but a <strong>flash of light</strong>: the streak you see when a meteoroid enters the atmosphere at tens of kilometres per second. The air in front of it is compressed and heated so strongly that it glows, usually 80 to 120 km up. An especially bright meteor is called a <strong>fireball</strong> (or bolide).</p>
+<h2>Meteorite</h2>
+<p>A meteorite is a piece that survived the trip through the atmosphere and reached the ground. There are three broad families: stony meteorites (the most common), iron meteorites (iron and nickel) and stony-irons. Museums hold many of them, and a few come from the Moon or Mars, blasted off by ancient impacts.</p>
+<h2>Why do meteor showers come back every year?</h2>
+<p>Every year, on the same dates, Earth passes through trails of dust left by certain comets. The Perseids, around 12 August, come from comet Swift–Tuttle. The Geminids, around 14 December, are an exception: they come from an asteroid-like object, (3200) Phaethon.</p>
+<h2>What about near-Earth objects?</h2>
+<p>A <strong>near-Earth object</strong> is an asteroid or comet whose orbit brings it close to Earth’s (within 1.3 times the Earth–Sun distance from the Sun at its closest). Astronomers sort them into four families by orbit: Atira, Aten, Apollo and Amor. These are the objects closestasteroid.com shows every day: the asteroid closest to Earth right now is always a near-Earth asteroid, usually a small one. To find out whether they pose a risk, see <a href="/are-asteroids-dangerous/">are asteroids dangerous?</a></p>
+<h2>In short</h2>
+<table><tr><th>Word</th><th>What it is</th></tr>
+<tr><td>Asteroid</td><td>Rocky or metallic body larger than about a metre, orbiting the Sun</td></tr>
+<tr><td>Comet</td><td>Nucleus of ice and dust that grows a coma and tail near the Sun</td></tr>
+<tr><td>Meteoroid</td><td>Small piece of debris under about a metre, in space</td></tr>
+<tr><td>Meteor</td><td>The streak of light in the sky when a meteoroid enters the atmosphere</td></tr>
+<tr><td>Meteorite</td><td>The piece that reaches the ground</td></tr></table>
+<a class="big" href="/">See the closest asteroid in 3D</a>`
+}],
+['how-asteroids-are-found/', 'fr/comment-on-trouve-les-asteroides/', (fr) => fr ? {
+  title: 'Comment découvre-t-on les astéroïdes proches de la Terre ?',
+  desc: 'Télescopes de surveillance, Minor Planet Center, calcul d’orbite et du risque, nom provisoire comme « 2026 XE4 » : comment on repère et suit les astéroïdes géocroiseurs.',
+  body: `<h1>Comment découvre-t-on les astéroïdes proches de la Terre ?</h1>
+<p>Chaque nuit de beau temps, des télescopes automatiques photographient le ciel à la recherche de points qui bougent. C’est ainsi que sont trouvés la plupart des astéroïdes affichés sur closestasteroid.com, souvent quelques jours seulement avant leur passage.</p>
+<h2>1. Repérer un point qui bouge</h2>
+<p>Les étoiles sont si lointaines qu’elles semblent immobiles d’une nuit à l’autre. Un astéroïde proche, lui, se déplace devant elles. Les télescopes de surveillance prennent donc plusieurs images de la même zone du ciel, à quelques dizaines de minutes d’intervalle. Un logiciel compare les images et repère les points qui se sont déplacés en ligne droite : ce sont des candidats astéroïdes.</p>
+<p>Parmi les grands programmes de surveillance : le <strong>Catalina Sky Survey</strong> (Arizona), <strong>Pan-STARRS</strong> (Hawaï) et <strong>ATLAS</strong>, un réseau de télescopes répartis entre les deux hémisphères pour couvrir tout le ciel. L’<strong>observatoire Vera C. Rubin</strong>, au Chili, a lancé en juin 2026 un relevé de dix ans qui photographie tout le ciel austral toutes les quelques nuits : il devrait multiplier les découvertes.</p>
+<h2>2. Prévenir le monde entier</h2>
+<p>Les mesures de position sont envoyées au <strong>Minor Planet Center</strong>, l’organisme mandaté par l’Union astronomique internationale pour recueillir les observations de petits corps. Si l’objet est nouveau et peut-être proche de la Terre, il est placé sur une page de confirmation publique : des observatoires du monde entier, y compris des astronomes amateurs bien équipés, le photographient à leur tour pour confirmer qu’il existe et préciser sa trajectoire.</p>
+<h2>3. Calculer l’orbite</h2>
+<p>Quelques observations sur une seule nuit donnent une orbite approximative. Plus l’objet est suivi longtemps, plus elle devient précise. Les observations radar, quand l’astéroïde passe assez près, donnent sa distance et sa vitesse avec une précision remarquable. Les orbites et les dates de passage publiées par la NASA/JPL, que ce site utilise chaque jour, sont recalculées à mesure que de nouvelles mesures arrivent.</p>
+<h2>4. Évaluer le risque</h2>
+<p>Deux systèmes automatiques recherchent tout risque d’impact sur les cent prochaines années : <strong>Sentry</strong>, au JPL de la NASA, et <strong>Aegis</strong>, au centre de coordination des objets géocroiseurs de l’Agence spatiale européenne. Quand un objet vient d’être découvert, son orbite est encore floue et un faible risque peut apparaître ; dans presque tous les cas, il disparaît dès que de nouvelles observations précisent la trajectoire.</p>
+<h2>Que veut dire un nom comme « 2026 XE4 » ?</h2>
+<p>C’est une <strong>désignation provisoire</strong>, donnée à la découverte. Elle se lit ainsi :</p>
+<table><tr><td>2026</td><td>L’année de la découverte</td></tr>
+<tr><td>X</td><td>La quinzaine : chaque demi-mois a une lettre, de A (1er au 15 janvier) à Y (16 au 31 décembre), sans le I. X correspond au 1er–15 décembre.</td></tr>
+<tr><td>E</td><td>L’ordre de découverte dans la quinzaine, de A à Z sans le I : E est le 5e.</td></tr>
+<tr><td>4</td><td>Le nombre de fois que l’alphabet de 25 lettres a déjà été parcouru : 4 × 25 + 5 = 105e objet de la quinzaine.</td></tr></table>
+<p>Quand l’orbite est bien connue, l’astéroïde reçoit un <strong>numéro</strong> définitif, puis éventuellement un nom choisi par ses découvreurs, comme (99942) Apophis.</p>
+<h2>Pourquoi tant d’astéroïdes sont-ils découverts au dernier moment ?</h2>
+<p>Un astéroïde de quelques mètres est très peu lumineux : il ne devient visible que lorsqu’il est déjà tout près, parfois à quelques jours de son passage. Les gros astéroïdes, eux, sont presque tous connus depuis longtemps : plus de 90 % des géocroiseurs de plus d’un kilomètre sont déjà répertoriés, et la recherche continue pour ceux de plus de 140 m. La NASA prépare aussi un télescope spatial infrarouge, NEO Surveyor, conçu pour repérer les objets sombres difficiles à voir depuis le sol.</p>
+<p>Pour voir les records de passages et leur évolution : <a href="/fr/passages-les-plus-proches/">les astéroïdes passés le plus près de la Terre</a>.</p>
+<a class="big" href="/fr/">Voir l’astéroïde le plus proche en 3D</a>`
+} : {
+  title: 'How are near-Earth asteroids discovered and tracked?',
+  desc: 'Sky surveys, the Minor Planet Center, orbit and risk calculations, and what a provisional name like “2026 XE4” means: how near-Earth asteroids are found and followed.',
+  body: `<h1>How are near-Earth asteroids discovered and tracked?</h1>
+<p>Every clear night, automatic telescopes photograph the sky looking for dots that move. That is how most of the asteroids shown on closestasteroid.com are found, often only a few days before they pass.</p>
+<h2>1. Spot a moving dot</h2>
+<p>Stars are so far away that they seem fixed from one night to the next. A nearby asteroid, however, drifts in front of them. Sky surveys therefore take several images of the same patch of sky, a few tens of minutes apart. Software compares the images and flags dots that have moved along a straight line: these are asteroid candidates.</p>
+<p>Major surveys include the <strong>Catalina Sky Survey</strong> (Arizona), <strong>Pan-STARRS</strong> (Hawaii) and <strong>ATLAS</strong>, a network of telescopes spread across both hemispheres to cover the whole sky. The <strong>Vera C. Rubin Observatory</strong> in Chile started a ten-year survey in June 2026 that images the whole southern sky every few nights: it is expected to multiply discoveries.</p>
+<h2>2. Tell the world</h2>
+<p>Position measurements are sent to the <strong>Minor Planet Center</strong>, the body appointed by the International Astronomical Union to collect observations of small bodies. If the object is new and may come close to Earth, it goes on a public confirmation page: observatories around the world, including well-equipped amateur astronomers, image it in turn to confirm it is real and refine its path.</p>
+<h2>3. Compute the orbit</h2>
+<p>A few observations on a single night give a rough orbit. The longer the object is followed, the more precise the orbit becomes. Radar observations, when the asteroid passes close enough, measure its distance and speed with remarkable precision. The orbits and flyby dates published by NASA/JPL, which this site uses every day, are recalculated as new measurements arrive.</p>
+<h2>4. Assess the risk</h2>
+<p>Two automatic systems search for any impact risk over the next hundred years: <strong>Sentry</strong>, at NASA’s JPL, and <strong>Aegis</strong>, at the European Space Agency’s Near-Earth Object Coordination Centre. Right after discovery the orbit is still fuzzy, and a small risk can show up; in almost every case it disappears as soon as new observations sharpen the path.</p>
+<h2>What does a name like “2026 XE4” mean?</h2>
+<p>It is a <strong>provisional designation</strong>, given at discovery. It reads like this:</p>
+<table><tr><td>2026</td><td>The year of discovery</td></tr>
+<tr><td>X</td><td>The half-month: each half-month has a letter, from A (1–15 January) to Y (16–31 December), skipping I. X means 1–15 December.</td></tr>
+<tr><td>E</td><td>The order of discovery within that half-month, A to Z without I: E is the 5th.</td></tr>
+<tr><td>4</td><td>How many times the 25-letter alphabet has already been used up: 4 × 25 + 5 = the 105th object of the half-month.</td></tr></table>
+<p>Once its orbit is well known, the asteroid gets a permanent <strong>number</strong>, and sometimes a name chosen by its discoverers, such as (99942) Apophis.</p>
+<h2>Why are so many asteroids found at the last minute?</h2>
+<p>An asteroid a few metres wide is very faint: it only becomes visible when it is already very close, sometimes just days before its flyby. Large asteroids, by contrast, are almost all known: more than 90% of near-Earth asteroids larger than a kilometre have been found, and the search goes on for those larger than 140 m. NASA is also preparing an infrared space telescope, NEO Surveyor, designed to spot dark objects that are hard to see from the ground.</p>
+<p>For flyby records and how they have changed: <a href="/closest-asteroid-flybys-ever/">the closest asteroid flybys ever recorded</a>.</p>
+<a class="big" href="/">See the closest asteroid in 3D</a>`
+}],
 ['about/', 'fr/a-propos/', (fr) => fr ? {
   title: 'À propos de closestasteroid.com : méthode et sources',
   desc: 'Comment closestasteroid.com choisit l’astéroïde le plus proche de la Terre, estime sa taille et se met à jour chaque jour à partir des données de la NASA.',

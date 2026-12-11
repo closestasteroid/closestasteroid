@@ -135,7 +135,7 @@ body:has(#gotoMenu:not([hidden])) #toast,body:has(#dispMenu:not([hidden])) #toas
 #card .btn{margin-top:12px}
 #card svg{width:100%;height:auto;color:#c9d1dc;display:block}
 #ad{position:fixed;left:0;right:0;bottom:0;height:var(--ad);background:#04060c;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-#ad div{width:min(728px,calc(100% - 24px));height:calc(var(--ad) - 14px);border:1px dashed rgba(232,236,242,.28);display:flex;align-items:center;justify-content:center;font-size:12px;color:#8e99a8}
+#ad .sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px;padding:0 12px}#ad .sitelinks a{color:#aab4c2;text-decoration:none}#ad .sitelinks a:hover{color:var(--amber);text-decoration:underline}
 #credit{position:fixed;right:clamp(16px,3vw,40px);bottom:calc(var(--ad) + 30px);margin:0;font-size:12px;color:#8e99a8;max-width:300px;text-align:right}
 #fallback{position:fixed;inset:120px 24px auto;max-width:520px;font-size:18px}
 body:not(.ready) #controls,body:not(.ready) #hint{visibility:hidden}
@@ -186,6 +186,7 @@ body.ready #loader{opacity:0}
   <a class="logo" href="#">closestasteroid</a>
   <nav>
     <a class="navl" href="{{NAVFLY}}" id="navFly"><span data-t="next"></span></a>
+    <a class="navl soon" href="{{NAVGUI}}" data-hen="/guides/" data-hfr="/fr/guides/" data-t="lGuides">Guides</a>
     <a class="navl" href="{{NAVAPO}}" id="navApo">Apophis<span class="yr"> 2029</span></a>
     <button class="pillbtn" id="langBtn">FR</button>
   </nav>
@@ -234,7 +235,7 @@ body.ready #loader{opacity:0}
 <p id="hint"></p>
 <aside id="card" hidden aria-live="polite"></aside>
 <p id="fallback" hidden></p>
-<footer id="ad"><div data-t="ad"></div></footer>
+<footer id="ad"><nav class="sitelinks" aria-label="Site">{{FOOTLINKS}}</nav></footer>
 <script>window.CA_PAGE={{PAGE}};</script>
 <script>/*BUNDLE*/</script>
 </body>
