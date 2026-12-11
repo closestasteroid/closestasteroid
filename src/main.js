@@ -33,7 +33,7 @@ const T = {
     jpl: 'Official page (NASA/JPL)', howBig: 'How big is it?', where: 'Where is it?', sizeNote: 'Size estimated from its brightness: between {a} and {b}. Its real shape is unknown; a generic rock is shown, at its real size.',
     youAre: 'On the start view you stand on it at real size, eyes 1.7 m above the ground.',
     credit: 'Data: NASA/JPL · Textures: Solar System Scope (CC BY 4.0) · Stars: HYG database (CC BY-SA 4.0), d3-celestial · Exoplanets: Open Exoplanet Catalogue · demo version',
-    fallback: 'Your device cannot display the 3D view.', daily: 'Updated every day from NASA/JPL data.', readGuides: 'Read the asteroid guides →', lGuides: 'Guides', lAbout: 'About', lArchive: 'Archive', lRecords: 'Records', lContact: 'Contact', lLegal: 'Legal notice & privacy',
+    fallback: 'Your device cannot display the 3D view.', lMore: '↓ Read more', daily: 'Updated every day from NASA/JPL data.', readGuides: 'Read the asteroid guides →', lGuides: 'Guides', lAbout: 'About', lArchive: 'Archive', lRecords: 'Records', lContact: 'Contact', lLegal: 'Legal notice & privacy',
     type: { star: 'Star', planet: 'Planet', moon: 'Moon', dwarf: 'Dwarf planet', asteroid: 'Near-Earth asteroid', minor: 'Asteroid', kbo: 'Kuiper belt object', star3d: 'Star', flyby: 'Near-Earth asteroid', exo: 'Exoplanet', comet: 'Comet', probe: 'Spacecraft', dso: 'Deep sky' }, diameter: 'Diameter', dims: 'Size',
     distSunLy: 'Distance from the Sun', lyv: '{x} light-years', spect: 'Spectral type', lum: 'Luminosity', xSun: '{x} × the Sun', constellation: 'Constellation',
     lightLeft: 'The light you see from it left about {n} years ago (around the year {y}).', orbitAround: 'Orbit around {p}', orbitSun: 'Orbit around the Sun', noResult: 'No match', searchPh: 'Search: Saturn, Vega, TRAPPIST…',
@@ -62,7 +62,7 @@ const T = {
     jpl: 'Page officielle (NASA/JPL)', howBig: 'Quelle taille fait-il ?', where: 'Où est-il ?', sizeNote: 'Taille estimée d’après sa luminosité : entre {a} et {b}. Sa vraie forme est inconnue ; on affiche un rocher générique, à sa taille réelle.',
     youAre: 'Sur la vue de départ, vous êtes sur lui à taille réelle, les yeux à 1,7 m du sol.',
     credit: 'Données : NASA/JPL · Textures : Solar System Scope (CC BY 4.0) · Étoiles : base HYG (CC BY-SA 4.0), d3-celestial · Exoplanètes : Open Exoplanet Catalogue · version de démonstration',
-    fallback: 'Votre appareil ne peut pas afficher la vue 3D.', daily: 'Mis à jour chaque jour avec les données NASA/JPL.', readGuides: 'Lire les guides sur les astéroïdes →', lGuides: 'Guides', lAbout: 'À propos', lArchive: 'Archives', lRecords: 'Records', lContact: 'Contact', lLegal: 'Mentions légales et confidentialité',
+    fallback: 'Votre appareil ne peut pas afficher la vue 3D.', lMore: '↓ En savoir plus', daily: 'Mis à jour chaque jour avec les données NASA/JPL.', readGuides: 'Lire les guides sur les astéroïdes →', lGuides: 'Guides', lAbout: 'À propos', lArchive: 'Archives', lRecords: 'Records', lContact: 'Contact', lLegal: 'Mentions légales et confidentialité',
     type: { star: 'Étoile', planet: 'Planète', moon: 'Lune', dwarf: 'Planète naine', asteroid: 'Astéroïde géocroiseur', minor: 'Astéroïde', kbo: 'Objet de la ceinture de Kuiper', star3d: 'Étoile', flyby: 'Astéroïde géocroiseur', exo: 'Exoplanète', comet: 'Comète', probe: 'Sonde spatiale', dso: 'Ciel profond' }, diameter: 'Diamètre', dims: 'Dimensions',
     distSunLy: 'Distance au Soleil', lyv: '{x} années-lumière', spect: 'Type spectral', lum: 'Luminosité', xSun: '{x} × le Soleil', constellation: 'Constellation',
     lightLeft: 'La lumière que vous en voyez est partie il y a environ {n} ans (vers l’an {y}).', orbitAround: 'Tour de {p}', orbitSun: 'Tour du Soleil', noResult: 'Aucun résultat', searchPh: 'Rechercher : Saturne, Véga, TRAPPIST…',
@@ -322,10 +322,13 @@ let mode = 'surface', showLabels = true, showConst = false, readable = true, foc
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
 if (!renderer || !renderer.getContext()) {
+  document.body.classList.add('nogl');
   ui.fallback.hidden = false;
   ui.fallback.textContent = `${t('fallback')} ${t('standing')} ${AST.des}, ${t('fromEarth', { d: fmtKm(distNow(row, jd0)) })} (≈ ${fmtM(AST.Dkm * 1000)}).`;
 } else start();
 
+let reading = false;
+addEventListener('scroll', () => { const r = scrollY > innerHeight * 0.7; if (r !== reading) { reading = r; document.body.classList.toggle('reading', r); } }, { passive: true });
 function start() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1292,6 +1295,7 @@ function start() {
   }
   const raf = () => {
     requestAnimationFrame(raf);
+    if (reading) { last = performance.now(); return; } // the visitor is reading the text under the 3D: no need to draw it
     const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (!frameRect || rectDirty || now - uiT > 600) { // screen areas covered by buttons and texts: no 3D names there
       uiT = now; frameRect = cv.getBoundingClientRect(); heroRect = ui.hero.hidden ? null : ui.hero.getBoundingClientRect(); pillRect = ui.pill.hidden ? null : ui.pill.getBoundingClientRect(); rectDirty = false;

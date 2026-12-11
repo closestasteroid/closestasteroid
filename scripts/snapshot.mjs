@@ -28,7 +28,7 @@ try {
   await page.setRequestInterception(true);
   page.on('request', r => (r.url().startsWith(`http://localhost:${port}`) || r.url().startsWith('data:') ? r.continue() : r.abort()));
   await page.goto(`http://localhost:${port}/`, { waitUntil: 'networkidle0', timeout: 60000 });
-  await page.addStyleTag({ content: '#controls,#hint,#ad,#pad,header nav,#shareBtn,.heroabout{display:none!important}' });
+  await page.addStyleTag({ content: '#controls,#hint,#sitefoot,#more,#pad,header nav,#shareBtn,.heroabout{display:none!important}' });
   await page.waitForFunction(() => document.body.classList.contains('ready'), { timeout: 60000 });
   await new Promise(r => setTimeout(r, 8000)); // let textures and the asteroid finish drawing
   const shown = await page.evaluate(() => document.querySelector('#hero h1, #hero')?.textContent || '');

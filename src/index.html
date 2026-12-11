@@ -30,8 +30,8 @@
 :root{color-scheme:dark;--bg:#04060c;--ink:#e8ecf2;--muted:#aab4c2;--amber:#ffb547;--panel:rgba(12,16,28,.94);--line:rgba(232,236,242,.16);--ad:64px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
 a{color:var(--ink)}a:hover{color:var(--amber)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -82,7 +82,7 @@ nav .soon small{font-size:11px;margin-left:4px;opacity:.8}
 #heroCA{font-size:clamp(13px,1.3vw,15px);color:var(--muted);margin-top:2px!important}
 .todaybtn[hidden]{display:none!important}
 .todaybtn{font-size:clamp(13px,1.3vw,15px)!important;color:var(--accent,#ffb547)!important;margin-top:4px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
-h1.eyebrow{font-weight:500}
+.eyebrow{font-weight:500}
 .namebtn{all:unset;pointer-events:auto;cursor:pointer;font:inherit;letter-spacing:inherit}.namebtn:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}.namebtn:focus-visible{outline:2px solid var(--amber)}
 .stats{display:flex;gap:24px;margin:14px 0 0;padding:0}
 .stats div{display:flex;flex-direction:column}
@@ -135,8 +135,8 @@ body:has(#gotoMenu:not([hidden])) #toast,body:has(#dispMenu:not([hidden])) #toas
 #card .note{font-size:13px;color:var(--muted);margin:8px 0}
 #card .btn{margin-top:12px}
 #card svg{width:100%;height:auto;color:#c9d1dc;display:block}
-#ad{position:fixed;left:0;right:0;bottom:0;height:var(--ad);background:#04060c;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-#ad .sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px;padding:0 12px}#ad .sitelinks a{color:#aab4c2;text-decoration:none}#ad .sitelinks a:hover{color:var(--amber);text-decoration:underline}
+#sitefoot{position:fixed;left:0;right:0;bottom:0;height:var(--ad);background:#04060c;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+#sitefoot .sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px;padding:0 12px}#sitefoot .sitelinks a{color:#aab4c2;text-decoration:none}#sitefoot .sitelinks a:hover{color:var(--amber);text-decoration:underline}
 #credit{position:fixed;right:clamp(16px,3vw,40px);bottom:calc(var(--ad) + 30px);margin:0;font-size:12px;color:#8e99a8;max-width:300px;text-align:right}
 #fallback{position:fixed;inset:120px 24px auto;max-width:520px;font-size:18px}
 body:not(.ready) #controls,body:not(.ready) #hint{visibility:hidden}
@@ -144,6 +144,20 @@ body:not(.ready) #controls,body:not(.ready) #hint{visibility:hidden}
 body.ready #loader{opacity:0}
 .ld-dot{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px var(--amber);animation:ldp 1.2s ease-in-out infinite}
 @keyframes ldp{50%{transform:scale(.5);opacity:.4}}
+
+/* readable page under the 3D view */
+.below{position:relative;z-index:30;margin-top:100vh;margin-top:100svh;background:linear-gradient(#04060c,#04060c) padding-box;border-top:1px solid var(--line);box-shadow:0 -30px 60px rgba(4,6,12,.9);padding:36px clamp(16px,4vw,40px) 30px;font-size:17px;line-height:1.7}
+.below>*{max-width:760px;margin-left:auto;margin-right:auto}
+.below h2{font:600 clamp(22px,2.8vw,28px)/1.25 "Space Grotesk",system-ui,sans-serif;margin:38px auto 10px;letter-spacing:-.01em}.below h2:first-child,.below .bh1{margin-top:8px}.below .bh1{font:700 clamp(28px,4vw,40px)/1.15 "Space Grotesk",system-ui,sans-serif;margin-bottom:12px}
+.below p{margin:0 auto 14px;color:#d6dce5}.below a{color:var(--amber);text-underline-offset:3px}.below ul{padding-left:20px}.below small{color:var(--muted)}
+.below table{display:block;overflow-x:auto;border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;border:1px solid var(--line);border-radius:12px}.below table tbody{display:table;width:100%}.below th{background:#0e1422;font-size:13px;color:#c9d1dd;text-align:left}.below td,.below th{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.below .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:0;list-style:none}.below .card{display:flex;flex-direction:column;gap:6px;height:100%;background:#0b101c;border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}.below .card:hover{border-color:rgba(255,181,71,.6)}.below .card b{font:600 17px/1.3 "Space Grotesk",sans-serif}.below .card span{font-size:14px;line-height:1.5;color:var(--muted)}.below .card em{font-style:normal;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.below .bfoot{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}.below .bfoot a{color:var(--muted);text-decoration:none}.below .bfoot a:hover{color:var(--ink);text-decoration:underline}
+#sitefoot .morel{color:var(--amber)!important;font-weight:600}
+/* no WebGL: the readable page takes over, nothing overlaps */
+body.nogl #loader,body.nogl #controls,body.nogl #hint,body.nogl #pad,body.nogl #shareBtn,body.nogl #stage,body.nogl #labels{display:none!important}
+body.nogl .below{margin-top:min(100vh,560px)}
+body.nogl #fallback{inset:auto 24px auto;position:absolute;top:calc(min(100vh,560px) - 70px);font-size:14px;color:var(--muted)}
 @media (max-width:760px){
   :root{--ad:58px}
   nav .soon{display:none}
@@ -177,17 +191,17 @@ body.ready #loader{opacity:0}
 #credit{bottom:calc(var(--ad) + 8px);max-width:340px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1508701247075470" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-1508701247075470">
 </head>
 <body>
-<div id="loader" aria-live="polite"><span class="ld-dot"></span><span id="ldText">Finding today’s closest asteroid…</span></div>
+<div id="loader" aria-live="polite"><span class="ld-dot"></span><span id="ldText">{{LOADER}}</span></div>
 <script>try{if(localStorage.getItem('ca-lang')==='fr')document.getElementById('ldText').textContent='On cherche l’astéroïde le plus proche aujourd’hui…'}catch(e){}</script>
 <div id="stage"></div>
 <div id="labels"><div id="earthTag" class="etag" aria-hidden="true"></div></div>
 <header>
-  <a class="logo" href="#">closestasteroid</a>
+  <a class="logo" href="{{HOME}}">closestasteroid</a>
   <nav>
-    <a class="navl" href="{{NAVFLY}}" id="navFly"><span data-t="next"></span></a>
+    <a class="navl" href="{{NAVFLY}}" id="navFly"><span data-t="next">{{NEXTL}}</span></a>
     <a class="navl soon" href="{{NAVGUI2}}" data-hen="/guides/" data-hfr="/fr/guides/" data-t="lGuides">Guides</a>
     <a class="navl" href="{{NAVAPO}}" id="navApo">Apophis<span class="yr"> 2029</span></a>
     <button class="pillbtn" id="langBtn">FR</button>
@@ -195,18 +209,14 @@ body.ready #loader{opacity:0}
 </header>
 <noscript><div style="padding:120px 24px;max-width:640px;color:#e8ecf2;font:16px/1.6 Inter,system-ui,sans-serif">{{NOSCRIPT}}</div></noscript>
 <section id="hero" aria-live="polite">
-  <h1 class="eyebrow" data-t="standing">{{STANDING}}</h1>
+  <{{EYETAG}} class="eyebrow" data-t="standing">{{STANDING}}</{{EYETAG}}>
   <p id="heroName"><button id="heroNameBtn" class="namebtn">{{ASTNAME}}</button></p>
   <p id="heroDist">{{HERODIST}}</p>
   <p id="heroLd"></p>
   <p id="heroCA"></p>
   <p><button id="heroToday" class="namebtn todaybtn" hidden></button></p>
-  <dl class="stats">
-    <div><dt data-t="size"></dt><dd id="statSize"></dd></div>
-    <div><dt data-t="speed"></dt><dd id="statSpeed"></dd></div>
-    <div><dt data-t="updated"></dt><dd id="statData"></dd></div>
-  </dl>
-  <button id="shareBtn" class="share"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2l6.7 3.4A3 3 0 1 0 18 16z"/></svg><span data-t="share"></span></button>
+  <dl class="stats">{{STATS}}</dl>
+  <button id="shareBtn" class="share"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2l6.7 3.4A3 3 0 1 0 18 16z"/></svg><span data-t="share">{{SHARE}}</span></button>
   <p class="heroabout"><span data-t="daily">{{DAILY}}</span> <a href="{{NAVGUI}}" data-hen="/guides/" data-hfr="/fr/guides/" data-t="readGuides">{{READG}}</a></p>
 </section>
 <button id="pill" hidden><span class="pl" data-t="pill"></span><span class="ps" data-t="pillS"></span><b id="pillName"></b><span id="pillDist"></span></button>
@@ -238,7 +248,8 @@ body.ready #loader{opacity:0}
 <p id="hint"></p>
 <aside id="card" hidden aria-live="polite"></aside>
 <p id="fallback" hidden></p>
-<footer id="ad"><nav class="sitelinks" aria-label="Site">{{FOOTLINKS}}</nav></footer>
+<main id="more" class="below">{{BELOW}}</main>
+<footer id="sitefoot"><nav class="sitelinks" aria-label="Site"><a href="#more" class="morel" data-t="lMore">{{MORE}}</a>{{FOOTLINKS}}</nav></footer>
 <script>window.CA_PAGE={{PAGE}};</script>
 <script>/*BUNDLE*/</script>
 </body>

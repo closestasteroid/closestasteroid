@@ -231,3 +231,29 @@ export const MORE = [
 <h2>Your data</h2><p>No data is needed to use the site. If you write to us, your address is used only to reply. See the <a href="/legal/">legal notice and privacy</a> page.</p>`
 }]
 ];
+
+// External sources shown at the end of each guide (official pages, checked): [label, url]
+const S = {
+  ca: ['NASA/JPL CNEOS – Close approach data', 'https://cneos.jpl.nasa.gov/ca/'], sentry: ['NASA/JPL CNEOS – Sentry impact monitoring', 'https://cneos.jpl.nasa.gov/sentry/'],
+  torino: ['NASA/JPL CNEOS – Torino impact hazard scale', 'https://cneos.jpl.nasa.gov/sentry/torino_scale.html'], neocc: ['ESA – Near-Earth Object Coordination Centre', 'https://neo.ssa.esa.int/'],
+  mpc: ['IAU Minor Planet Center', 'https://www.minorplanetcenter.net/'], pd: ['NASA – Planetary defense', 'https://science.nasa.gov/planetary-defense/'],
+  dart: ['NASA – DART mission', 'https://science.nasa.gov/mission/dart/'], hera: ['ESA – Hera mission', 'https://www.esa.int/Space_Safety/Hera'],
+  orex: ['NASA – OSIRIS-REx mission', 'https://science.nasa.gov/mission/osiris-rex/'], lucy: ['NASA – Lucy mission', 'https://science.nasa.gov/mission/lucy/'],
+  psyche: ['NASA – Psyche mission', 'https://science.nasa.gov/mission/psyche/'], dawn: ['NASA – Dawn mission', 'https://science.nasa.gov/mission/dawn/'],
+  apophis: ['NASA – Apophis', 'https://science.nasa.gov/solar-system/asteroids/apophis/'], meteors: ['NASA – Meteors and meteorites', 'https://science.nasa.gov/solar-system/meteors-meteorites/'],
+  rubin: ['Vera C. Rubin Observatory', 'https://rubinobservatory.org/']
+};
+export const SOURCES = {
+  'how-big-are-asteroids/': [S.ca, S.dawn, S.neocc], 'asteroid-comet-meteor-difference/': [S.meteors, S.neocc, S.ca],
+  'are-asteroids-dangerous/': [S.torino, S.sentry, S.pd, S.dart, S.hera], 'how-asteroids-are-found/': [S.mpc, S.sentry, S.neocc, S.rubin],
+  'asteroid-missions/': [S.dart, S.hera, S.orex, S.lucy, S.psyche, S.dawn], 'apophis-2029-guide/': [S.apophis, S.sentry, S.orex],
+  'asteroid-glossary/': [S.ca, S.torino, S.mpc, S.neocc], 'coming-asteroid-flybys/': [S.ca, S.sentry], 'closest-asteroid-flybys-ever/': [S.ca, S.neocc]
+};
+// first publication dates (all guides were revised on 11 December 2026)
+export const PUBLISHED = { 'how-big-are-asteroids/': '2026-12-06', 'are-asteroids-dangerous/': '2026-12-06', 'apophis-2029-guide/': '2026-12-06', 'about/': '2026-12-06', 'coming-asteroid-flybys/': '2026-12-06', 'closest-asteroid-flybys-ever/': '2026-12-06' };
+// pictures of the 3D view, placed before the first section of a guide
+export const FIG = {
+  'how-big-are-asteroids/': ['asteroid-surface-3d', 'A small near-Earth asteroid at its real size, with Earth in the sky, as shown on closestasteroid.com.', 'Un petit astéroïde géocroiseur à sa vraie taille, avec la Terre dans le ciel, tel qu’il apparaît sur closestasteroid.com.', 'Surface of a small asteroid in 3D, with Earth in the sky', 'Surface d’un petit astéroïde en 3D, avec la Terre dans le ciel'],
+  'asteroid-comet-meteor-difference/': ['asteroid-surface-3d', 'Asteroids like this one are rocky leftovers from the birth of the planets (3D view from closestasteroid.com).', 'Les astéroïdes comme celui-ci sont des restes rocheux de la naissance des planètes (vue 3D de closestasteroid.com).', 'Rocky asteroid surface in 3D', 'Surface rocheuse d’un astéroïde en 3D'],
+  'apophis-2029-guide/': ['apophis-3d', 'Apophis among the orbits of the Solar System, in the 3D view of closestasteroid.com. Its two-lobed shape follows radar observations.', 'Apophis parmi les orbites du Système solaire, dans la vue 3D de closestasteroid.com. Sa forme à deux lobes suit les observations radar.', 'Asteroid Apophis in a 3D view of the Solar System', 'L’astéroïde Apophis dans une vue 3D du Système solaire']
+};

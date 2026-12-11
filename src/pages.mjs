@@ -238,6 +238,8 @@ export const GUIDES = [
 <p>Elle est estimée à partir de l’éclat de l’astéroïde (magnitude absolue H) avec un albédo de 5 à 25 %, d’où une fourchette. La forme affichée est générée pour la visualisation : la vraie forme de ces petits objets est inconnue. Voir <a href="/fr/taille-des-asteroides/">quelle est la taille d’un astéroïde</a>.</p>
 <h2>Le système solaire</h2>
 <p>Les positions des planètes, des lunes et des sondes sont calculées à partir d’éléments orbitaux arrondis : c’est une visualisation pédagogique, pas un outil scientifique ou de navigation. Les étoiles proviennent de catalogues publics ; la liste complète des sources et licences est dans la fiche « Crédits » du site.</p>
+<h2>Qui fait ce site ?</h2>
+<p>closestasteroid.com est un projet indépendant, conçu et publié en France par un entrepreneur individuel passionné d’astronomie (voir les <a href="/fr/mentions-legales/">mentions légales</a>). Il n’est affilié ni à la NASA ni à l’ESA : il utilise leurs données publiques et cite ses sources dans chaque guide. Les textes sont relus et corrigés dès qu’une erreur est signalée.</p>
 <h2>Contact</h2>
 <p>Une erreur, une idée ? Écrivez à <a href="mailto:monpotagerenpoche.app@gmail.com">monpotagerenpoche.app@gmail.com</a>. Voir aussi les <a href="/fr/mentions-legales/">mentions légales et la confidentialité</a>.</p>
 <a class="big" href="/fr/">Voir l’astéroïde du moment en 3D</a>`
@@ -255,6 +257,8 @@ export const GUIDES = [
 <p>It is estimated from the asteroid’s brightness (absolute magnitude H) with an albedo of 5 to 25%, hence a range. The shape shown is generated for the visualisation: the real shape of these small objects is unknown. See <a href="/how-big-are-asteroids/">how big are asteroids</a>.</p>
 <h2>The solar system</h2>
 <p>Positions of planets, moons and spacecraft come from rounded orbital elements: this is an educational visualisation, not a scientific or navigation tool. Stars come from public catalogues; the full list of sources and licences is in the site’s “Credits” card.</p>
+<h2>Who runs this site?</h2>
+<p>closestasteroid.com is an independent project, designed and published in France by a sole trader with a passion for astronomy (see the <a href="/legal/">legal notice</a>). It is not affiliated with NASA or ESA: it uses their public data and cites its sources in every guide. Texts are reviewed and corrected as soon as an error is reported.</p>
 <h2>Contact</h2>
 <p>Found an error, have an idea? Write to <a href="mailto:monpotagerenpoche.app@gmail.com">monpotagerenpoche.app@gmail.com</a>. See also the <a href="/legal/">legal notice and privacy</a>.</p>
 <a class="big" href="/">See today’s asteroid in 3D</a>`

@@ -1,5 +1,5 @@
 import { GUIDES } from './src/pages.mjs';
-import { ADD, FAQ, MORE } from './src/pages_more.mjs';
+import { ADD, FAQ, MORE, SOURCES, PUBLISHED, FIG } from './src/pages_more.mjs';
 import { build } from 'esbuild';
 import fs from 'fs';
 import { createHash } from 'crypto';
@@ -15,6 +15,7 @@ const tpl = fs.readFileSync('src/index.html', 'utf8');
 // Speed and Google: the title and today's asteroid are written in the page itself, so they show at once, before the 3D loads
 const CADD = JSON.parse(fs.readFileSync('src/cad.json', 'utf8')), jdB = Date.now() / 86400000 + 2440587.5;
 const heroRow = CADD.rows.reduce((a, r) => (Math.hypot(r[2] * 149597870.7, r[3] * (jdB - r[1]) * 86400) < Math.hypot(a[2] * 149597870.7, a[3] * (jdB - a[1]) * 86400) ? r : a));
+const NEXTL = { en: 'Flybys', fr: 'Passages' };
 const STANDING = { en: 'Closest asteroid to Earth right now', fr: 'L’astéroïde le plus proche de la Terre en ce moment' };
 const heroKm = Math.round(Math.hypot(heroRow[2] * 149597870.7, heroRow[3] * (jdB - heroRow[1]) * 86400) / 1000) * 1000;
 const heroTxt = fr => fr ? `à ${heroKm.toLocaleString('fr-FR')} km de la Terre` : `${heroKm.toLocaleString('en-GB')} km from Earth`;
@@ -60,6 +61,7 @@ const GUIDE_LINKS = GUIDE_META; // kept for older code: [en, fr, EN label, FR la
 const metaOf = path => GUIDE_META.find(g => g[0] === path || g[1] === path);
 fs.mkdirSync('dist', { recursive: true });
 let total = 0;
+function write3D() {
 for (const p of PAGES) {
   const depth = p.path.split('/').filter(Boolean).length, base = '../'.repeat(depth), fr = p.lang === 'fr';
   const enPath = p.lang === 'en' ? p.path : p.twin, frPath = p.lang === 'fr' ? p.path : p.twin;
@@ -67,9 +69,10 @@ for (const p of PAGES) {
   const html = tpl.replaceAll('{{LANG}}', p.lang).replaceAll('{{TITLE}}', esc(p.title)).replaceAll('{{DESC}}', esc(p.desc)).replaceAll('{{CANON}}', `${SITE}/${p.path}`)
     .replace('{{ALT}}', alt).replace('{{NAVFLY}}', fr ? '/fr/passages/' : '/flybys/').replace('{{NAVAPO}}', fr ? '/fr/apophis-2029/' : '/apophis-2029/')
     .replaceAll('{{NAVGUI}}', fr ? '/fr/guides/' : '/guides/').replace('{{NAVGUI2}}', fr ? '/fr/guides/' : '/guides/').replace('{{DAILY}}', fr ? 'Mis à jour chaque jour avec les données NASA/JPL.' : 'Updated every day from NASA/JPL data.').replace('{{READG}}', fr ? 'Lire les guides sur les astéroïdes →' : 'Read the asteroid guides →').replace('{{FOOTLINKS}}', footLinks(fr)).replace('{{NOSCRIPT}}', p.nos + `<p>${fr ? 'À lire :' : 'Read:'} ${GUIDE_META.map(g => `<a href="/${fr ? g[1] : g[0]}">${g[fr ? 3 : 2]}</a>`).join(' · ')}</p>`).replace('{{PAGE}}', JSON.stringify({ base, lang: p.lang, open: p.open }))
-    .replace('{{STANDING}}', STANDING[p.lang]).replace('{{HERODIST}}', heroTxt(p.lang === 'fr')).replace('{{ASTNAME}}', esc(heroRow[0])).replace('<script>/*BUNDLE*/</script>', `<script defer src="/${jsName}"></script>`);
+    .replace('{{STANDING}}', STANDING[p.lang]).replace('{{HERODIST}}', heroTxt(p.lang === 'fr')).replace('{{ASTNAME}}', esc(heroRow[0])).replace('{{BELOW}}', p.open ? below(p).replace(/^<h2>([\s\S]*?)<\/h2>/, '<h1 class="bh1">$1</h1>') : below(p)).replace('{{NEXTL}}', NEXTL[p.lang]).replaceAll('{{EYETAG}}', p.open ? 'p' : 'h1').replaceAll('{{HOME}}', fr ? '/fr/' : '/').replace('{{LOADER}}', fr ? 'On cherche l’astéroïde le plus proche aujourd’hui…' : 'Finding today’s closest asteroid…').replace('{{MORE}}', fr ? '↓ En savoir plus' : '↓ Read more').replace('{{SHARE}}', fr ? 'Partager' : 'Share').replace('{{STATS}}', stats(fr)).replace('<script>/*BUNDLE*/</script>', `<script defer src="/${jsName}"></script>`);
   fs.mkdirSync('dist/' + p.path, { recursive: true });
   fs.writeFileSync('dist/' + p.path + 'index.html', html); total += html.length;
+}
 }
 // static files (textures, share image)
 fs.cpSync('public', 'dist', { recursive: true });
@@ -133,7 +136,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}th{back
 small,.note{color:var(--muted)}.note{font-size:14px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:20px 0}.facts div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.facts dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.facts dd{margin:2px 0 0;font:600 18px/1.25 "Space Grotesk",sans-serif}
 .callout{border-left:3px solid var(--amber);background:rgba(255,181,71,.06);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0}
-.gloss{margin:20px 0}.gloss dt{font:600 18px/1.3 "Space Grotesk",sans-serif;margin:22px 0 4px;scroll-margin-top:84px}.gloss dd{margin:0;color:#d6dce5}.faq h3{margin-top:18px}.faq p{color:#d6dce5}
+.gloss{margin:20px 0}.gloss dt{font:600 18px/1.3 "Space Grotesk",sans-serif;margin:22px 0 4px;scroll-margin-top:84px}.gloss dd{margin:0;color:#d6dce5}figure{margin:24px 0}figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}figcaption{font-size:14px;color:var(--muted);margin-top:8px}.srcs ul{padding-left:20px;font-size:15px}.faq h3{margin-top:18px}.faq p{color:#d6dce5}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0 8px;padding:0;list-style:none}
 .card{display:flex;flex-direction:column;gap:6px;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}.card:hover{border-color:rgba(255,181,71,.6);transform:translateY(-2px)}
 .card b{font:600 17px/1.3 "Space Grotesk",sans-serif}.card span{font-size:14px;line-height:1.5;color:var(--muted)}.card em{font-style:normal;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
@@ -162,6 +165,7 @@ const shell = (fr, path, twin, title, desc, body, ads = true, o = {}) => {
   // FAQ block (visible text + FAQPage data)
   if (o.faq && o.faq.length) { const f = `<section class="faq"><h2 id="faq">${L('Frequently asked questions', 'Questions fréquentes')}</h2>${o.faq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>`, k = body.lastIndexOf('<a class="big"'); body = k < 0 ? body + f : body.slice(0, k) + f + body.slice(k); }
   if (o.faq && o.faq.length) heads.push(['faq', L('Frequently asked questions', 'Questions fréquentes')]);
+  if (o.sources && o.sources.length) { const f = `<section class="srcs"><h2 id="sources">${L('Sources and further reading', 'Sources et pour aller plus loin')}</h2><ul>${o.sources.map(([l, u]) => `<li><a href="${u}" rel="noopener" target="_blank">${l}</a>${fr ? ' <small>(en anglais)</small>' : ''}</li>`).join('')}</ul></section>`, k = body.lastIndexOf('<a class="big"'); body = k < 0 ? body + f : body.slice(0, k) + f + body.slice(k); heads.push(['sources', L('Sources', 'Sources')]); }
   // guides: reading time, date, sources, table of contents, and a "see it in 3D" panel instead of the bare button
   if (o.kind === 'guide') {
     const words = textOf(body).split(/\s+/).filter(Boolean).length, min = Math.max(2, Math.round(words / 220));
@@ -171,7 +175,7 @@ const shell = (fr, path, twin, title, desc, body, ads = true, o = {}) => {
   }
   body = body.replace(/(<\/h1>(?:<p class="meta">[\s\S]*?<\/p>)?\s*)<p>/, '$1<p class="lead">');
   if (gm && gm[6]) body = body.replace(/<h1>/, `<p class="kicker">${gm[fr ? 7 : 6]}</p><h1>`);
-  body = body.replace(/<a class="big" href="([^"]*)">([^<]*)<\/a>/, (m, h, t) => `<div class="see3d"><p>${L('Every day, closestasteroid.com puts you on the asteroid closest to Earth, at its real size, with Earth hanging in the sky.', 'Chaque jour, closestasteroid.com vous place sur l’astéroïde le plus proche de la Terre, à sa vraie taille, avec la Terre dans le ciel.')}</p><a class="big" href="${h}">${t}</a></div>`);
+  if (o.kind !== 'asteroid') body = body.replace(/<a class="big" href="([^"]*)">([^<]*)<\/a>/, (m, h, t) => `<div class="see3d"><p>${L('Explore the Solar System in 3D, starting from today’s closest asteroid.', 'Explorez le Système solaire en 3D, en partant de l’astéroïde le plus proche du jour.')}</p><a class="big" href="${h}">${t}</a></div>`);
   // keep reading: three other guides
   if (o.kind === 'guide' || o.kind === 'asteroid' || o.kind === 'page') {
     const i = GUIDE_META.findIndex(g => g === gm), pick = GUIDE_META.filter(g => g !== gm), start = i >= 0 ? i % pick.length : (path.length % pick.length);
@@ -182,7 +186,7 @@ const shell = (fr, path, twin, title, desc, body, ads = true, o = {}) => {
   const crumbHtml = path === '404' ? '' : `<nav class="crumbs" aria-label="${L('Breadcrumb', 'Fil d’Ariane')}">${crumbs.map(([n, u], k) => k === crumbs.length - 1 ? `<span aria-current="page" style="margin:0;opacity:1">${n}</span>` : `<a href="/${u}">${n}</a><span>›</span>`).join('')}</nav>`;
   const cur = u => (path === u ? ' aria-current="page"' : '');
   return `<!DOCTYPE html><html lang="${fr ? 'fr' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "891e7acb27a0426dbbf68030e6c7f04d"}'></script>
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}/${path}"><meta name="theme-color" content="#04060c">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${path === '404' ? '' : `<link rel="canonical" href="${SITE}/${path}">`}${o.kind === 'asteroid' ? '<meta name="robots" content="noindex, follow">' : ''}<meta name="theme-color" content="#04060c">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><link rel="manifest" href="/site.webmanifest"><link rel="me" href="https://mastodon.social/@closestasteroid">
 ${path === '404' ? '' : `<link rel="alternate" hreflang="${fr ? 'fr' : 'en'}" href="${SITE}/${path}"><link rel="alternate" hreflang="${fr ? 'en' : 'fr'}" href="${SITE}/${twin}"><link rel="alternate" hreflang="x-default" href="${SITE}/${fr ? twin : path}">`}
@@ -238,11 +242,11 @@ for (const [des, { a, now: nowDays, ca: caDays }] of Object.entries(byAst)) {
     const safe = hi < 25 ? (fr ? ' Un objet de cette taille se désintégrerait très probablement dans l’atmosphère s’il la rencontrait.' : ' An object this small would most likely burn up in the atmosphere if it ever hit it.') : '';
     const light = km / 299792.458, crossH = LD / a.v / 3600, rank = RANKED.indexOf(des) + 1, dn = decodeDes(des, fr);
     const geo = km < 42164 ? (fr ? ` C’est plus près que l’orbite des satellites géostationnaires (environ 36 000 km d’altitude).` : ` That is closer than the orbit of geostationary satellites (about 36,000 km up).`) : '';
-    const facts = `<dl class="facts"><div><dt>${fr ? 'Au plus près' : 'Closest approach'}</dt><dd>${dateTxt(new Date((a.jd - 2440587.5) * 86400000).toISOString().slice(0, 10), fr)}</dd></div><div><dt>Distance</dt><dd>${num(km, fr)} km</dd></div><div><dt>${fr ? 'Distance lunaire' : 'Lunar distance'}</dt><dd>${num(km / LD, fr, 2)} LD</dd></div><div><dt>${fr ? 'Vitesse' : 'Speed'}</dt><dd>${num(a.v, fr, 1)} km/s</dd></div><div><dt>${fr ? 'Taille estimée' : 'Estimated size'}</dt><dd>≈ ${fmtM(mid, fr)}</dd></div></dl>`;
-    const faq = fr ? [[`${esc(des)} va-t-il toucher la Terre ?`, `Non. Sa trajectoire, calculée par la NASA/JPL, le fait passer à ${num(km, true)} km de la Terre.${safe}`],
+    const facts = `<dl class="facts"><div><dt>${fr ? 'Au plus près' : 'Closest approach'}</dt><dd>${dateTxt(new Date((a.jd - 2440587.5) * 86400000).toISOString().slice(0, 10), fr)}</dd></div><div><dt>Distance</dt><dd>${num(km, fr)} km</dd></div><div><dt>${fr ? 'Distance lunaire' : 'Lunar distance'}</dt><dd>${num(km / LD, fr, 2)} ${fr ? 'DL' : 'LD'}</dd></div><div><dt>${fr ? 'Vitesse' : 'Speed'}</dt><dd>${num(a.v, fr, 1)} km/s</dd></div><div><dt>${fr ? 'Taille estimée' : 'Estimated size'}</dt><dd>≈ ${fmtM(mid, fr)}</dd></div></dl>`;
+    const faq = fr ? [[`${esc(des)} va-t-il toucher la Terre ?`, `Non. Sa trajectoire, calculée par la NASA/JPL, le fait passer à ${num(km, true)} km de la Terre : aucun impact n’est possible lors de ce passage.`],
       [`Quelle est la taille de ${esc(des)} ?`, `Environ ${fmtM(mid, true)}, entre ${fmtM(lo, true)} et ${fmtM(hi, true)} selon la couleur de sa surface, qui n’est pas connue.`],
       [`Peut-on voir ${esc(des)} à l’œil nu ?`, `Non. Un astéroïde de cette taille reste beaucoup trop faible pour l’œil nu ; seuls les grands télescopes peuvent le photographier lors de son passage.`]]
-      : [[`Will ${esc(des)} hit Earth?`, `No. Its path, computed by NASA/JPL, takes it ${num(km, false)} km from Earth.${safe}`],
+      : [[`Will ${esc(des)} hit Earth?`, `No. Its path, computed by NASA/JPL, takes it ${num(km, false)} km from Earth, and no impact is possible on this pass.`],
       [`How big is ${esc(des)}?`, `About ${fmtM(mid, false)}, between ${fmtM(lo, false)} and ${fmtM(hi, false)} depending on how dark its surface is, which is not known.`],
       [`Can you see ${esc(des)} with the naked eye?`, `No. An asteroid this size is far too faint for the naked eye; only large telescopes can image it as it passes.`]];
     const body = fr ? `<h1>Astéroïde ${esc(des)}</h1>
@@ -261,7 +265,7 @@ ${dn ? `<h2>What does its name mean?</h2><p>“${esc(des)}” is a provisional d
 <h2>Is it dangerous?</h2><p>No: ${past ? 'it passed' : 'it will pass'} ${km < LD ? 'closer than the Moon, but without hitting Earth' : 'farther away than the Moon'}.${safe} <a href="/are-asteroids-dangerous/">The risk by size</a>.</p>
 <h2>See it in 3D</h2><p>On closestasteroid.com you stand on the asteroid closest to Earth right now, at its real size, with Earth hanging in the sky. The coming flybys are listed on the <a href="/flybys/">flybys of this fortnight</a> page.</p><a class="big" href="/">See it in 3D</a>
 <p class="note">Data: <a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(des)}">NASA/JPL Small-Body Database</a> and Close-Approach Data. Size estimated with an albedo of 0.05 to 0.25.</p>`;
-    fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, false, { kind: 'asteroid', crumb: des, faq, ...nav(fr) })); extra.push({ path, twin, fr, lastmod: first });
+    fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, false, { kind: 'asteroid', crumb: des, faq, ...nav(fr) })); /* not in the sitemap: noindex for now */
   }
 }
 for (const fr of [false, true]) {
@@ -270,7 +274,7 @@ for (const fr of [false, true]) {
   const desc = fr ? 'Chaque jour, l’astéroïde connu le plus proche de la Terre et le passage le plus proche de la journée (distance minimale et taille), d’après la NASA/JPL.' : 'Every day, the closest known asteroid to Earth and the closest flyby of the day (minimum distance and size), from NASA/JPL data.';
   const cell = x => x ? `<a href="${apath(x.des, fr)}">${esc(x.des)}</a><br><small>${num(x.dist * AU, fr)} km · ≈ ${fmtM(diam(x.h, 0.14), fr)}</small>` : '–';
   const rowsH = arch.slice().reverse().map(a => `<tr><td>${dateTxt(a.date, fr)}</td><td>${cell(a)}</td><td>${cell(a.ca)}</td></tr>`).join('');
-  const body = `<h1>${esc(title)}</h1><p>${esc(desc)}</p><table><tr><th>${fr ? 'Jour' : 'Day'}</th><th>${fr ? 'Le plus proche de la Terre' : 'Closest to Earth'}</th><th>${fr ? 'Passage le plus proche du jour' : 'Closest flyby of the day'}</th></tr>${rowsH}</table><a class="big" href="/${fr ? 'fr/' : ''}">${fr ? 'Voir l’astéroïde du jour en 3D' : 'See today’s asteroid in 3D'}</a>`;
+  const body = `<h1>${esc(title)}</h1><p>${esc(desc)}</p><p>${fr ? 'Les archives commencent le 30 novembre 2026, pendant la préparation du site, et sont complétées automatiquement chaque jour depuis sa mise en ligne, le 6 décembre 2026. Le même astéroïde peut garder le titre deux jours de suite. Les pages de chaque astéroïde donnent sa distance, sa taille estimée et le sens de son nom.' : 'The archive starts on 30 November 2026, while the site was being prepared, and has been filled in automatically every day since it went online on 6 December 2026. The same asteroid can keep the title two days in a row. Each asteroid’s page gives its distance, estimated size and what its name means.'}</p><table><tr><th>${fr ? 'Jour' : 'Day'}</th><th>${fr ? 'Le plus proche de la Terre' : 'Closest to Earth'}</th><th>${fr ? 'Passage le plus proche du jour' : 'Closest flyby of the day'}</th></tr>${rowsH}</table><a class="big" href="/${fr ? 'fr/' : ''}">${fr ? 'Voir l’astéroïde du jour en 3D' : 'See today’s asteroid in 3D'}</a>`;
   fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, false, { kind: 'list' })); extra.push({ path, twin, fr });
 }
 
@@ -280,7 +284,8 @@ for (const [en, frp, make] of [...GUIDES, ...MORE]) for (const fr of [false, tru
   if (en === 'about/') p.kind = 'page';
   if (ADD[en]) { const k = p.body.lastIndexOf('<a class="big"'), add = ADD[en][fr ? 'fr' : 'en']; p.body = k < 0 ? p.body + add : p.body.slice(0, k) + add + p.body.slice(k); }
   if (!p.faq && FAQ[en]) p.faq = FAQ[en][fr ? 'fr' : 'en'];
-  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, p.title, p.desc, p.body, true, { kind: p.kind || 'guide', faq: p.faq, updated: p.updated })); extra.push({ path, twin, fr, lastmod: p.updated || GUIDE_DATE });
+  if (FIG[en]) { const [img, ce, cf, ae, af] = FIG[en]; p.body = p.body.replace('<h2>', `<figure><picture><source srcset="/img/${img}.webp" type="image/webp"><img src="/img/${img}.jpg" width="1200" height="684" alt="${fr ? af : ae}" loading="lazy" decoding="async"></picture><figcaption>${fr ? cf : ce}</figcaption></figure><h2>`); }
+  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, p.title, p.desc, p.body, (p.kind || 'guide') !== 'page', { kind: p.kind || 'guide', faq: p.faq, updated: p.updated, published: PUBLISHED[en] || '2026-12-11', sources: SOURCES[en] })); extra.push({ path, twin, fr, lastmod: p.updated || GUIDE_DATE });
 }
 
 // ---------- Guides page (EN + FR): every article of the site, as cards grouped by theme
@@ -302,7 +307,7 @@ fs.writeFileSync('dist/404.html', shell(false, '404', 'fr/', 'Page not found –
 // ---------- records and coming big flybys (EN + FR), from data/extra.json (NASA/JPL, refreshed by the daily robot)
 if (EXTRA) {
   const R = 6371, dJ = (jd, fr) => new Date((jd - 2440587.5) * 86400000).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const nm = x => esc((x.name || x.des).replace(/^\((.*)\)$/, '$1')), sz = (x, fr) => x.des === '99942' ? '≈ 375 m' : x.h == null ? '?' : '≈ ' + fmtM(diam(x.h, 0.14), fr); // Apophis: measured size
+  const nm = x => esc((x.name || x.des).replace(/^\((.*)\)$/, '$1')), sz = (x, fr) => x.des === '99942' ? '≈ 340–375 m' : x.h == null ? '?' : '≈ ' + fmtM(diam(x.h, 0.14), fr); // Apophis: measured size
   const apoLink = (x, fr) => /Apophis/.test(x.name || '') ? `<a href="/${fr ? 'fr/guide-apophis-2029/' : 'apophis-2029-guide/'}">${nm(x)}</a>` : nm(x);
   const upd = fr => (fr ? 'Données : base des approches proches de la NASA/JPL, mise à jour le ' : 'Data: NASA/JPL Close-Approach Database, updated ') + dateTxt(EXTRA.updated, fr) + '.';
   const years = Object.keys(EXTRA.perYear).map(Number).sort((a, b) => a - b), thisYear = years[years.length - 1];
@@ -316,7 +321,7 @@ if (EXTRA) {
       const rows = rec.map((x, i) => `<tr><td>${i + 1}</td><td>${nm(x)}<br><small>${dJ(x.jd, fr)}</small></td><td>${num(x.dist * AU - R, fr)} km</td><td>${sz(x, fr)}</td></tr>`).join('');
       const yr = years.filter(y => y >= 2005).map(y => `<tr><td>${y}${y === thisYear ? (fr ? ' (en cours)' : ' (so far)') : ''}</td><td>${num(EXTRA.perYear[y], fr)}</td></tr>`).join('');
       const body = fr ? `<h1>Les astéroïdes passés le plus près de la Terre</h1>
-<p>Le record appartient à <strong>${nm(top)}</strong> : le ${dJ(top.jd, true)}, il est passé à seulement <strong>${num(top.dist * AU - R, true)} km au-dessus de la surface</strong>, ${top.dist * AU - R < 36000 ? 'plus bas que les satellites géostationnaires (36 000 km)' : ''}. Il mesurait environ ${fmtM(diam(top.h, 0.14), true)}. Voici les ${rec.length} passages les plus proches jamais mesurés, sans compter les quelques petits objets qui ont réellement touché l’atmosphère.</p>
+<p>Le record appartient à <strong>${nm(top)}</strong> : le ${dJ(top.jd, true)}, il est passé à seulement <strong>${num(top.dist * AU - R, true)} km au-dessus de la surface</strong>, ${top.dist * AU - R < 420 ? 'plus bas que la Station spatiale internationale (environ 400 km)' : top.dist * AU - R < 36000 ? 'plus bas que les satellites géostationnaires (36 000 km)' : ''}. Il mesurait environ ${fmtM(diam(top.h, 0.14), true)}. Voici les ${rec.length} passages les plus proches jamais mesurés, sans compter les quelques petits objets qui ont réellement touché l’atmosphère.</p>
 <table><tr><th>#</th><th>Astéroïde et date</th><th>Altitude au plus près</th><th>Taille estimée</th></tr>${rows}</table>
 <p class="note">Altitude = distance au centre de la Terre moins son rayon (6 371 km). La taille est estimée d’après l’éclat (albédo 0,14).</p>
 <h2>Pourquoi tous ces records sont-ils récents ?</h2><p>Ces petits astéroïdes de quelques mètres sont invisibles tant qu’ils ne sont pas tout près. Ils passaient déjà avant, mais personne ne les voyait. Depuis les années 2000, des programmes de surveillance automatiques (Catalina, Pan-STARRS, ATLAS…) scrutent le ciel chaque nuit et en trouvent de plus en plus, souvent quelques heures ou quelques jours avant leur passage.</p>
@@ -326,7 +331,7 @@ if (EXTRA) {
 <h2>Le passage d’aujourd’hui</h2><p>Chaque jour, closestasteroid.com vous place debout sur l’astéroïde le plus proche de la Terre, à sa vraie taille. Les prochains passages connus sont ici : <a href="/fr/prochains-grands-passages/">les prochains grands passages</a>.</p><a class="big" href="/fr/">Voir l’astéroïde du jour en 3D</a>
 <p class="note">${upd(true)}</p>`
         : `<h1>Closest asteroid flybys ever recorded</h1>
-<p>The record belongs to <strong>${nm(top)}</strong>: on ${dJ(top.jd, false)} it passed just <strong>${num(top.dist * AU - R, false)} km above the surface</strong>${top.dist * AU - R < 36000 ? ', lower than geostationary satellites (36,000 km)' : ''}. It was about ${fmtM(diam(top.h, 0.14), false)} across. Here are the ${rec.length} closest flybys ever measured, not counting the few tiny objects that actually hit the atmosphere.</p>
+<p>The record belongs to <strong>${nm(top)}</strong>: on ${dJ(top.jd, false)} it passed just <strong>${num(top.dist * AU - R, false)} km above the surface</strong>${top.dist * AU - R < 420 ? ', lower than the International Space Station (about 400 km)' : top.dist * AU - R < 36000 ? ', lower than geostationary satellites (36,000 km)' : ''}. It was about ${fmtM(diam(top.h, 0.14), false)} across. Here are the ${rec.length} closest flybys ever measured, not counting the few tiny objects that actually hit the atmosphere.</p>
 <table><tr><th>#</th><th>Asteroid and date</th><th>Height at closest</th><th>Estimated size</th></tr>${rows}</table>
 <p class="note">Height = distance from Earth’s centre minus its radius (6,371 km). Size estimated from brightness (albedo 0.14).</p>
 <h2>Why are all these records recent?</h2><p>Asteroids a few metres wide are invisible until they are very close. They passed before too, but nobody saw them. Since the 2000s, automatic sky surveys (Catalina, Pan-STARRS, ATLAS…) scan the sky every night and find more and more of them, often only hours or days before they pass.</p>
@@ -335,7 +340,7 @@ if (EXTRA) {
 <h2>What about the ones that hit?</h2><p>A few very small asteroids have been spotted just before entering the atmosphere. The first was 2008 TC3, which broke up over Sudan in October 2008, scattering meteorites across the desert. Objects this small break up or burn high in the atmosphere and are no danger on the ground. More: <a href="/are-asteroids-dangerous/">are asteroids dangerous?</a></p>
 <h2>Today’s flyby</h2><p>Every day, closestasteroid.com puts you on the asteroid closest to Earth, at its real size. Known flybys ahead: <a href="/coming-asteroid-flybys/">big asteroid flybys coming up</a>.</p><a class="big" href="/">See today’s asteroid in 3D</a>
 <p class="note">${upd(false)}</p>`;
-      fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, true, { kind: 'guide', updated: EXTRA.updated })); extra.push({ path, twin, fr, lastmod: EXTRA.updated });
+      fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, true, { kind: 'guide', updated: EXTRA.updated, published: '2026-12-06', sources: SOURCES[fr ? twin : path] })); extra.push({ path, twin, fr, lastmod: EXTRA.updated });
     }
     // coming big flybys
     {
@@ -362,7 +367,7 @@ if (EXTRA) {
 <p>The most spectacular will be <a href="/apophis-2029-guide/">Apophis on 13 April 2029</a>: an asteroid about 375 m wide passing lower than geostationary satellites, visible to the naked eye from Europe.</p>
 <p>To compare with the past: <a href="/closest-asteroid-flybys-ever/">the closest flybys ever measured</a>.</p><a class="big" href="/">See today’s asteroid in 3D</a>
 <p class="note">${upd(false)} LD = Earth–Moon distance (384,400 km). Size estimated from brightness (albedo 0.14): the real size can be up to about twice smaller or larger.</p>`;
-      fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, true, { kind: 'guide', updated: EXTRA.updated })); extra.push({ path, twin, fr, lastmod: EXTRA.updated });
+      fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, true, { kind: 'guide', updated: EXTRA.updated, published: '2026-12-06', sources: SOURCES[fr ? twin : path] })); extra.push({ path, twin, fr, lastmod: EXTRA.updated });
     }
   }
 }
@@ -382,9 +387,10 @@ for (const fr of [false, true]) {
 <p>Vos préférences (langue, mode fluide) sont gardées uniquement dans votre navigateur (stockage local). Elles ne nous sont jamais envoyées et vous pouvez les effacer en vidant les données du site dans votre navigateur.</p>
 <p>Comme tout hébergeur, Cloudflare traite techniquement votre adresse IP pour afficher les pages et protéger le site contre les abus. La fréquentation est mesurée sans cookie (Cloudflare Web Analytics), uniquement sous forme de statistiques globales qui ne permettent pas de vous identifier. Les polices de caractères sont hébergées sur le site lui-même : aucune requête n’est envoyée à Google Fonts.</p>
 <p><strong>Publicité.</strong> Le site est financé par la publicité de Google AdSense. Google et ses partenaires peuvent utiliser des cookies ou des identifiants pour afficher des annonces et mesurer leur efficacité. Si vous êtes dans l’Union européenne, au Royaume-Uni ou en Suisse, votre accord vous est demandé avant toute publicité personnalisée, et vous pouvez le modifier à tout moment par le lien « Confidentialité » affiché par Google. Pour en savoir plus : <a href="https://policies.google.com/technologies/partner-sites">comment Google utilise les données des sites partenaires</a>.</p>
+<p>Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction des visites précédentes d’un internaute sur ce site ou sur d’autres sites. Grâce aux cookies publicitaires, Google et ses partenaires adaptent les annonces diffusées en fonction de la navigation sur ce site et/ou sur d’autres sites Internet. Vous pouvez désactiver la publicité personnalisée dans les <a href="https://adssettings.google.com/">paramètres des annonces Google</a>, et retirer ou modifier votre accord à tout moment grâce au lien « Confidentialité » affiché par Google. La publicité n’est affichée que sur les pages de contenu (guides), jamais par-dessus la vue 3D.</p>
 <p>Vous disposez des droits d’accès, de rectification, d’effacement et d’opposition prévus par le RGPD : écrivez à ${mail}. Vous pouvez aussi adresser une réclamation à la <a href="https://www.cnil.fr/">CNIL</a>.</p>
 <h2>Contenus et données</h2><p>Les données des astéroïdes proviennent de la NASA/JPL (données publiques). Les textes, le code et les visuels créés pour le site appartiennent à l’éditeur. Les autres sources et leurs licences sont listées dans le site, rubrique « Crédits ». Les positions sont calculées à partir d’éléments orbitaux arrondis : c’est une visualisation, pas un outil scientifique ou de navigation.</p>
-<p class="note">Mise à jour : 6 décembre 2026.</p>`
+<p class="note">Mise à jour : 11 décembre 2026.</p>`
   : `<h1>${title}</h1>
 <h2>Publisher</h2><p>${ED.name}, sole trader (entrepreneur individuel, micro-entreprise, France)<br>${ED.addr}<br>Phone: ${ED.tel}<br>Email: ${mail}<br>SIREN ${ED.siren} · SIRET ${ED.siret}, French national business register (RNE)<br>Publication director: ${ED.name}</p>
 <h2>Host</h2><p>${HOST}</p>
@@ -392,11 +398,71 @@ for (const fr of [false, true]) {
 <p>Your preferences (language, smooth mode) are kept only in your browser (local storage). They are never sent to us, and you can erase them by clearing this site’s data in your browser.</p>
 <p>Like any host, Cloudflare technically processes your IP address to serve pages and protect the site against abuse. Traffic is measured without cookies (Cloudflare Web Analytics), only as overall statistics that cannot identify you. Fonts are hosted on the site itself: no request is sent to Google Fonts.</p>
 <p><strong>Advertising.</strong> The site is funded by Google AdSense ads. Google and its partners may use cookies or identifiers to show ads and measure their performance. If you are in the European Union, the UK or Switzerland, your consent is asked before any personalised advertising, and you can change it at any time with the “Privacy” link shown by Google. Learn more: <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from partner sites</a>.</p>
+<p>Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads based on visits to this site and/or other sites on the Internet. You can opt out of personalised advertising in <a href="https://adssettings.google.com/">Google Ads Settings</a>, and withdraw or change your consent at any time with the “Privacy” link shown by Google. Ads are shown only on content pages (guides), never over the 3D view.</p>
 <p>You have the rights of access, correction, erasure and objection under the GDPR: write to ${mail}. You can also complain to the French data protection authority, the <a href="https://www.cnil.fr/">CNIL</a>.</p>
 <h2>Content and data</h2><p>Asteroid data comes from NASA/JPL (public data). Texts, code and visuals created for the site belong to the publisher. Other sources and their licences are listed in the site, under “Credits”. Positions are computed from rounded orbital elements: this is a visualisation, not a scientific or navigation tool.</p>
-<p class="note">Last updated: 6 December 2026.</p>`;
-  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, true, { kind: 'page' })); extra.push({ path, twin, fr, lastmod: '2026-12-06' });
+<p class="note">Last updated: 11 December 2026.</p>`;
+  fs.mkdirSync('dist/' + path, { recursive: true }); fs.writeFileSync('dist/' + path + 'index.html', shell(fr, path, twin, title, desc, body, false, { kind: 'page' })); extra.push({ path, twin, fr, lastmod: '2026-12-06' });
 }
+
+// ---------- readable HTML under the 3D view (EN + FR): what crawlers, reviewers and readers see without moving the 3D
+function stats(fr) {
+  const r = heroRow, mid = diam(r[4], 0.14);
+  return `<div><dt data-t="size">${fr ? 'Taille' : 'Size'}</dt><dd id="statSize">≈ ${fmtM(mid, fr)}</dd></div><div><dt data-t="speed">${fr ? 'Vitesse' : 'Speed'}</dt><dd id="statSpeed">${num(r[3], fr, 1)} km/s</dd></div><div><dt data-t="updated">${fr ? 'Données' : 'Data'}</dt><dd id="statData">${dateTxt(CADD.snapshot ? String(CADD.snapshot).slice(0, 10) : today0, fr)}</dd></div>`;
+}
+const today0 = new Date().toISOString().slice(0, 10);
+const jdNow0 = Date.now() / 86400000 + 2440587.5;
+const dOf = jd => new Date((jd - 2440587.5) * 86400000);
+const flyRows = (maxLd, fromJd, toJd) => CADD.rows.filter(r => r[2] * AU / LD < maxLd && r[1] >= fromJd && r[1] <= toJd).sort((a, b) => a[1] - b[1]);
+const flyTable = (rows, fr) => `<table><tr><th>${fr ? 'Date (UTC)' : 'Date (UTC)'}</th><th>${fr ? 'Astéroïde' : 'Asteroid'}</th><th>Distance</th><th>${fr ? 'Taille' : 'Size'}</th><th>${fr ? 'Vitesse' : 'Speed'}</th></tr>${rows.map(r => {
+  const page = byAst[r[0]] ? `<a href="${apath(r[0], fr)}">${esc(r[0])}</a>` : esc(r[0]);
+  return `<tr><td>${dOf(r[1]).toLocaleString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })}</td><td>${page}</td><td>${num(r[2] * AU, fr)} km<br><small>${num(r[2] * AU / LD, fr, 2)} ${fr ? 'DL' : 'LD'}</small></td><td>≈ ${fmtM(diam(r[4], 0.14), fr)}</td><td>${num(r[3], fr, 1)} km/s</td></tr>`; }).join('')}</table>`;
+const guideCards = fr => `<ul class="cards">${GUIDE_META.map(g => `<li><a class="card" href="/${fr ? g[1] : g[0]}"><em>${g[fr ? 7 : 6]}</em><b>${g[fr ? 3 : 2]}</b><span>${g[fr ? 5 : 4]}</span></a></li>`).join('')}</ul>`;
+const belowFoot = fr => `<nav class="bfoot" aria-label="${fr ? 'Le site' : 'Site'}">${SITE_LINKS(fr).map(([u, l]) => `<a href="/${u}">${l}</a>`).join('')}<a href="/${fr ? 'fr/guides/' : 'guides/'}">Guides</a></nav>`;
+function below(p) {
+  const fr = p.lang === 'fr', r = heroRow, km = Math.hypot(r[2] * AU, r[3] * (jdNow0 - r[1]) * 86400), mid = diam(r[4], 0.14), ref = near(mid), past = r[1] < jdNow0;
+  const astLink = byAst[r[0]] ? (fr ? ` <a href="${apath(r[0], true)}">La fiche complète de ${esc(r[0])}</a>.` : ` <a href="${apath(r[0], false)}">Full page for ${esc(r[0])}</a>.`) : '';
+  const recent = arch.slice(-5).reverse().map(e => `<li>${dateTxt(e.date, fr)} : <a href="${apath(e.des, fr)}">${esc(e.des)}</a> <small>(${num(e.dist * AU, fr)} km)</small></li>`).join('');
+  const next = flyRows(20, jdNow0 - 0.5, jdNow0 + 14);
+  if (p.open === '') return fr ? `<h2>L’astéroïde le plus proche de la Terre aujourd’hui : ${esc(r[0])}</h2>
+<p>En ce moment, l’astéroïde connu le plus proche de la Terre est <strong>${esc(r[0])}</strong>, à environ <strong>${num(Math.round(km / 1000) * 1000, true)} km</strong>, soit ${num(km / LD, true, 2)} fois la distance Terre-Lune. Il ${past ? 'est passé' : 'passera'} au plus près le ${esc(when(r[1], true))}, à ${num(r[2] * AU, true)} km, à la vitesse de ${num(r[3], true, 1)} km/s par rapport à la Terre. D’après son éclat, il mesure environ ${fmtM(mid, true)}, une taille comparable à ${ref[2]}. Il passe sans danger : un objet de cette taille ${mid < 25 ? 'se désintégrerait dans l’atmosphère s’il la rencontrait' : 'est suivi de près par les astronomes'}.${astLink}</p>
+<h2>Les prochains passages d’astéroïdes</h2><p>Les astéroïdes qui passent à moins de 20 fois la distance de la Lune dans les deux prochaines semaines, d’après la base des approches proches de la NASA/JPL. La plupart n’ont été découverts que quelques jours avant leur passage.</p>${flyTable(next.slice(0, 12), true)}<p><a href="/fr/passages/">Tous les passages de la quinzaine en 3D</a> · <a href="/fr/prochains-grands-passages/">Les grands passages des prochaines années</a></p>
+<h2>Qu’est-ce que closestasteroid.com ?</h2><p>closestasteroid.com montre chaque jour l’astéroïde réellement le plus proche de la Terre, calculé à partir des données publiques de la NASA/JPL mises à jour chaque nuit. Au lieu d’une simple liste de chiffres, vous êtes debout sur l’astéroïde, à sa vraie taille, avec la Terre dans le ciel. Vous pouvez ensuite décoller et explorer un système solaire complet en 3D : les planètes et leurs lunes, les comètes, les sondes spatiales, les étoiles proches, les exoplanètes et les grandes galaxies. Les guides du site expliquent ce que vous voyez, de la taille des astéroïdes au risque d’impact.</p>
+<h2>Comment utiliser la vue 3D</h2><p>Faites glisser pour regarder autour de vous, et utilisez la molette ou le pincement pour zoomer ou décoller. Les flèches (ou ZQSD) permettent de voler librement. Le bouton « Aller à… » vous emmène vers n’importe quel objet, et « Affichage » permet de montrer les constellations ou de passer en tailles réelles. Touchez un objet pour ouvrir sa fiche : taille, distance, comparaison et orbite.</p>
+<h2>Les derniers astéroïdes du jour</h2><ul>${recent}</ul><p><a href="/fr/archives/">Toutes les archives</a></p>
+<h2>Comprendre les astéroïdes</h2>${guideCards(true)}${belowFoot(true)}`
+    : `<h2>Closest asteroid to Earth today: ${esc(r[0])}</h2>
+<p>Right now, the closest known asteroid to Earth is <strong>${esc(r[0])}</strong>, about <strong>${num(Math.round(km / 1000) * 1000, false)} km</strong> away — ${num(km / LD, false, 2)} times the Earth–Moon distance. It ${past ? 'made' : 'makes'} its closest approach on ${esc(when(r[1], false))}, ${num(r[2] * AU, false)} km from Earth, at ${num(r[3], false, 1)} km/s relative to Earth. Judging by its brightness it is about ${fmtM(mid, false)} across, roughly the size of ${ref[1]}. It passes safely: an object this size ${mid < 25 ? 'would break up in the atmosphere if it ever met it' : 'is closely tracked by astronomers'}.${astLink}</p>
+<h2>Asteroid flybys in the coming days</h2><p>Asteroids passing within 20 times the Moon’s distance in the next two weeks, from NASA/JPL’s close-approach database. Most of them were discovered only days before their flyby.</p>${flyTable(next.slice(0, 12), false)}<p><a href="/flybys/">All this fortnight’s flybys in 3D</a> · <a href="/coming-asteroid-flybys/">Big flybys of the coming years</a></p>
+<h2>What is closestasteroid.com?</h2><p>closestasteroid.com shows, every day, the asteroid that is really closest to Earth, computed from NASA/JPL public data refreshed every night. Instead of a list of numbers, you stand on the asteroid, at its real size, with Earth hanging in the sky. Then you can take off and explore a complete 3D solar system: planets and their moons, comets, spacecraft, nearby stars, exoplanets and famous galaxies. The site’s guides explain what you are looking at, from asteroid sizes to impact risk.</p>
+<h2>How to use the 3D view</h2><p>Drag to look around, and use the mouse wheel or pinch to zoom or take off. Arrow keys (or WASD) let you fly freely. The “Go to…” button takes you to any object, and “Display” shows constellations or switches to real sizes. Tap an object to open its card: size, distance, comparison and orbit.</p>
+<h2>Recent asteroids of the day</h2><ul>${recent}</ul><p><a href="/archive/">The full archive</a></p>
+<h2>Understanding asteroids</h2>${guideCards(false)}${belowFoot(false)}`;
+  if (p.open === 'flybys') {
+    const all = flyRows(20, jdNow0 - 7, jdNow0 + 14), moon = all.filter(r => r[2] * AU < LD).length;
+    return fr ? `<h2>Passages d’astéroïdes de la quinzaine</h2><p>Voici tous les astéroïdes connus qui passent, ou sont passés cette semaine, à moins de 20 fois la distance Terre-Lune (environ 7,7 millions de km), d’après la base des approches proches de la NASA/JPL mise à jour chaque nuit. ${all.length} passages sont listés, dont ${moon} plus près que la Lune. La distance est celle du point le plus proche ; la taille est estimée d’après l’éclat de l’astéroïde, avec une incertitude d’environ un facteur deux.</p>${flyTable(all, true)}
+<h2>Comment lire ce tableau</h2><p>« DL » signifie distance lunaire : 1 DL = 384 400 km, la distance moyenne de la Lune. Un passage à 0,5 DL se fait donc deux fois plus près que la Lune. Les astéroïdes de quelques mètres, très fréquents dans cette liste, ne sont repérés que lorsqu’ils sont tout près : la liste s’allonge souvent au fil des jours. Aucun de ces objets ne menace la Terre. Pour en savoir plus : <a href="/fr/comment-on-trouve-les-asteroides/">comment on découvre les astéroïdes</a> et <a href="/fr/asteroides-dangereux/">les astéroïdes sont-ils dangereux ?</a></p>
+<h2>Les passages records et à venir</h2><p>Le passage le plus proche jamais mesuré est sur la page <a href="/fr/passages-les-plus-proches/">records</a>, et les grands passages des prochaines années, dont <a href="/fr/guide-apophis-2029/">Apophis en 2029</a>, sur <a href="/fr/prochains-grands-passages/">les prochains grands passages</a>.</p>
+<h2>Comprendre les astéroïdes</h2>${guideCards(true)}${belowFoot(true)}`
+      : `<h2>Asteroid flybys this fortnight</h2><p>Here is every known asteroid passing — or having passed this week — within 20 times the Earth–Moon distance (about 7.7 million km), from NASA/JPL’s close-approach database refreshed every night. ${all.length} flybys are listed, ${moon} of them closer than the Moon. Distance is at closest approach; size is estimated from the asteroid’s brightness, uncertain by about a factor of two.</p>${flyTable(all, false)}
+<h2>How to read this table</h2><p>“LD” means lunar distance: 1 LD = 384,400 km, the Moon’s average distance. A flyby at 0.5 LD is twice as close as the Moon. Asteroids a few metres wide, very common in this list, are only spotted when they are already close, so the list often grows over the days. None of these objects threatens Earth. Learn more: <a href="/how-asteroids-are-found/">how asteroids are found</a> and <a href="/are-asteroids-dangerous/">are asteroids dangerous?</a></p>
+<h2>Records and coming flybys</h2><p>The closest flyby ever measured is on the <a href="/closest-asteroid-flybys-ever/">records</a> page, and the big flybys of the coming years, including <a href="/apophis-2029-guide/">Apophis in 2029</a>, on <a href="/coming-asteroid-flybys/">big flybys coming up</a>.</p>
+<h2>Understanding asteroids</h2>${guideCards(false)}${belowFoot(false)}`;
+  }
+  // Apophis
+  const days = Math.max(0, Math.ceil((Date.UTC(2029, 3, 13, 21, 46) - Date.now()) / 86400000));
+  return fr ? `<h2>Apophis 2029 en bref</h2><p>Le vendredi 13 avril 2029, vers 23 h 45 heure de Paris, l’astéroïde (99942) Apophis passera à environ 31 600 km de la surface de la Terre, plus près que les satellites géostationnaires. Il reste <strong>${num(days, true)} jours</strong>. Large d’environ 340 m, il sera visible à l’œil nu depuis l’Europe, l’Afrique et l’ouest de l’Asie, comme un point lumineux qui traverse lentement le ciel. Il ne touchera pas la Terre : la NASA a exclu tout impact pendant au moins un siècle.</p>
+<table><tr><td>Date</td><td>Vendredi 13 avril 2029, vers 21 h 45 UTC</td></tr><tr><td>Distance</td><td>Environ 31 600 km de la surface</td></tr><tr><td>Taille</td><td>Environ 340 à 375 m</td></tr><tr><td>Vitesse</td><td>Environ 7,4 km/s par rapport à la Terre</td></tr><tr><td>Visible</td><td>À l’œil nu, ciel sombre et dégagé</td></tr></table>
+<p>Découvert en 2004, Apophis a brièvement eu en décembre de cette année-là une probabilité d’environ 2,7 % de toucher la Terre en 2029, le niveau 4 de l’échelle de Turin, un record. De nouvelles observations ont écarté ce risque. Le passage de 2029 sera une occasion unique d’étudier de près un astéroïde de cette taille : la sonde OSIRIS-APEX de la NASA le rejoindra juste après.</p>
+<p><a href="/fr/guide-apophis-2029/">Le guide complet : quand et comment voir Apophis</a></p>
+<h2>Comprendre les astéroïdes</h2>${guideCards(true)}${belowFoot(true)}`
+    : `<h2>Apophis 2029 in brief</h2><p>On Friday 13 April 2029, around 21:45 UTC, asteroid (99942) Apophis will pass about 31,600 km above Earth’s surface, closer than geostationary satellites. That is <strong>${num(days, false)} days</strong> from now. About 340 m wide, it will be visible to the naked eye from Europe, Africa and western Asia, as a point of light slowly crossing the sky. It will not hit Earth: NASA has ruled out any impact for at least a century.</p>
+<table><tr><td>Date</td><td>Friday 13 April 2029, around 21:45 UTC</td></tr><tr><td>Distance</td><td>About 31,600 km above the surface</td></tr><tr><td>Size</td><td>About 340–375 m</td></tr><tr><td>Speed</td><td>About 7.4 km/s relative to Earth</td></tr><tr><td>Visible</td><td>To the naked eye, from a dark, clear sky</td></tr></table>
+<p>Discovered in 2004, Apophis briefly had, in December of that year, a 2.7% chance of hitting Earth in 2029 — level 4 on the Torino scale, a record. New observations ruled out that risk. The 2029 flyby will be a unique chance to study an asteroid this size up close: NASA’s OSIRIS-APEX spacecraft will meet it right after.</p>
+<p><a href="/apophis-2029-guide/">The full guide: when and how to see Apophis</a></p>
+<h2>Understanding asteroids</h2>${guideCards(false)}${belowFoot(false)}`;
+}
+write3D();
 
 // short or guessed addresses that should not end on a 404 (Cloudflare Pages reads _redirects)
 fs.writeFileSync('dist/_redirects', ['/privacy /legal/ 301', '/privacy-policy /legal/ 301', '/fr/confidentialite /fr/mentions-legales/ 301', '/mentions-legales /fr/mentions-legales/ 301', '/a-propos /fr/a-propos/ 301', '/glossary /asteroid-glossary/ 301', '/fr/glossaire /fr/glossaire-asteroides/ 301', '/missions /asteroid-missions/ 301', '/apophis /apophis-2029-guide/ 301', '/fr/apophis /fr/guide-apophis-2029/ 301', '/asteroid /archive/ 301', '/fr/asteroide /fr/archives/ 301'].join('\n') + '\n');
