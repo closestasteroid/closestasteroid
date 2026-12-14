@@ -1,3 +1,4 @@
+import fs from 'fs';
 // More evergreen content (EN + FR): extra sections for existing guides, FAQs, and new pages.
 // ADD[enPath] is inserted before the final "see in 3D" button of that guide; FAQ[enPath] becomes a visible FAQ + FAQPage data.
 
@@ -170,11 +171,77 @@ export const MORE = [
     ['Have pieces of asteroids been brought to Earth?', 'Yes: by Japan from Itokawa (2010) and Ryugu (2020), and by NASA from Bennu (2023).'],
     ['Has an asteroid ever been deflected?', 'Yes, as a test: in 2022 NASA’s DART changed the orbit of Dimorphos around Didymos by about 32 minutes.']]
 }],
+['how-fast-do-asteroids-travel/', 'fr/vitesse-des-asteroides/', (fr, h) => {
+  // Live figures, recomputed at every build from the NASA/JPL data the robot refreshes each night
+  const cad = JSON.parse(fs.readFileSync('src/cad.json', 'utf8')).rows.map(r => r[3]).sort((a, b) => a - b);
+  let ex = null; try { ex = JSON.parse(fs.readFileSync('data/extra.json', 'utf8')); } catch (e) {}
+  const med = a => a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2;
+  const k1 = x => x.toLocaleString(fr ? 'fr-FR' : 'en-GB', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  const kmh = x => h.num(Math.round(x * 3600 / 1000) * 1000, fr);
+  const n = cad.length, lo = cad[0], mid = med(cad), hi = cad[n - 1];
+  const rec = ex ? ex.records.map(r => r.v).sort((a, b) => a - b) : [];
+  const apo = ex ? ex.upcoming.find(r => /Apophis/.test(r.name)) : null;
+  const apoTxt = apo ? (fr ? `<tr><td>Apophis, 13 avril 2029 (NASA/JPL)</td><td>${k1(apo.v)} km/s</td><td>${kmh(apo.v)} km/h</td></tr>` : `<tr><td>Apophis, 13 April 2029 (NASA/JPL)</td><td>${k1(apo.v)} km/s</td><td>${kmh(apo.v)} km/h</td></tr>`) : '';
+  const recTxt = rec.length ? (fr ? ` Pour les ${rec.length} passages les plus proches jamais mesurés (voir <a href="/fr/passages-les-plus-proches/">les records</a>), la vitesse médiane monte à ${k1(med(rec))} km/s : plus un astéroïde passe près, plus la Terre l’accélère.` : ` For the ${rec.length} closest flybys ever measured (see <a href="/closest-asteroid-flybys-ever/">the records</a>), the median speed rises to ${k1(med(rec))} km/s: the closer an asteroid passes, the more Earth speeds it up.`) : '';
+  return fr ? {
+    title: 'À quelle vitesse vont les astéroïdes ? Les vraies vitesses près de la Terre',
+    desc: 'La vitesse des astéroïdes qui passent près de la Terre, d’après les données NASA/JPL du moment, pourquoi aucun ne peut nous toucher à moins de 11 km/s, et des comparaisons simples.',
+    updated: '2026-12-14',
+    body: `<h1>À quelle vitesse vont les astéroïdes ?</h1>
+<p>Les astéroïdes qui passent près de la Terre la croisent en général à <strong>5 à 20 km/s</strong> environ, soit de 18 000 à 72 000 km/h. À 10 km/s, un astéroïde ferait Paris–New York (environ 5 800 km) en moins de 10 minutes, et la distance Terre-Lune (384 400 km) en un peu moins de 11 heures.</p>
+<h2>Les vitesses des passages du moment</h2>
+<p>Parmi les ${n} astéroïdes qui passent à moins de 0,05 unité astronomique (environ 7,5 millions de km) de la Terre entre la semaine dernière et les deux prochaines semaines, d’après la NASA/JPL, la vitesse au plus près va de ${k1(lo)} à ${k1(hi)} km/s. La moitié dépasse <strong>${k1(mid)} km/s</strong> (${kmh(mid)} km/h).${recTxt}</p>
+<table><tr><th>Objet</th><th>Vitesse</th><th>En km/h</th></tr>
+<tr><td>Vitesse médiane des passages de cette période</td><td>${k1(mid)} km/s</td><td>${kmh(mid)} km/h</td></tr>
+${apoTxt}
+<tr><td>Météore de Tcheliabinsk, 15 février 2013 (NASA/JPL)</td><td>18,6 km/s</td><td>${kmh(18.6)} km/h</td></tr>
+<tr><td>La Terre autour du Soleil (vitesse moyenne, NASA)</td><td>29,8 km/s</td><td>${kmh(29.78)} km/h</td></tr></table>
+<p class="note">Ce tableau est recalculé à chaque mise à jour du site avec les données de la NASA/JPL.</p>
+<h2>Vitesse par rapport à quoi ?</h2>
+<p>Autour du Soleil, un astéroïde géocroiseur file à peu près aussi vite que la Terre, environ 30 km/s. Mais la Terre et lui tournent dans le même sens : ce qui compte pour un passage, c’est la <strong>vitesse relative</strong>, la différence entre les deux mouvements. C’est elle que la NASA/JPL publie pour chaque approche (« v relative ») et que ce site affiche.</p>
+<h2>Pourquoi jamais moins de 11 km/s à l’impact ?</h2>
+<p>En approchant, l’astéroïde est attiré et accéléré par la Terre. Même un objet qui arriverait presque à l’arrêt atteindrait la surface (en l’absence d’atmosphère) à au moins la <strong>vitesse de libération</strong> de la Terre, 11,2 km/s. C’est pourquoi les météoroïdes entrent dans l’atmosphère entre environ 11 et 72 km/s.</p>
+<h2>Et 72 km/s au maximum ?</h2>
+<p>Un objet lié au Soleil ne peut pas, à la distance de la Terre, dépasser environ 42 km/s (la vitesse de libération du Soleil à cette distance, 29,8 × √2). S’il arrive de face, sa vitesse s’ajoute aux 29,8 km/s de la Terre : environ 72 km/s. Les plus rapides sont des poussières de comètes sur des orbites inclinées ou à contresens ; les astéroïdes géocroiseurs, sur des orbites proches de celle de la Terre, sont en général bien plus lents.</p>
+<h2>La vitesse change tout à l’impact</h2>
+<p>L’énergie d’un impact grandit comme le carré de la vitesse : deux fois plus vite, c’est quatre fois plus d’énergie. L’objet de Tcheliabinsk, d’environ 18 m, a libéré à 18,6 km/s l’énergie d’environ 440 kilotonnes de TNT en explosant à 23 km d’altitude. Pour savoir ce que provoque un astéroïde selon sa taille, voir <a href="/fr/asteroides-dangereux/">les astéroïdes sont-ils dangereux ?</a></p>
+<a class="big" href="/fr/">Voir l’astéroïde du moment en 3D</a>`,
+    faq: [['À quelle vitesse va un astéroïde ?', `Ceux qui passent près de la Terre la croisent en général à 5 à 20 km/s. Pour les passages du moment, d’après la NASA/JPL, la vitesse médiane est de ${k1(mid)} km/s, soit environ ${kmh(mid)} km/h.`],
+      ['Quelle est la vitesse minimale d’un astéroïde qui touche la Terre ?', 'Environ 11 km/s : la gravité terrestre accélère tout objet qui tombe sur la Terre jusqu’à au moins sa vitesse de libération, 11,2 km/s.'],
+      ['Un astéroïde peut-il aller plus vite que la Terre ?', 'Oui. Par rapport à la Terre, un objet qui arrive de face peut atteindre environ 72 km/s, mais c’est surtout le cas de poussières de comètes ; les astéroïdes géocroiseurs sont en général bien plus lents.']]
+  } : {
+    title: 'How fast do asteroids travel? Real speeds near Earth',
+    desc: 'How fast the asteroids passing Earth are going, from current NASA/JPL data, why none can hit us at less than 11 km/s, and simple comparisons.',
+    updated: '2026-12-14',
+    body: `<h1>How fast do asteroids travel?</h1>
+<p>Asteroids passing close to Earth usually fly by at about <strong>5 to 20 km/s</strong>, or 18,000 to 72,000 km/h (11,000 to 45,000 mph). At 10 km/s an asteroid would cross from London to New York (about 5,600 km) in under 10 minutes, and cover the Earth–Moon distance (384,400 km) in just under 11 hours.</p>
+<h2>Speeds of the current flybys</h2>
+<p>Among the ${n} asteroids passing within 0.05 astronomical units (about 7.5 million km) of Earth between last week and the next two weeks, according to NASA/JPL, the speed at closest approach ranges from ${k1(lo)} to ${k1(hi)} km/s. Half of them are faster than <strong>${k1(mid)} km/s</strong> (${kmh(mid)} km/h).${recTxt}</p>
+<table><tr><th>Object</th><th>Speed</th><th>In km/h</th></tr>
+<tr><td>Median speed of this period’s flybys</td><td>${k1(mid)} km/s</td><td>${kmh(mid)} km/h</td></tr>
+${apoTxt}
+<tr><td>Chelyabinsk meteor, 15 February 2013 (NASA/JPL)</td><td>18.6 km/s</td><td>${kmh(18.6)} km/h</td></tr>
+<tr><td>Earth around the Sun (average, NASA)</td><td>29.8 km/s</td><td>${kmh(29.78)} km/h</td></tr></table>
+<p class="note">This table is recalculated at every update of the site from NASA/JPL data.</p>
+<h2>Speed relative to what?</h2>
+<p>Around the Sun, a near-Earth asteroid moves about as fast as Earth, roughly 30 km/s. But both travel in the same direction, so what matters for a flyby is the <strong>relative speed</strong>, the difference between the two motions. That is the figure NASA/JPL publishes for each close approach (“V relative”) and the one this site shows.</p>
+<h2>Why never less than 11 km/s on impact?</h2>
+<p>As it approaches, an asteroid is pulled and sped up by Earth. Even an object arriving almost at rest would reach the surface (ignoring the air) at no less than Earth’s <strong>escape velocity</strong>, 11.2 km/s. That is why meteoroids enter the atmosphere at about 11 to 72 km/s.</p>
+<h2>Why 72 km/s at most?</h2>
+<p>At Earth’s distance from the Sun, an object still bound to the Sun cannot move faster than about 42 km/s (the Sun’s escape velocity there, 29.8 × √2). If it comes head-on, its speed adds to Earth’s 29.8 km/s: about 72 km/s. The fastest are comet dust on tilted or backward orbits; near-Earth asteroids, on orbits similar to Earth’s, are usually much slower.</p>
+<h2>Speed is what makes an impact powerful</h2>
+<p>The energy of an impact grows with the square of the speed: twice as fast means four times the energy. The Chelyabinsk object, about 18 m across, released at 18.6 km/s the energy of about 440 kilotons of TNT, exploding 23 km above the ground. For what happens depending on size, see <a href="/are-asteroids-dangerous/">are asteroids dangerous?</a></p>
+<a class="big" href="/">See today’s asteroid in 3D</a>`,
+    faq: [['How fast does an asteroid travel?', `Those passing close to Earth usually fly by at 5 to 20 km/s. For the current flybys, according to NASA/JPL, the median speed is ${k1(mid)} km/s, or about ${kmh(mid)} km/h.`],
+      ['What is the slowest an asteroid can hit Earth?', 'About 11 km/s: Earth’s gravity speeds up anything falling onto it to at least its escape velocity, 11.2 km/s.'],
+      ['Can an asteroid go faster than Earth?', 'Yes. Relative to Earth, an object coming head-on can reach about 72 km/s, but that is mostly comet dust; near-Earth asteroids are usually much slower.']]
+  };
+}],
 ['asteroid-glossary/', 'fr/glossaire-asteroides/', (fr) => {
   const T = fr ? [
     ['Albédo', 'Part de la lumière du Soleil renvoyée par une surface : environ 5 % pour un astéroïde très sombre, 25 % ou plus pour un astéroïde clair. Il sert à passer de l’éclat à la taille.'],
     ['Amor, Apollo, Aten, Atira', 'Les quatre familles d’astéroïdes géocroiseurs, selon leur orbite. Les Apollo et les Aten croisent l’orbite de la Terre ; les Amor s’en approchent par l’extérieur sans la croiser ; les Atira restent entièrement à l’intérieur de l’orbite terrestre.'],
-    ['Approche proche', 'Moment où un astéroïde passe au plus près de la Terre (ou d’une autre planète), avec la distance minimale et la vitesse relative à ce moment. La NASA/JPL publie la liste de ces approches.'],
+    ['Approche proche', 'Moment où un astéroïde passe au plus près de la Terre (ou d’une autre planète), avec la distance minimale et la vitesse relative à ce moment (voir <a href="/fr/vitesse-des-asteroides/">la vitesse des astéroïdes</a>). La NASA/JPL publie la liste de ces approches.'],
     ['Astéroïde potentiellement dangereux (PHA)', 'Astéroïde dont l’orbite passe à moins de 0,05 unité astronomique (environ 7,5 millions de km) de celle de la Terre et dont la magnitude absolue est de 22 ou moins (environ 140 m ou plus). Ce n’est pas une prédiction d’impact, seulement une catégorie à surveiller.'],
     ['Boule de feu (bolide)', 'Météore particulièrement brillant, plus lumineux que la planète Vénus. Les réseaux de caméras et les satellites en détectent plusieurs par jour dans le monde.'],
     ['Ceinture principale', 'Zone entre Mars et Jupiter où tourne la grande majorité des astéroïdes connus.'],
@@ -196,7 +263,7 @@ export const MORE = [
     ['Albedo', 'The share of sunlight a surface reflects: about 5% for a very dark asteroid, 25% or more for a bright one. It links brightness to size.'],
     ['Amor, Apollo, Aten, Atira', 'The four families of near-Earth asteroids, by orbit. Apollos and Atens cross Earth’s orbit; Amors approach it from outside without crossing; Atiras stay entirely inside Earth’s orbit.'],
     ['Astronomical unit (AU)', 'The average Earth–Sun distance, fixed at 149,597,870.7 km. About 390 times the Earth–Moon distance.'],
-    ['Close approach', 'The moment an asteroid passes nearest to Earth (or another planet), with the minimum distance and relative speed at that time. NASA/JPL publishes the list of these approaches.'],
+    ['Close approach', 'The moment an asteroid passes nearest to Earth (or another planet), with the minimum distance and relative speed at that time (see <a href="/how-fast-do-asteroids-travel/">how fast asteroids travel</a>). NASA/JPL publishes the list of these approaches.'],
     ['Fireball (bolide)', 'An especially bright meteor, brighter than the planet Venus. Camera networks and satellites detect several every day worldwide.'],
     ['Lunar distance (LD)', 'The average Earth–Moon distance, about 384,400 km. A handy unit for asteroid flybys: “0.5 LD” means twice as close as the Moon.'],
     ['Main belt', 'The region between Mars and Jupiter where the vast majority of known asteroids orbit.'],
@@ -241,16 +308,19 @@ const S = {
   orex: ['NASA – OSIRIS-REx mission', 'https://science.nasa.gov/mission/osiris-rex/'], lucy: ['NASA – Lucy mission', 'https://science.nasa.gov/mission/lucy/'],
   psyche: ['NASA – Psyche mission', 'https://science.nasa.gov/mission/psyche/'], dawn: ['NASA – Dawn mission', 'https://science.nasa.gov/mission/dawn/'],
   apophis: ['NASA – Apophis', 'https://science.nasa.gov/solar-system/asteroids/apophis/'], meteors: ['NASA – Meteors and meteorites', 'https://science.nasa.gov/solar-system/meteors-meteorites/'],
-  rubin: ['Vera C. Rubin Observatory', 'https://rubinobservatory.org/']
+  rubin: ['Vera C. Rubin Observatory', 'https://rubinobservatory.org/'],
+  cadapi: ['NASA/JPL – Close-approach data API (definitions)', 'https://ssd-api.jpl.nasa.gov/doc/cad.html'], earth: ['NASA – Earth fact sheet', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html'],
+  chel: ['NASA/JPL CNEOS – The Chelyabinsk fireball (2013)', 'https://cneos.jpl.nasa.gov/news/fireball_130301.html'], ams: ['American Meteor Society – Meteor FAQ', 'https://amsmeteors.org/faq']
 };
 export const SOURCES = {
   'how-big-are-asteroids/': [S.ca, S.dawn, S.neocc], 'asteroid-comet-meteor-difference/': [S.meteors, S.neocc, S.ca],
   'are-asteroids-dangerous/': [S.torino, S.sentry, S.pd, S.dart, S.hera], 'how-asteroids-are-found/': [S.mpc, S.sentry, S.neocc, S.rubin],
   'asteroid-missions/': [S.dart, S.hera, S.orex, S.lucy, S.psyche, S.dawn], 'apophis-2029-guide/': [S.apophis, S.sentry, S.orex],
-  'asteroid-glossary/': [S.ca, S.torino, S.mpc, S.neocc], 'coming-asteroid-flybys/': [S.ca, S.sentry], 'closest-asteroid-flybys-ever/': [S.ca, S.neocc]
+  'asteroid-glossary/': [S.ca, S.torino, S.mpc, S.neocc], 'coming-asteroid-flybys/': [S.ca, S.sentry], 'closest-asteroid-flybys-ever/': [S.ca, S.neocc],
+  'how-fast-do-asteroids-travel/': [S.ca, S.cadapi, S.earth, S.chel, S.ams]
 };
 // first publication dates (all guides were revised on 11 December 2026)
-export const PUBLISHED = { 'how-big-are-asteroids/': '2026-12-06', 'are-asteroids-dangerous/': '2026-12-06', 'apophis-2029-guide/': '2026-12-06', 'about/': '2026-12-06', 'coming-asteroid-flybys/': '2026-12-06', 'closest-asteroid-flybys-ever/': '2026-12-06' };
+export const PUBLISHED = { 'how-big-are-asteroids/': '2026-12-06', 'are-asteroids-dangerous/': '2026-12-06', 'apophis-2029-guide/': '2026-12-06', 'about/': '2026-12-06', 'coming-asteroid-flybys/': '2026-12-06', 'closest-asteroid-flybys-ever/': '2026-12-06', 'how-fast-do-asteroids-travel/': '2026-12-14' };
 // pictures of the 3D view, placed before the first section of a guide
 export const FIG = {
   'how-big-are-asteroids/': ['asteroid-surface-3d', 'A small near-Earth asteroid at its real size, with Earth in the sky, as shown on closestasteroid.com.', 'Un petit astéroïde géocroiseur à sa vraie taille, avec la Terre dans le ciel, tel qu’il apparaît sur closestasteroid.com.', 'Surface of a small asteroid in 3D, with Earth in the sky', 'Surface d’un petit astéroïde en 3D, avec la Terre dans le ciel'],
