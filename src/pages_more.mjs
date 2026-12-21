@@ -35,7 +35,7 @@ export const ADD = {
 <table><tr><th>Level</th><th>Meaning</th></tr>
 <tr><td>0 (white)</td><td>No hazard: the chance of a collision is zero or practically zero. Almost every known asteroid is here.</td></tr>
 <tr><td>1 (green)</td><td>Normal: a routine discovery whose chance of impact is extremely low. New observations almost always bring it back to 0.</td></tr>
-<tr><td>2–4 (yellow)</td><td>Deserves attention from astronomers. Apophis reached 4 in December 2004 before being cleared.</td></tr>
+<tr><td>2–4 (yellow)</td><td>Deserves attention from astronomers. Apophis reached 4 in December 2004 before being cleared, and <a href="/asteroid-2024-yr4/">2024 YR4</a> reached 3 in January 2025.</td></tr>
 <tr><td>5–7 (orange)</td><td>Threatening: a close encounter with a serious but uncertain risk. No asteroid has ever been rated this high.</td></tr>
 <tr><td>8–10 (red)</td><td>Certain collision, with local (8), regional (9) or global (10) consequences.</td></tr></table>
 <p>Specialists also use the Palermo scale, which compares an object’s risk with the natural background risk of an impact between now and the predicted date.</p>
@@ -46,7 +46,7 @@ export const ADD = {
 <table><tr><th>Niveau</th><th>Signification</th></tr>
 <tr><td>0 (blanc)</td><td>Aucun danger : la probabilité de collision est nulle ou pratiquement nulle. Presque tous les astéroïdes connus sont à ce niveau.</td></tr>
 <tr><td>1 (vert)</td><td>Normal : une découverte de routine, avec une probabilité d’impact extrêmement faible. De nouvelles observations la ramènent presque toujours à 0.</td></tr>
-<tr><td>2 à 4 (jaune)</td><td>Mérite l’attention des astronomes. Apophis a atteint 4 en décembre 2004 avant d’être mis hors de cause.</td></tr>
+<tr><td>2 à 4 (jaune)</td><td>Mérite l’attention des astronomes. Apophis a atteint 4 en décembre 2004 avant d’être mis hors de cause, et <a href="/fr/asteroide-2024-yr4/">2024 YR4</a> a atteint 3 en janvier 2025.</td></tr>
 <tr><td>5 à 7 (orange)</td><td>Menaçant : une rencontre proche avec un risque sérieux mais incertain. Aucun astéroïde n’a jamais été classé aussi haut.</td></tr>
 <tr><td>8 à 10 (rouge)</td><td>Collision certaine, aux conséquences locales (8), régionales (9) ou mondiales (10).</td></tr></table>
 <p>Les spécialistes utilisent aussi l’échelle de Palerme, qui compare le risque d’un objet au risque naturel d’impact d’ici la date prévue.</p>
@@ -237,6 +237,73 @@ ${apoTxt}
       ['Can an asteroid go faster than Earth?', 'Yes. Relative to Earth, an object coming head-on can reach about 72 km/s, but that is mostly comet dust; near-Earth asteroids are usually much slower.']]
   };
 }],
+['asteroid-2024-yr4/', 'fr/asteroide-2024-yr4/', (fr) => fr ? {
+    title: 'Astéroïde 2024 YR4 : va-t-il toucher la Terre ou la Lune en 2032 ?',
+    desc: 'Non : la NASA et l’ESA ont exclu tout impact de 2024 YR4 le 22 décembre 2032, sur la Terre comme sur la Lune. Taille, dates et chiffres, et pourquoi le risque est monté puis retombé.',
+    updated: '2026-12-21',
+    body: `<h1>Astéroïde 2024 YR4 : va-t-il toucher la Terre ou la Lune en 2032 ?</h1>
+<p><strong>Non, ni l’une ni l’autre.</strong> Le risque pour la Terre a été écarté en février 2025. Le risque pour la Lune l’a été en mars 2026, grâce au télescope spatial James Webb. Le 22 décembre 2032, 2024 YR4 passera à environ <strong>21 200 km de la Lune</strong>, soit à peu près six fois le diamètre de la Lune.</p>
+<h2>L’essentiel en chiffres</h2>
+<table><tr><th></th><th>2024 YR4</th></tr>
+<tr><td>Découverte</td><td>27 décembre 2024, par le télescope ATLAS de Río Hurtado, au Chili</td></tr>
+<tr><td>Taille</td><td>53 à 67 m, mesurée en infrarouge par le télescope James Webb</td></tr>
+<tr><td>Risque maximal annoncé pour la Terre</td><td>3,1 % le 18 février 2025</td></tr>
+<tr><td>Risque maximal annoncé pour la Lune</td><td>4,3 %, en 2025</td></tr>
+<tr><td>Risque d’impact en 2032 aujourd’hui</td><td>Exclu pour la Lune, plus de risque notable pour la Terre</td></tr></table>
+<h2>Comment le risque est monté, puis retombé</h2>
+<table><tr><th>Date</th><th>Ce qui s’est passé</th></tr>
+<tr><td>25 décembre 2024</td><td>L’astéroïde passe près de la Terre, deux jours avant d’être découvert.</td></tr>
+<tr><td>27 janvier 2025</td><td>La probabilité d’un impact sur la Terre le 22 décembre 2032 dépasse 1 %. Il est classé au niveau 3 de l’échelle de Turin.</td></tr>
+<tr><td>18 février 2025</td><td>La probabilité atteint son maximum : 3,1 %.</td></tr>
+<tr><td>19 février 2025</td><td>De nouvelles observations la font tomber à 1,5 %.</td></tr>
+<tr><td>24 février 2025</td><td>Elle n’est plus que de 0,004 % : l’alerte est levée pour la Terre.</td></tr>
+<tr><td>2 avril 2025</td><td>Il reste 3,8 % de probabilité d’un impact sur la Lune, puis 4,3 % après d’autres mesures.</td></tr>
+<tr><td>18 et 26 février 2026</td><td>Le télescope James Webb retrouve l’astéroïde, extrêmement faible, à des millions de kilomètres.</td></tr>
+<tr><td>5 mars 2026</td><td>L’ESA annonce, avec la NASA et l’équipe de Webb, que l’impact sur la Lune est exclu.</td></tr></table>
+<h2>Pourquoi la probabilité monte-t-elle avant de tomber à zéro ?</h2>
+<p>Juste après une découverte, l’orbite est mal connue : pour une date lointaine, l’astéroïde peut se trouver n’importe où dans une très longue zone. Chaque nouvelle observation raccourcit cette zone. Tant que la Terre reste dedans, elle en occupe une part de plus en plus grande et la probabilité augmente. Puis, le plus souvent, la zone rétrécit encore, la Terre se retrouve dehors, et la probabilité s’effondre. Une hausse n’est donc pas le signe que l’astéroïde « se rapproche » : c’est le calcul qui se précise.</p>
+<h2>Et s’il avait touché la Terre ?</h2>
+<p>D’après la NASA, un objet de cette taille exploserait probablement dans l’atmosphère. Selon sa taille exacte et le lieu, il pourrait briser des vitres ou causer de légers dégâts dans une ville ; au-dessus de l’océan, un tsunami important serait peu probable. Pour les autres tailles, voir <a href="/fr/asteroides-dangereux/">les astéroïdes sont-ils dangereux ?</a></p>
+<h2>Quand le reverra-t-on ?</h2>
+<p>2024 YR4 revient dans le voisinage de la Terre en 2028, à environ 20 fois la distance de la Lune, sans aucun risque d’impact. Les astronomes pourront alors l’observer de nouveau. Pour les passages d’astéroïdes plus gros, voir <a href="/fr/prochains-grands-passages/">les prochains grands passages</a> et <a href="/fr/guide-apophis-2029/">Apophis le 13 avril 2029</a>.</p>
+<a class="big" href="/fr/">Voir l’astéroïde du moment en 3D</a>`,
+    faq: [['L’astéroïde 2024 YR4 va-t-il toucher la Terre en 2032 ?', 'Non. La probabilité a atteint 3,1 % le 18 février 2025, puis est tombée à 0,004 % le 24 février 2025. La NASA conclut qu’il ne présente pas de risque notable pour la Terre en 2032 ni après.'],
+      ['2024 YR4 va-t-il toucher la Lune ?', 'Non. Les observations du télescope James Webb des 18 et 26 février 2026 ont exclu cet impact : l’astéroïde passera à environ 21 200 km de la Lune le 22 décembre 2032.'],
+      ['Quelle est la taille de 2024 YR4 ?', 'Entre 53 et 67 m, d’après les mesures infrarouges du télescope James Webb en mars 2025. Les premières estimations allaient de 40 à 90 m.']]
+  } : {
+    title: 'Asteroid 2024 YR4: will it hit Earth or the Moon in 2032?',
+    desc: 'No: NASA and ESA have ruled out an impact by 2024 YR4 on 22 December 2032, on Earth and on the Moon. Its size, dates and figures, and why the risk rose before it fell.',
+    updated: '2026-12-21',
+    body: `<h1>Asteroid 2024 YR4: will it hit Earth or the Moon in 2032?</h1>
+<p><strong>No, neither.</strong> The risk to Earth was dismissed in February 2025. The risk to the Moon was ruled out in March 2026, thanks to the James Webb Space Telescope. On 22 December 2032, 2024 YR4 will pass about <strong>21,200 km (13,200 miles) from the Moon</strong>, roughly six times the Moon’s own width.</p>
+<h2>Key figures</h2>
+<table><tr><th></th><th>2024 YR4</th></tr>
+<tr><td>Discovery</td><td>27 December 2024, by the ATLAS telescope in Río Hurtado, Chile</td></tr>
+<tr><td>Size</td><td>53 to 67 m (174 to 220 ft), measured in infrared by the Webb telescope</td></tr>
+<tr><td>Highest risk announced for Earth</td><td>3.1% on 18 February 2025</td></tr>
+<tr><td>Highest risk announced for the Moon</td><td>4.3%, in 2025</td></tr>
+<tr><td>Risk of a 2032 impact today</td><td>Ruled out for the Moon, no significant risk for Earth</td></tr></table>
+<h2>How the risk rose, then fell</h2>
+<table><tr><th>Date</th><th>What happened</th></tr>
+<tr><td>25 December 2024</td><td>The asteroid passes close to Earth, two days before it is discovered.</td></tr>
+<tr><td>27 January 2025</td><td>The chance of an Earth impact on 22 December 2032 passes 1%. It is rated 3 on the Torino scale.</td></tr>
+<tr><td>18 February 2025</td><td>The probability peaks at 3.1%.</td></tr>
+<tr><td>19 February 2025</td><td>New observations bring it down to 1.5%.</td></tr>
+<tr><td>24 February 2025</td><td>It is down to 0.004%: the alert is over for Earth.</td></tr>
+<tr><td>2 April 2025</td><td>A 3.8% chance of hitting the Moon remains, later 4.3% after more measurements.</td></tr>
+<tr><td>18 and 26 February 2026</td><td>The Webb telescope finds the asteroid again, extremely faint and millions of kilometres away.</td></tr>
+<tr><td>5 March 2026</td><td>ESA announces, with NASA and the Webb team, that a Moon impact is ruled out.</td></tr></table>
+<h2>Why does the probability rise before it drops to zero?</h2>
+<p>Just after a discovery, the orbit is poorly known: on a distant date, the asteroid could be anywhere in a very long zone. Each new observation shortens that zone. As long as Earth is still inside it, Earth takes up a growing share of it and the probability goes up. Then, most of the time, the zone shrinks further, Earth falls outside it, and the probability collapses. A rising number does not mean the asteroid is “getting closer”: it means the calculation is getting sharper.</p>
+<h2>What if it had hit Earth?</h2>
+<p>According to NASA, an object this size would probably explode in the atmosphere. Depending on its exact size and the place, it could break windows or cause minor damage across a city; over the ocean, a significant tsunami would be unlikely. For other sizes, see <a href="/are-asteroids-dangerous/">are asteroids dangerous?</a></p>
+<h2>When will we see it again?</h2>
+<p>2024 YR4 comes back to Earth’s neighbourhood in 2028, at about 20 times the Moon’s distance, with no chance of impact. Astronomers will be able to observe it again then. For flybys of bigger asteroids, see <a href="/coming-asteroid-flybys/">big flybys coming up</a> and <a href="/apophis-2029-guide/">Apophis on 13 April 2029</a>.</p>
+<a class="big" href="/">See today’s asteroid in 3D</a>`,
+    faq: [['Will asteroid 2024 YR4 hit Earth in 2032?', 'No. The probability peaked at 3.1% on 18 February 2025, then fell to 0.004% on 24 February 2025. NASA concludes that it poses no significant risk to Earth in 2032 and beyond.'],
+      ['Will 2024 YR4 hit the Moon?', 'No. Webb telescope observations on 18 and 26 February 2026 ruled it out: the asteroid will pass about 21,200 km (13,200 miles) from the Moon on 22 December 2032.'],
+      ['How big is 2024 YR4?', 'Between 53 and 67 m (174 to 220 ft), from Webb’s infrared measurements in March 2025. The first estimates ranged from 40 to 90 m.']]
+}],
 ['asteroid-glossary/', 'fr/glossaire-asteroides/', (fr) => {
   const T = fr ? [
     ['Albédo', 'Part de la lumière du Soleil renvoyée par une surface : environ 5 % pour un astéroïde très sombre, 25 % ou plus pour un astéroïde clair. Il sert à passer de l’éclat à la taille.'],
@@ -248,7 +315,7 @@ ${apoTxt}
     ['Désignation provisoire', 'Nom donné à la découverte, comme « 2026 XE4 » : l’année, une lettre pour la quinzaine, une lettre et un nombre pour l’ordre de découverte. Voir <a href="/fr/comment-on-trouve-les-asteroides/">comment on découvre les astéroïdes</a>.'],
     ['Distance lunaire (DL ou LD)', 'Distance moyenne entre la Terre et la Lune, environ 384 400 km. Unité pratique pour les passages d’astéroïdes : « 0,5 LD » veut dire deux fois plus près que la Lune.'],
     ['Échelle de Palerme', 'Échelle logarithmique utilisée par les spécialistes : elle compare le risque d’impact d’un objet au risque naturel moyen d’ici la même date. Une valeur négative signifie un risque inférieur au risque de fond.'],
-    ['Échelle de Turin', 'Échelle de 0 à 10 qui résume le risque d’impact d’un objet pour le public. Presque tous les astéroïdes sont classés 0. Voir <a href="/fr/asteroides-dangereux/">les astéroïdes sont-ils dangereux ?</a>.'],
+    ['Échelle de Turin', 'Échelle de 0 à 10 qui résume le risque d’impact d’un objet pour le public. Presque tous les astéroïdes sont classés 0 ; <a href="/fr/asteroide-2024-yr4/">2024 YR4</a> a brièvement atteint 3. Voir <a href="/fr/asteroides-dangereux/">les astéroïdes sont-ils dangereux ?</a>.'],
     ['Géocroiseur (NEO, NEA)', 'Objet (astéroïde ou comète) dont l’orbite l’amène, au plus près du Soleil, à moins de 1,3 unité astronomique de celui-ci, donc près de l’orbite de la Terre.'],
     ['Magnitude absolue (H)', 'Éclat qu’aurait un astéroïde s’il était placé à 1 unité astronomique du Soleil et de la Terre, éclairé de face. Plus H est grand, plus l’objet est petit : H = 22 correspond à environ 140 m, H = 28 à une dizaine de mètres.'],
     ['Météore, météorite, météoroïde', 'Le météoroïde est un petit débris dans l’espace ; le météore est la traînée de lumière quand il entre dans l’atmosphère ; la météorite est le morceau qui arrive au sol. Voir <a href="/fr/asteroide-comete-meteore-difference/">la différence en détail</a>.'],
@@ -276,7 +343,7 @@ ${apoTxt}
     ['Potentially hazardous asteroid (PHA)', 'An asteroid whose orbit comes within 0.05 astronomical units (about 7.5 million km) of Earth’s and whose absolute magnitude is 22 or less (about 140 m or larger). It is not an impact prediction, only a category to watch.'],
     ['Provisional designation', 'The name given at discovery, such as “2026 XE4”: the year, a letter for the half-month, then a letter and number for the order of discovery. See <a href="/how-asteroids-are-found/">how asteroids are found</a>.'],
     ['Rubble pile', 'An asteroid made of boulders and pebbles held together by their weak gravity, rather than one solid rock. Ryugu and Bennu are examples.'],
-    ['Torino scale', 'A 0 to 10 scale summing up an object’s impact risk for the public. Almost every asteroid is rated 0. See <a href="/are-asteroids-dangerous/">are asteroids dangerous?</a>'],
+    ['Torino scale', 'A 0 to 10 scale summing up an object’s impact risk for the public. Almost every asteroid is rated 0; <a href="/asteroid-2024-yr4/">2024 YR4</a> briefly reached 3. See <a href="/are-asteroids-dangerous/">are asteroids dangerous?</a>'],
     ['Trojans', 'Asteroids that share a planet’s orbit, 60° ahead of or behind it. Jupiter’s number in the thousands; NASA’s Lucy is on its way to explore them.']
   ];
   return fr ? { title: 'Glossaire des astéroïdes : les mots à connaître, expliqués simplement', desc: 'Distance lunaire, unité astronomique, magnitude absolue, albédo, géocroiseur, PHA, MOID, échelles de Turin et de Palerme : le vocabulaire des astéroïdes expliqué simplement.',
@@ -310,6 +377,8 @@ const S = {
   apophis: ['NASA – Apophis', 'https://science.nasa.gov/solar-system/asteroids/apophis/'], meteors: ['NASA – Meteors and meteorites', 'https://science.nasa.gov/solar-system/meteors-meteorites/'],
   rubin: ['Vera C. Rubin Observatory', 'https://rubinobservatory.org/'],
   cadapi: ['NASA/JPL – Close-approach data API (definitions)', 'https://ssd-api.jpl.nasa.gov/doc/cad.html'], earth: ['NASA – Earth fact sheet', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html'],
+  yr4: ['NASA – 2024 YR4 facts', 'https://science.nasa.gov/solar-system/asteroids/2024-yr4-facts'], yr4moon: ['ESA – 2024 YR4 will not impact the Moon', 'https://www.esa.int/Space_Safety/Planetary_Defence/Asteroid_2024_YR4_will_not_impact_the_Moon'],
+  yr4t3: ['NASA/JPL CNEOS – 2024 YR4 reaches Torino level 3', 'https://cneos.jpl.nasa.gov/news/news210.html'], yr4ll: ['NASA – Lessons learned from 2024 YR4 (PDF)', 'https://ntrs.nasa.gov/api/citations/20250006886/downloads/2025-05%20Lessons%20Learned%202024%20YR4.pdf'],
   chel: ['NASA/JPL CNEOS – The Chelyabinsk fireball (2013)', 'https://cneos.jpl.nasa.gov/news/fireball_130301.html'], ams: ['American Meteor Society – Meteor FAQ', 'https://amsmeteors.org/faq']
 };
 export const SOURCES = {
@@ -317,10 +386,11 @@ export const SOURCES = {
   'are-asteroids-dangerous/': [S.torino, S.sentry, S.pd, S.dart, S.hera], 'how-asteroids-are-found/': [S.mpc, S.sentry, S.neocc, S.rubin],
   'asteroid-missions/': [S.dart, S.hera, S.orex, S.lucy, S.psyche, S.dawn], 'apophis-2029-guide/': [S.apophis, S.sentry, S.orex],
   'asteroid-glossary/': [S.ca, S.torino, S.mpc, S.neocc], 'coming-asteroid-flybys/': [S.ca, S.sentry], 'closest-asteroid-flybys-ever/': [S.ca, S.neocc],
+  'asteroid-2024-yr4/': [S.yr4, S.yr4moon, S.yr4t3, S.yr4ll],
   'how-fast-do-asteroids-travel/': [S.ca, S.cadapi, S.earth, S.chel, S.ams]
 };
 // first publication dates (all guides were revised on 11 December 2026)
-export const PUBLISHED = { 'how-big-are-asteroids/': '2026-12-06', 'are-asteroids-dangerous/': '2026-12-06', 'apophis-2029-guide/': '2026-12-06', 'about/': '2026-12-06', 'coming-asteroid-flybys/': '2026-12-06', 'closest-asteroid-flybys-ever/': '2026-12-06', 'how-fast-do-asteroids-travel/': '2026-12-14' };
+export const PUBLISHED = { 'how-big-are-asteroids/': '2026-12-06', 'are-asteroids-dangerous/': '2026-12-06', 'apophis-2029-guide/': '2026-12-06', 'about/': '2026-12-06', 'coming-asteroid-flybys/': '2026-12-06', 'closest-asteroid-flybys-ever/': '2026-12-06', 'how-fast-do-asteroids-travel/': '2026-12-14', 'asteroid-2024-yr4/': '2026-12-21' };
 // pictures of the 3D view, placed before the first section of a guide
 export const FIG = {
   'how-big-are-asteroids/': ['asteroid-surface-3d', 'A small near-Earth asteroid at its real size, with Earth in the sky, as shown on closestasteroid.com.', 'Un petit astéroïde géocroiseur à sa vraie taille, avec la Terre dans le ciel, tel qu’il apparaît sur closestasteroid.com.', 'Surface of a small asteroid in 3D, with Earth in the sky', 'Surface d’un petit astéroïde en 3D, avec la Terre dans le ciel'],
