@@ -304,6 +304,71 @@ ${apoTxt}
       ['Will 2024 YR4 hit the Moon?', 'No. Webb telescope observations on 18 and 26 February 2026 ruled it out: the asteroid will pass about 21,200 km (13,200 miles) from the Moon on 22 December 2032.'],
       ['How big is 2024 YR4?', 'Between 53 and 67 m (174 to 220 ft), from Webb’s infrared measurements in March 2025. The first estimates ranged from 40 to 90 m.']]
 }],
+['what-is-the-asteroid-belt/', 'fr/ceinture-d-asteroides/', (fr) => fr ? {
+    title: 'La ceinture d’astéroïdes : où elle est, combien d’astéroïdes, est-elle dangereuse ?',
+    desc: 'La ceinture principale entre Mars et Jupiter : sa distance, 1,1 à 1,9 million d’astéroïdes de plus d’1 km, une masse totale inférieure à celle de la Lune, et pourquoi les sondes la traversent sans danger.',
+    updated: '2026-12-28',
+    body: `<h1>Qu’est-ce que la ceinture d’astéroïdes ?</h1>
+<p>La <strong>ceinture principale d’astéroïdes</strong> est une large zone entre les orbites de Mars et de Jupiter, où tourne la grande majorité des astéroïdes connus. D’après la NASA, elle compte entre <strong>1,1 et 1,9 million d’astéroïdes de plus d’1 km</strong>, et des millions de plus petits. Pourtant, elle est presque vide : tous ensemble, les astéroïdes pèsent moins que la Lune.</p>
+<h2>L’essentiel en chiffres</h2>
+<table><tr><th></th><th>Ceinture principale</th></tr>
+<tr><td>Où ?</td><td>Entre Mars et Jupiter, à environ 2 à 4 fois la distance Terre-Soleil</td></tr>
+<tr><td>Nombre d’astéroïdes de plus d’1 km</td><td>1,1 à 1,9 million (estimation NASA)</td></tr>
+<tr><td>Masse de tous les astéroïdes réunis</td><td>Moins que celle de la Lune</td></tr>
+<tr><td>Le plus gros objet</td><td>Cérès, environ 940 km, plus d’un tiers de la masse de la ceinture</td></tr>
+<tr><td>Durée d’un tour du Soleil</td><td>3 à 6 ans</td></tr>
+<tr><td>Écart typique entre deux astéroïdes de plus d’1 km</td><td>Quelques centaines de milliers de km, de l’ordre de la distance Terre-Lune (384 400 km)</td></tr></table>
+<h2>Où se trouve-t-elle ?</h2>
+<p>La ceinture s’étend entre Mars et Jupiter, à environ 2 à 4 fois la distance qui sépare la Terre du Soleil. Vesta tourne en moyenne à 353 millions de km du Soleil (2,4 unités astronomiques) et Cérès à 414 millions de km (2,8 unités astronomiques). Les astéroïdes y font le tour du Soleil en 3 à 6 ans, dans le même sens que les planètes.</p>
+<h2>Pourquoi n’est-elle pas devenue une planète ?</h2>
+<p>Au début du Système solaire, la gravité de Jupiter, la plus grosse planète, a empêché les roches de cette zone de s’assembler en une planète. Elle les a au contraire fait se percuter et se briser : les astéroïdes actuels sont les restes de cette époque. La ceinture n’est donc pas une planète qui aurait explosé, mais une planète qui ne s’est jamais formée.</p>
+<p>Jupiter sculpte encore la ceinture aujourd’hui. À certaines distances, un astéroïde ferait un nombre simple de tours (3 pour 1 tour de Jupiter, par exemple) : il recevrait toujours la même poussée au même endroit et serait chassé. Ces zones presque vides s’appellent les <strong>lacunes de Kirkwood</strong>.</p>
+<h2>De quoi sont faits ces astéroïdes ?</h2>
+<p>Les plus nombreux sont les astéroïdes <strong>de type C</strong>, sombres, faits d’argiles et de roches silicatées ; ils dominent dans la partie extérieure de la ceinture. Les astéroïdes <strong>de type S</strong>, pierreux, faits de silicates et de nickel-fer, sont surtout dans la partie intérieure. Les <strong>types M</strong>, plus rares, sont métalliques : c’est le cas de Psyché, visé par la sonde de la NASA du même nom. Voir <a href="/fr/missions-vers-les-asteroides/">les sondes qui ont visité des astéroïdes</a>.</p>
+<h2>Est-ce aussi encombré que dans les films ?</h2>
+<p>Non, pas du tout. Entre deux astéroïdes de plus d’1 km, il y a en moyenne quelques centaines de milliers de kilomètres, à peu près la distance de la Terre à la Lune. La sonde Pioneer 10, lancée en 1972, a été la première à traverser la ceinture ; depuis, des sondes comme Galileo, Cassini, Juno ou New Horizons l’ont traversée sans encombre, et Dawn s’est mise en orbite autour de Vesta (2011) puis de Cérès (2015).</p>
+<h2>La ceinture menace-t-elle la Terre ?</h2>
+<p>La ceinture elle-même reste entre Mars et Jupiter. Mais de temps en temps, la gravité de Jupiter ou un passage près de Mars fait sortir un astéroïde de la ceinture. Certains finissent sur une orbite qui les amène près de la Terre : ce sont les <strong>géocroiseurs</strong>, comme ceux que ce site montre chaque jour. Les petits sont de loin les plus nombreux, et la plupart sont inoffensifs : voir <a href="/fr/asteroides-dangereux/">les astéroïdes sont-ils dangereux ?</a> et <a href="/fr/comment-on-trouve-les-asteroides/">comment on les découvre</a>.</p>
+<h2>Et les autres groupes d’astéroïdes ?</h2>
+<p>D’autres astéroïdes partagent l’orbite de Jupiter, en avance ou en retard de 60° sur elle : ce sont les <strong>Troyens</strong>. D’après la NASA, ils pourraient être à peu près aussi nombreux que ceux de la ceinture principale. Plus loin, au-delà de Neptune, la ceinture de Kuiper rassemble des corps glacés comme Pluton. Les mots du sujet sont expliqués dans le <a href="/fr/glossaire-asteroides/">glossaire</a>.</p>
+<a class="big" href="/fr/">Voir l’astéroïde le plus proche de la Terre en 3D</a>`,
+    faq: [['Où se trouve la ceinture d’astéroïdes ?', 'Entre les orbites de Mars et de Jupiter, à environ 2 à 4 fois la distance Terre-Soleil. Cérès, son plus gros objet, tourne en moyenne à 414 millions de km du Soleil.'],
+      ['Combien y a-t-il d’astéroïdes dans la ceinture ?', 'D’après la NASA, 1,1 à 1,9 million d’astéroïdes de plus d’1 km, et des millions de plus petits. Leur masse totale reste inférieure à celle de la Lune.'],
+      ['Une sonde peut-elle traverser la ceinture d’astéroïdes ?', 'Oui, sans danger particulier : les astéroïdes de plus d’1 km sont séparés en moyenne de quelques centaines de milliers de km. Pioneer 10 l’a traversée la première après son lancement en 1972, et de nombreuses sondes depuis.'],
+      ['Pourquoi la ceinture d’astéroïdes n’a-t-elle pas formé de planète ?', 'La gravité de Jupiter a empêché ces roches de s’assembler au début du Système solaire, et les a fait se percuter et se briser.']]
+  } : {
+    title: 'What is the asteroid belt? Where it is, how many asteroids, is it dangerous?',
+    desc: 'The main belt between Mars and Jupiter: its distance, 1.1 to 1.9 million asteroids larger than 1 km, a total mass smaller than the Moon’s, and why spacecraft cross it safely.',
+    updated: '2026-12-28',
+    body: `<h1>What is the asteroid belt?</h1>
+<p>The <strong>main asteroid belt</strong> is a wide region between the orbits of Mars and Jupiter, where the vast majority of known asteroids orbit the Sun. According to NASA, it holds <strong>1.1 to 1.9 million asteroids larger than 1 km</strong> (0.6 miles), and millions of smaller ones. Yet it is mostly empty: all the asteroids together weigh less than the Moon.</p>
+<h2>Key figures</h2>
+<table><tr><th></th><th>Main belt</th></tr>
+<tr><td>Where?</td><td>Between Mars and Jupiter, about 2 to 4 times the Earth–Sun distance</td></tr>
+<tr><td>Asteroids larger than 1 km</td><td>1.1 to 1.9 million (NASA estimate)</td></tr>
+<tr><td>Mass of all asteroids combined</td><td>Less than the Moon’s</td></tr>
+<tr><td>Largest object</td><td>Ceres, about 940 km (580 miles), over a third of the belt’s mass</td></tr>
+<tr><td>Time to orbit the Sun</td><td>3 to 6 years</td></tr>
+<tr><td>Typical gap between two asteroids larger than 1 km</td><td>A few hundred thousand km, about the Earth–Moon distance (384,400 km)</td></tr></table>
+<h2>Where is it?</h2>
+<p>The belt lies between Mars and Jupiter, about 2 to 4 times as far from the Sun as Earth. Vesta orbits on average 353 million km from the Sun (2.4 astronomical units) and Ceres 414 million km (2.8 astronomical units). Asteroids there take 3 to 6 years to go around the Sun, in the same direction as the planets.</p>
+<h2>Why didn’t it become a planet?</h2>
+<p>Early in the Solar System’s history, the gravity of Jupiter, the largest planet, stopped the rocks in this region from coming together into a planet. Instead it made them collide and break apart: today’s asteroids are the leftovers of that time. So the belt is not a planet that exploded, but a planet that never formed.</p>
+<p>Jupiter still shapes the belt today. At some distances, an asteroid would make a simple number of orbits (3 for every 1 of Jupiter’s, for example): it would get the same push at the same place again and again, and be thrown out. These nearly empty lanes are called the <strong>Kirkwood gaps</strong>.</p>
+<h2>What are these asteroids made of?</h2>
+<p>The most common are <strong>C-type</strong> asteroids, dark and made of clay and silicate rock; they dominate the outer belt. <strong>S-type</strong> asteroids, stony, made of silicates and nickel-iron, are mostly in the inner belt. Rarer <strong>M-types</strong> are metallic, like Psyche, the target of NASA’s spacecraft of the same name. See <a href="/asteroid-missions/">spacecraft that visited asteroids</a>.</p>
+<h2>Is it as crowded as in the movies?</h2>
+<p>Not at all. Two asteroids larger than 1 km are on average a few hundred thousand kilometres apart, roughly the distance from Earth to the Moon. Pioneer 10, launched in 1972, was the first spacecraft to cross the belt; since then spacecraft such as Galileo, Cassini, Juno and New Horizons have crossed it without trouble, and Dawn went into orbit around Vesta (2011) and then Ceres (2015).</p>
+<h2>Is the asteroid belt a threat to Earth?</h2>
+<p>The belt itself stays between Mars and Jupiter. But from time to time, Jupiter’s gravity or a close pass by Mars knocks an asteroid out of the belt. Some end up on orbits that bring them near Earth: these are the <strong>near-Earth asteroids</strong>, like the ones this site shows every day. Small ones are by far the most numerous, and most are harmless: see <a href="/are-asteroids-dangerous/">are asteroids dangerous?</a> and <a href="/how-asteroids-are-found/">how they are found</a>.</p>
+<h2>What about other groups of asteroids?</h2>
+<p>Other asteroids share Jupiter’s orbit, 60° ahead of or behind it: the <strong>Trojans</strong>. According to NASA, they may be about as numerous as main-belt asteroids. Much farther out, beyond Neptune, the Kuiper belt holds icy bodies such as Pluto. The words used here are explained in the <a href="/asteroid-glossary/">glossary</a>.</p>
+<a class="big" href="/">See the closest asteroid to Earth in 3D</a>`,
+    faq: [['Where is the asteroid belt?', 'Between the orbits of Mars and Jupiter, about 2 to 4 times the Earth–Sun distance. Ceres, its largest object, orbits on average 414 million km from the Sun.'],
+      ['How many asteroids are in the asteroid belt?', 'According to NASA, 1.1 to 1.9 million asteroids larger than 1 km, and millions of smaller ones. Their total mass is still less than the Moon’s.'],
+      ['Can a spacecraft fly through the asteroid belt?', 'Yes, with no particular danger: asteroids larger than 1 km are on average a few hundred thousand km apart. Pioneer 10 crossed it first after its 1972 launch, and many spacecraft have since.'],
+      ['Why didn’t the asteroid belt form a planet?', 'Jupiter’s gravity stopped these rocks from coming together early in the Solar System’s history, and made them collide and break apart.']]
+}],
 ['asteroid-glossary/', 'fr/glossaire-asteroides/', (fr) => {
   const T = fr ? [
     ['Albédo', 'Part de la lumière du Soleil renvoyée par une surface : environ 5 % pour un astéroïde très sombre, 25 % ou plus pour un astéroïde clair. Il sert à passer de l’éclat à la taille.'],
@@ -311,7 +376,7 @@ ${apoTxt}
     ['Approche proche', 'Moment où un astéroïde passe au plus près de la Terre (ou d’une autre planète), avec la distance minimale et la vitesse relative à ce moment (voir <a href="/fr/vitesse-des-asteroides/">la vitesse des astéroïdes</a>). La NASA/JPL publie la liste de ces approches.'],
     ['Astéroïde potentiellement dangereux (PHA)', 'Astéroïde dont l’orbite passe à moins de 0,05 unité astronomique (environ 7,5 millions de km) de celle de la Terre et dont la magnitude absolue est de 22 ou moins (environ 140 m ou plus). Ce n’est pas une prédiction d’impact, seulement une catégorie à surveiller.'],
     ['Boule de feu (bolide)', 'Météore particulièrement brillant, plus lumineux que la planète Vénus. Les réseaux de caméras et les satellites en détectent plusieurs par jour dans le monde.'],
-    ['Ceinture principale', 'Zone entre Mars et Jupiter où tourne la grande majorité des astéroïdes connus.'],
+    ['Ceinture principale', 'Zone entre Mars et Jupiter où tourne la grande majorité des astéroïdes connus. Voir <a href="/fr/ceinture-d-asteroides/">la ceinture d’astéroïdes</a>.'],
     ['Désignation provisoire', 'Nom donné à la découverte, comme « 2026 XE4 » : l’année, une lettre pour la quinzaine, une lettre et un nombre pour l’ordre de découverte. Voir <a href="/fr/comment-on-trouve-les-asteroides/">comment on découvre les astéroïdes</a>.'],
     ['Distance lunaire (DL ou LD)', 'Distance moyenne entre la Terre et la Lune, environ 384 400 km. Unité pratique pour les passages d’astéroïdes : « 0,5 LD » veut dire deux fois plus près que la Lune.'],
     ['Échelle de Palerme', 'Échelle logarithmique utilisée par les spécialistes : elle compare le risque d’impact d’un objet au risque naturel moyen d’ici la même date. Une valeur négative signifie un risque inférieur au risque de fond.'],
@@ -333,7 +398,7 @@ ${apoTxt}
     ['Close approach', 'The moment an asteroid passes nearest to Earth (or another planet), with the minimum distance and relative speed at that time (see <a href="/how-fast-do-asteroids-travel/">how fast asteroids travel</a>). NASA/JPL publishes the list of these approaches.'],
     ['Fireball (bolide)', 'An especially bright meteor, brighter than the planet Venus. Camera networks and satellites detect several every day worldwide.'],
     ['Lunar distance (LD)', 'The average Earth–Moon distance, about 384,400 km. A handy unit for asteroid flybys: “0.5 LD” means twice as close as the Moon.'],
-    ['Main belt', 'The region between Mars and Jupiter where the vast majority of known asteroids orbit.'],
+    ['Main belt', 'The region between Mars and Jupiter where the vast majority of known asteroids orbit. See <a href="/what-is-the-asteroid-belt/">what is the asteroid belt?</a>'],
     ['Meteor, meteorite, meteoroid', 'The meteoroid is a small piece of debris in space; the meteor is the streak of light when it enters the atmosphere; the meteorite is the piece that reaches the ground. See <a href="/asteroid-comet-meteor-difference/">the difference in detail</a>.'],
     ['Minor Planet Center', 'The body appointed by the International Astronomical Union to receive every observation of asteroids and comets, assign designations and publish orbits.'],
     ['MOID', 'Minimum Orbit Intersection Distance: the closest distance between two orbits. A small MOID with Earth means the orbits come close, not that both bodies will be there at the same time.'],
@@ -379,6 +444,9 @@ const S = {
   cadapi: ['NASA/JPL – Close-approach data API (definitions)', 'https://ssd-api.jpl.nasa.gov/doc/cad.html'], earth: ['NASA – Earth fact sheet', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html'],
   yr4: ['NASA – 2024 YR4 facts', 'https://science.nasa.gov/solar-system/asteroids/2024-yr4-facts'], yr4moon: ['ESA – 2024 YR4 will not impact the Moon', 'https://www.esa.int/Space_Safety/Planetary_Defence/Asteroid_2024_YR4_will_not_impact_the_Moon'],
   yr4t3: ['NASA/JPL CNEOS – 2024 YR4 reaches Torino level 3', 'https://cneos.jpl.nasa.gov/news/news210.html'], yr4ll: ['NASA – Lessons learned from 2024 YR4 (PDF)', 'https://ntrs.nasa.gov/api/citations/20250006886/downloads/2025-05%20Lessons%20Learned%202024%20YR4.pdf'],
+  astfacts: ['NASA – Asteroid facts', 'https://science.nasa.gov/solar-system/asteroids/facts'], esaast: ['ESA – Asteroids', 'https://www.esa.int/Science_Exploration/Space_Science/Asteroids'],
+  dlrvc: ['DLR – Vesta and Ceres', 'https://www.dlr.de/en/research-and-transfer/projects-and-missions/dawn/vesta-and-ceres-born-at-the-same-time-and-yet-so-different/'], beltdens: ['SwRI (Lucy mission) – The density of the asteroid belt', 'https://lucy.swri.edu/MainBeltDensity.html'],
+  pioneer: ['NASA – Pioneer 10 crosses the asteroid belt', 'https://www.nasa.gov/image-article/pioneer-10-crosses-the-asteroid-belt/'], spbelt: ['Space.com – Asteroid belt: what it is and how it formed', 'https://www.space.com/16105-asteroid-belt.html'],
   chel: ['NASA/JPL CNEOS – The Chelyabinsk fireball (2013)', 'https://cneos.jpl.nasa.gov/news/fireball_130301.html'], ams: ['American Meteor Society – Meteor FAQ', 'https://amsmeteors.org/faq']
 };
 export const SOURCES = {
@@ -387,10 +455,11 @@ export const SOURCES = {
   'asteroid-missions/': [S.dart, S.hera, S.orex, S.lucy, S.psyche, S.dawn], 'apophis-2029-guide/': [S.apophis, S.sentry, S.orex],
   'asteroid-glossary/': [S.ca, S.torino, S.mpc, S.neocc], 'coming-asteroid-flybys/': [S.ca, S.sentry], 'closest-asteroid-flybys-ever/': [S.ca, S.neocc],
   'asteroid-2024-yr4/': [S.yr4, S.yr4moon, S.yr4t3, S.yr4ll],
+  'what-is-the-asteroid-belt/': [S.astfacts, S.esaast, S.dlrvc, S.beltdens, S.pioneer, S.dawn, S.spbelt],
   'how-fast-do-asteroids-travel/': [S.ca, S.cadapi, S.earth, S.chel, S.ams]
 };
 // first publication dates (all guides were revised on 11 December 2026)
-export const PUBLISHED = { 'how-big-are-asteroids/': '2026-12-06', 'are-asteroids-dangerous/': '2026-12-06', 'apophis-2029-guide/': '2026-12-06', 'about/': '2026-12-06', 'coming-asteroid-flybys/': '2026-12-06', 'closest-asteroid-flybys-ever/': '2026-12-06', 'how-fast-do-asteroids-travel/': '2026-12-14', 'asteroid-2024-yr4/': '2026-12-21' };
+export const PUBLISHED = { 'how-big-are-asteroids/': '2026-12-06', 'are-asteroids-dangerous/': '2026-12-06', 'apophis-2029-guide/': '2026-12-06', 'about/': '2026-12-06', 'coming-asteroid-flybys/': '2026-12-06', 'closest-asteroid-flybys-ever/': '2026-12-06', 'how-fast-do-asteroids-travel/': '2026-12-14', 'asteroid-2024-yr4/': '2026-12-21', 'what-is-the-asteroid-belt/': '2026-12-28' };
 // pictures of the 3D view, placed before the first section of a guide
 export const FIG = {
   'how-big-are-asteroids/': ['asteroid-surface-3d', 'A small near-Earth asteroid at its real size, with Earth in the sky, as shown on closestasteroid.com.', 'Un petit astéroïde géocroiseur à sa vraie taille, avec la Terre dans le ciel, tel qu’il apparaît sur closestasteroid.com.', 'Surface of a small asteroid in 3D, with Earth in the sky', 'Surface d’un petit astéroïde en 3D, avec la Terre dans le ciel'],
